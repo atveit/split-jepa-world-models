@@ -12,7 +12,7 @@ Install the MLX + real `AutoencoderDC` decoder dependencies once (pinning `huggi
 pip install mlx diffusers "huggingface-hub>=1.5.0,<2.0"
 ```
 
-From the `pico-split-jepa/` repository root:
+From the `split-jepa-world-models/` repository root:
 
 ```bash
 python3 mlx_client/play_minecraft_mlx.py --open

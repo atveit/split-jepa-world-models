@@ -1,4 +1,4 @@
-# pico-split-jepa
+# split-jepa-world-models
 
 **Split-JEPA World Models across Vision, Robotics, Neural Games, Text, and Code** — Exact SADL + Epps–Pulley SIGReg + Leak-Free 3-Mode INTACT Core + 250M 4-Step DiT Flow Shader + Pure-NumPy `picojepa.py` + Apple Silicon MLX Interactive Client.
 
@@ -46,7 +46,7 @@ Every number below is backed by a saved JSON report and figure under [`artifacts
 ## Repository Layout
 
 ```text
-pico-split-jepa/
+split-jepa-world-models/
 ├── picojepa.py                 # ~100-LOC standalone pure-NumPy leak-free inference & .npz exporter
 ├── pyproject.toml              # Package metadata & dependencies
 ├── requirements.txt            # Pip requirements (with optional HF / Apple Silicon MLX notes)
