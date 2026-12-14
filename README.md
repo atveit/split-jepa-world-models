@@ -2,6 +2,10 @@
 
 **Split-JEPA World Models across Vision, Robotics, Neural Games, Text, and Code** — Exact SADL + Epps–Pulley SIGReg + Leak-Free 3-Mode INTACT Core + 250M 4-Step DiT Flow Shader + Pure-NumPy `picojepa.py` + Apple Silicon MLX Interactive Client.
 
+<p align="center">
+  <img src="artifacts/split_jepa_2tier_architecture.jpg" alt="Split-JEPA 2-Tier Architecture: Compact JEPA Core (~26M–52M) connected across a 30–60 KiB/s Latent State Pipe and γ=0.05 Damped Gradient Valve to Swappable Boundary Heads for Video, Robotics, Text & Code" width="900" />
+</p>
+
 ---
 
 ## Attribution & Provenance
