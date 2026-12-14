@@ -1,0 +1,78 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "elapsed_s": 357.2,
+  "runs": [
+    {
+      "scale": "50M",
+      "mode": "v1_sadl_no_queue",
+      "params": 46782996,
+      "d_model": 512,
+      "train_s": 36.1,
+      "erank_vis": 12.85,
+      "erank_frac": 0.0251,
+      "rollout_cos8": 0.5513,
+      "probes": {
+        "sin_yaw": -0.1622,
+        "cos_yaw": 0.0083,
+        "cum_pitch": -0.0286,
+        "cum_fwd": 0.46,
+        "cum_lat": 0.0501,
+        "mean_r2": 0.0655
+      }
+    },
+    {
+      "scale": "50M",
+      "mode": "queue_sadl_hybrid",
+      "params": 46782996,
+      "d_model": 512,
+      "train_s": 31.6,
+      "erank_vis": 47.86,
+      "erank_frac": 0.0935,
+      "rollout_cos8": 0.8824,
+      "probes": {
+        "sin_yaw": 0.0002,
+        "cos_yaw": 0.0315,
+        "cum_pitch": 0.0628,
+        "cum_fwd": -0.0215,
+        "cum_lat": 0.0081,
+        "mean_r2": 0.0162
+      }
+    },
+    {
+      "scale": "50M",
+      "mode": "sigreg_only",
+      "params": 46782996,
+      "d_model": 512,
+      "train_s": 27.7,
+      "erank_vis": 1.56,
+      "erank_frac": 0.0031,
+      "rollout_cos8": 0.9987,
+      "probes": {
+        "sin_yaw": -0.0023,
+        "cos_yaw": 0.0259,
+        "cum_pitch": 0.0422,
+        "cum_fwd": 0.4438,
+        "cum_lat": 0.0444,
+        "mean_r2": 0.1108
+      }
+    },
+    {
+      "scale": "150M",
+      "mode": "queue_sadl_hybrid",
+      "params": 168403860,
+      "d_model": 896,
+      "train_s": 58.3,
+      "erank_vis": 1.26,
+      "erank_frac": 0.0014,
+      "rollout_cos8": 0.998,
+      "probes": {
+        "sin_yaw": -0.0294,
+        "cos_yaw": 0.0426,
+        "cum_pitch": 0.5314,
+        "cum_fwd": 0.9849,
+        "cum_lat": 0.8107,
+        "mean_r2": 0.468
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.9.1+cu128",
+  "params": {
+    "enc_vis": 25270784,
+    "enc_txt": 12241280,
+    "bn_proj": 1050624,
+    "intact_pred": 9815152,
+    "state_updater": 1575424,
+    "ring_buffer": 1053184,
+    "stage1_total": 51006448,
+    "stage2_shader": 251540512,
+    "full_split_world_model": 302546960
+  },
+  "pytest": {
+    "returncode": 0,
+    "elapsed_s": 3.72,
+    "summary_tail": [
+      "tests/test_sadl_sigreg.py::test_sadl_fp32_stability_under_bf16_autocast[512-256] PASSED [100%]",
+      "",
+      "============================== 10 passed in 2.87s =============================="
+    ]
+  },
+  "calvin_debug": {
+    "frames_loaded": 512,
+    "rgb_shape": [
+      200,
+      200,
+      3
+    ],
+    "action_shape": [
+      7
+    ],
+    "scene_obs_shape": [
+      24
+    ],
+    "lang_annotations_count": 9,
+    "sample_lang": [
+      "move the light switch to turn on the yellow light",
+      "sweep the pink block to the right",
+      "place the block in the sliding cabinet"
+    ]
+  },
+  "autoencoder_shootout": {
+    "dc_ae_f32c32_256": {
+      "latent_shape": [
+        32,
+        8,
+        8
+      ],
+      "bytes_per_frame_fp16": 4096,
+      "calvin_1.8M_gb": 7.37,
+      "encode_img_per_s": 127.1,
+      "decode_ms_per_frame": 111.13,
+      "psnr_db": 28.68
+    },
+    "sd_vae_ft_mse_256": {
+      "latent_shape": [
+        4,
+        32,
+        32
+      ],
+      "bytes_per_frame_fp16": 8192,
+      "calvin_1.8M_gb": 14.75,
+      "encode_img_per_s": 223.9,
+      "decode_ms_per_frame": 8.86,
+      "psnr_db": 31.22
+    },
+    "sd_vae_enc_taesd_dec_256": {
+      "latent_shape": [
+        4,
+        32,
+        32
+      ],
+      "decode_ms_per_frame": 1.28,
+      "psnr_db": 28.69
+    }
+  },
+  "collapse_smoke_audit": {
+    "none": {
+      "steps": 80,
+      "batch_size": 128,
+      "elapsed_s": 10.44,
+      "steps_per_s": 7.66,
+      "peak_vram_gb": 6.05,
+      "step1": {
+        "step": 1,
+        "loss_core": 1.2957326173782349,
+        "loss_fwd": 0.7387392520904541,
+        "loss_act_local": 1.3059372901916504,
+        "loss_act_gvis": 1.2976694107055664,
+        "loss_act_gtxt": 1.3803430795669556,
+        "loss_align": 1.46249520778656,
+        "erank_vis": 13.182618141174316,
+        "erank_txt": 70.77698516845703
+      },
+      "step80": {
+        "step": 80,
+        "loss_core": -0.1481010615825653,
+        "loss_fwd": 0.0014747658278793097,
+        "loss_act_local": -0.7913192510604858,
+        "loss_act_gvis": -0.7991025447845459,
+        "loss_act_gtxt": -0.7205930352210999,
+        "loss_align": 0.027704395353794098,
+        "erank_vis": 6.565709114074707,
+        "erank_txt": 74.22781372070312
+      }
+    },
+    "sigreg": {
+      "steps": 80,
+      "batch_size": 128,
+      "elapsed_s": 10.56,
+      "steps_per_s": 7.57,
+      "peak_vram_gb": 6.12,
+      "step1": {
+        "step": 1,
+        "loss_sigreg": 36.2567138671875,
+        "q_reg": 0.8238669037818909,
+        "loss_core": 1.8423964977264404,
+        "loss_fwd": 0.741552472114563,
+        "loss_act_local": 1.3059372901916504,
+        "loss_act_gvis": 1.2976694107055664,
+        "loss_act_gtxt": 1.3803430795669556,
+        "loss_align": 1.46249520778656,
+        "erank_vis": 13.182618141174316,
+        "erank_txt": 70.77698516845703
+      },
+      "step80": {
+        "step": 80,
+        "loss_sigreg": 4.929874420166016,
+        "q_reg": 0.9760509729385376,
+        "loss_core": 0.053898345679044724,
+        "loss_fwd": 0.005284405313432217,
+        "loss_act_local": -0.2419997751712799,
+        "loss_act_gvis": -0.226588636636734,
+        "loss_act_gtxt": -0.14345811307430267,
+        "loss_align": 0.08684070408344269,
+        "erank_vis": 25.900184631347656,
+        "erank_txt": 40.209678649902344
+      }
+    },
+    "sadl": {
+      "steps": 80,
+      "batch_size": 128,
+      "elapsed_s": 10.95,
+      "steps_per_s": 7.3,
+      "peak_vram_gb": 6.13,
+      "step1": {
+        "step": 1,
+        "loss_sigreg": 36.2567138671875,
+        "q_reg": 0.8238669037818909,
+        "sadl_loss": 1.5585459470748901,
+        "sadl_q": 0.5382451415061951,
+        "sadl_k": 0.1544533669948578,
+        "sadl_q_reg": 0.8238669037818909,
+        "sadl_f_exc_h": 0.1544533669948578,
+        "sadl_f_exc_z": 0.35164397954940796,
+        "sadl_f_tr": 0.5002268552780151,
+        "sadl_k_over_q": 0.2869567573070526,
+        "sadl_txt_k": 0.7646646499633789,
+        "loss_core": 1.8579856157302856,
+        "loss_fwd": 0.741552472114563,
+        "loss_act_local": 1.3059372901916504,
+        "loss_act_gvis": 1.2976694107055664,
+        "loss_act_gtxt": 1.3803430795669556,
+        "loss_align": 1.46249520778656,
+        "erank_vis": 13.182618141174316,
+        "erank_txt": 70.77698516845703
+      },
+      "step80": {
+        "step": 80,
+        "loss_sigreg": 4.307611465454102,
+        "q_reg": 0.9790738821029663,
+        "sadl_loss": 3.339364528656006,
+        "sadl_q": 0.601258397102356,
+        "sadl_k": 0.09670096635818481,
+        "sadl_q_reg": 0.9790738821029663,
+        "sadl_f_exc_h": 0.09670096635818481,
+        "sadl_f_exc_z": 0.36923834681510925,
+        "sadl_f_tr": 0.6094184517860413,
+        "sadl_k_over_q": 0.16083069145679474,
+        "sadl_txt_k": 0.2860127091407776,
+        "loss_core": 0.11501891911029816,
+        "loss_fwd": 0.01591111347079277,
+        "loss_act_local": -0.359658420085907,
+        "loss_act_gvis": -0.3707437813282013,
+        "loss_act_gtxt": 0.11118092387914658,
+        "loss_align": 0.22018741071224213,
+        "erank_vis": 25.819669723510742,
+        "erank_txt": 54.42181396484375
+      }
+    }
+  },
+  "drawer_orbit_smoke": {
+    "n_steps": 64,
+    "render_fps_single_core": 42.6,
+    "in_drawer_start": 0.0,
+    "in_drawer_end": 1.0,
+    "drawer_closed_min": -0.02,
+    "drawer_reopen_end": 0.28
+  }
+}

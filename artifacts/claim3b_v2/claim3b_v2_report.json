@@ -1,0 +1,31 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "elapsed_s": 351.1,
+  "results": {
+    "v1_AR_GPT_baseline": {
+      "params": 25385984,
+      "prose_bpb": 0.926,
+      "symbolic_exact_match": 0.2031,
+      "symbolic_digit_acc": 0.6953,
+      "decode_tok_per_s": 8228.4
+    },
+    "v2_Hybrid_JEPA_BD_annealed": {
+      "params": 31126114,
+      "train_s": 180.4,
+      "prose_bpb": 1.4821,
+      "symbolic_exact_match": 0.0898,
+      "symbolic_digit_acc": 0.6582,
+      "decode_tok_per_s": 2513.1,
+      "speedup_vs_ar": 0.31
+    },
+    "v2_Ablation_Local16_BD_NoJEPA": {
+      "params": 31126114,
+      "train_s": 167.6,
+      "prose_bpb": 1.6165,
+      "symbolic_exact_match": 0.0,
+      "symbolic_digit_acc": 0.0,
+      "decode_tok_per_s": 373638.1,
+      "speedup_vs_ar": 45.41
+    }
+  }
+}

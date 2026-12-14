@@ -1,0 +1,227 @@
+{
+  "experiment": "Claim 5A (Option 2): Real-World Webpage Visual-Code Split-JEPA on HuggingFaceM4/WebSight",
+  "device": "NVIDIA H100 80GB HBM3",
+  "elapsed_s": 229.1,
+  "dataset": {
+    "source": "HuggingFaceM4/WebSight (v0.2 parquet shards)",
+    "n_train": 2000,
+    "n_test_unseen": 400,
+    "seq_len_bytes": 256,
+    "dcae_model": "mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers",
+    "dcae_encode_s": 6.47
+  },
+  "training": {
+    "steps": 1400,
+    "batch_size": 64,
+    "model_a_open_loop_ar": {
+      "params_m": 51.04,
+      "train_s": 55.0,
+      "val_bpb": 0.2467,
+      "val_curve": [
+        {
+          "step": 1,
+          "val_bpb": 7.127
+        },
+        {
+          "step": 350,
+          "val_bpb": 0.3407
+        },
+        {
+          "step": 700,
+          "val_bpb": 0.2467
+        },
+        {
+          "step": 1050,
+          "val_bpb": 0.2717
+        },
+        {
+          "step": 1400,
+          "val_bpb": 0.2923
+        }
+      ]
+    },
+    "model_b_split_jepa_recdepth": {
+      "params_m": 64.4,
+      "train_s": 115.8,
+      "val_bpb": 0.2624,
+      "val_curve": [
+        {
+          "step": 1,
+          "val_bpb": 6.9798
+        },
+        {
+          "step": 350,
+          "val_bpb": 0.3558
+        },
+        {
+          "step": 700,
+          "val_bpb": 0.2624
+        },
+        {
+          "step": 1050,
+          "val_bpb": 0.2629
+        },
+        {
+          "step": 1400,
+          "val_bpb": 0.2865
+        }
+      ]
+    }
+  },
+  "test1_visual_code_grounding": {
+    "n_unseen": 400,
+    "random_r1_pct": 0.25,
+    "random_r5_pct": 1.25,
+    "screenshot_to_html_r1_pct": 9.75,
+    "screenshot_to_html_r5_pct": 31.5,
+    "screenshot_to_html_r10_pct": 43.5,
+    "screenshot_to_html_median_rank": 14.0,
+    "html_to_screenshot_r1_pct": 10.5,
+    "html_to_screenshot_r5_pct": 32.75,
+    "html_to_screenshot_r10_pct": 46.25,
+    "html_to_screenshot_median_rank": 12.0,
+    "mean_paired_cosine": 0.435,
+    "erank_vis": 35.36,
+    "erank_code": 18.47
+  },
+  "test2_html_tailwind_generation": {
+    "eval_s": 6.3,
+    "model_a_open_loop_ar": {
+      "val_bpb": 0.2467,
+      "combined_struct_f1": 0.5968,
+      "html_tag_f1": 0.7336,
+      "tailwind_class_f1": 0.5454,
+      "tailwind_color_f1": 0.6743,
+      "char_4gram_f1": 0.5803
+    },
+    "model_b_split_jepa_recdepth": {
+      "val_bpb": 0.2624,
+      "combined_struct_f1": 0.6103,
+      "html_tag_f1": 0.7392,
+      "tailwind_class_f1": 0.5573,
+      "tailwind_color_f1": 0.6844,
+      "char_4gram_f1": 0.5931
+    },
+    "bpb_improvement": -0.0157,
+    "combined_struct_f1_gain_pts": 1.35
+  },
+  "test3_latent_visual_reranking_best_of_8": {
+    "k_candidates": 8,
+    "temperature": 0.8,
+    "eval_s": 23.51,
+    "single_site_rerank_latency_ms": 2.307,
+    "batched_rerank_latency_ms_per_site": 0.428,
+    "single_shot_greedy": {
+      "combined_struct_f1": 0.6103,
+      "html_tag_f1": 0.7392,
+      "tailwind_class_f1": 0.5573,
+      "tailwind_color_f1": 0.6844,
+      "char_4gram_f1": 0.5931,
+      "latent_cos_to_screenshot": 0.5178,
+      "latent_cos_to_gt_code": 0.4877
+    },
+    "sample_mean_of_8": {
+      "combined_struct_f1": 0.5862,
+      "html_tag_f1": 0.723,
+      "tailwind_class_f1": 0.5312,
+      "tailwind_color_f1": 0.6452,
+      "char_4gram_f1": 0.5714
+    },
+    "latent_reranked_top1": {
+      "combined_struct_f1": 0.5992,
+      "html_tag_f1": 0.738,
+      "tailwind_class_f1": 0.5449,
+      "tailwind_color_f1": 0.6577,
+      "char_4gram_f1": 0.5867,
+      "latent_cos_to_screenshot": 0.6252,
+      "latent_cos_to_gt_code": 0.5167
+    },
+    "oracle_best_of_8": {
+      "combined_struct_f1": 0.7186,
+      "html_tag_f1": 0.8816,
+      "tailwind_class_f1": 0.6812,
+      "tailwind_color_f1": 0.816,
+      "char_4gram_f1": 0.6915
+    },
+    "rerank_vs_greedy_struct_f1_gain_pts": -1.11,
+    "rerank_vs_sample_mean_struct_f1_gain_pts": 1.3
+  },
+  "sample_unseen_generations": [
+    {
+      "unseen_idx": 0,
+      "retrieval_rank": 3,
+      "paired_cosine": 0.5202,
+      "gt_html_256": "<body class=\"bg-yellow-500\"> <div class=\"container mx-auto px-4 py-8\"> <h1 class=\"text-4xl text-center font-bold mb-8\">Welcome to our Recipe Blog</h1> <div class=\"flex flex-wrap -mx-4\"> <div class=\"w-full md:w-1/2 px-4 mb-8\"> <h2 class=\"text-2xl font-bold ",
+      "model_a_ar_greedy": "<body class=\"bg-yellow-500\"> <div class=\"container mx-auto px-4 py-8\"> <h1 class=\"text-4xl font-bold text-center text-gray-800\">Welcome to Our Real Estate Agency</h1> <p class=\"text-center text-gray-600 mt-4\"> At our real estate agency, we are committed to",
+      "model_b_jepa_greedy": "<body class=\"bg-yellow-500\"> <div class=\"container mx-auto px-4 py-8\"> <h1 class=\"text-4xl font-bold text-center mb-8\">Welcome to Our Real Estate Agency</h1> <p class=\"text-xl text-center mt-8\"> At our real estate agency, we are committed to providing you ",
+      "model_b_jepa_best_of_8": "<body class=\"bg-yellow-500 text-white\"> <div class=\"container mx-auto px-4 py-12\"> <h1 class=\"text-4xl font-bold mb-4\">Welcome to Our Automotive Store</h1> <p class=\"text-lg text-center text-green-500 mb-8\"> At our real estate agency, we are commmitted to "
+    },
+    {
+      "unseen_idx": 1,
+      "retrieval_rank": 1,
+      "paired_cosine": 0.5941,
+      "gt_html_256": "<body class=\"bg-black text-white\"> <header class=\"flex justify-center items-center h-64\"> <img src=\"https://source.unsplash.com/random/300x200/?logo\" alt=\"Art Gallery Logo\" class=\"h-32\"> </header> <nav class=\"flex justify-center items-center h-16\"> <ul cla",
+      "model_a_ar_greedy": "<body class=\"bg-black text-white\"> <header class=\"flex justify-center items-center h-64\"> <img src=\"https://source.unsplash.com/random/300x200/?logo\" alt=\"Logo\" class=\"h-16\"> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex justify-center",
+      "model_b_jepa_greedy": "<body class=\"bg-black text-white\"> <header class=\"flex justify-between items-center p-4\"> <img src=\"https://source.unsplash.com/random/100x100/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"hover:text-black\">About<",
+      "model_b_jepa_best_of_8": "<body class=\"bg-90 text-white\"> <header class=\"flex justify-between items-center p-4\"> <img src=\"https://source.unsplash.com/random/100x100/?law\" alt=\"Logo\" class=\"h-10\"> <nav class=\"flex justify-between items-center\"> <a href=\"#\" class=\"text-white hover:t"
+    },
+    {
+      "unseen_idx": 2,
+      "retrieval_rank": 35,
+      "paired_cosine": 0.3447,
+      "gt_html_256": "<body class=\"bg-gray-200\"> <header class=\"flex flex-col items-center justify-center h-screen bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?business')\"> <nav class=\"flex justify-center w-full p-4\"> <ul class=",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?tech\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <h1 class=\"text-5xl text-white font-bold\">W",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?restaurant\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"https://source.unsplash.com",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x900/?food\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"https://source.unsplash.com/rando"
+    },
+    {
+      "unseen_idx": 3,
+      "retrieval_rank": 44,
+      "paired_cosine": 0.3102,
+      "gt_html_256": "<body class=\"bg-gray-100\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Education Institute</span> </div> <div cla",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">T",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">T",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">R"
+    },
+    {
+      "unseen_idx": 4,
+      "retrieval_rank": 4,
+      "paired_cosine": 0.7286,
+      "gt_html_256": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <ul class=\"flex space-x-6\"> <li><a href=\"#services\" class=\"text-gray-800 hover:text-gray-500\">Services</a></li> <li><a href=\"#portfolio\" class=\"text-gray-800 hover:text-gray-500\">Portfolio</a></li",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-white text-gray-800\"> <div class=\"container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center\"> <a class=\"flex title-font font-medium items-center text-gray-90",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <ul class=\"flex space-x-6\"> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Home</a></li> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">About</a></li> <li><a href=\"#\" class=\"",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <ul class=\"flex space-x-6\"> <lime-a><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Fashion Prtfits</a></li> <li><a href=\"#\" class=\"text-gray-500 hover:text-gray-600\">Beaus</a></li> <li><a h"
+    },
+    {
+      "unseen_idx": 5,
+      "retrieval_rank": 123,
+      "paired_cosine": 0.1602,
+      "gt_html_256": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">E",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100\"> <div class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x900/?travel\" alt=\"Travel Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <div class=\"text-center\"> <h1 class=\"text-5x",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?food\" alt=\"Food Image\" class=\"w-full h-64 object-cover\"> <div class=\"absolute top-0 w-full h-full flex justify-center\"> <h1 class=\"text-4xl font-bol",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?travel\" alt=\"Header Image\" class=\"w-full h-64 object-cover\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"path_to_your_"
+    },
+    {
+      "unseen_idx": 6,
+      "retrieval_rank": 33,
+      "paired_cosine": 0.2632,
+      "gt_html_256": "<body class=\"font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?nature');\"> <header class=\"bg-white shadow\"> <div class=\"container mx-auto flex it",
+      "model_a_ar_greedy": "<body class=\"font-sans leading-normal tracking-normal\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?food')\"> <div class=\"container mx-auto f",
+      "model_b_jepa_greedy": "<body class=\"font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?food')\"> <nav class=\"container mx-auto px-6 py-4\"> <ul class=\"flex justify-betwee",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-center bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?food')\"> <nav class=\"contai"
+    },
+    {
+      "unseen_idx": 7,
+      "retrieval_rank": 12,
+      "paired_cosine": 0.37,
+      "gt_html_256": "<body class=\"bg-green-100\"> <div class=\"flex\"> <div class=\"w-1/4 bg-green-500 text-white p-4\"> <img src=\"https://source.unsplash.com/random/100x100/?travel\" alt=\"Logo\" class=\"mb-4\"> <nav> <ul> <li class=\"mb-2\"><a href=\"#\" class=\"text-white\">Home</a></li> <",
+      "model_a_ar_greedy": "<body class=\"bg-green-100\"> <header class=\"bg-green-500 text-white p-4\"> <div class=\"container mx-auto flex justify-between items-center\"> <h1 class=\"text-2xl font-bold\">Healthcare Provider</h1> <img src=\"https://source.unsplash.com/random/100x100/?logo\" a",
+      "model_b_jepa_greedy": "<body class=\"bg-green-100\"> <header class=\"bg-green-500 text-white p-4\"> <h1 class=\"text-4xl font-bold\">Event Organization</h1> <p class=\"mt-4\"> At our travel agency, we specialize in providing unforgettable treeducttion to meducation ton meducents ments i",
+      "model_b_jepa_best_of_8": "<body class=\"bg-green-100\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-green-500 text-white p-4 mb-4 mb-4\"> <h1 class=\"text-4xl mb-4\">Welcome to Our Enonvironmenmentaliory</h1> <p class=\"text-xl text-center my-8\"> At our real estate paremie"
+    }
+  ],
+  "artifacts": {
+    "report_json": "artifacts/claim5a_websight/claim5a_websight_report.json",
+    "figure_png": "artifacts/claim5a_websight/fig_claim5a_websight_real.png"
+  }
+}

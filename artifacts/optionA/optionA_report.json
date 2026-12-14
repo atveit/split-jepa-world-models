@@ -1,0 +1,108 @@
+{
+  "metrics": {
+    "train_s": 465.5,
+    "gamma": 0.05,
+    "steps": 1000,
+    "erank_53": 5.27,
+    "testb_t35_4cls": 1.0,
+    "testb_t53_4cls": 1.0,
+    "testb_t53_r2": 0.9985,
+    "direct_psnr_db": 43.05,
+    "direct_zt_on": 0.8194,
+    "direct_zt_off": 0.2361,
+    "direct_zt_on_noanchor": 0.8472,
+    "direct_cfr_target_match": 0.875,
+    "direct_cfr_flip_rate": 0.9444,
+    "ar10_psnr_db": 42.3,
+    "ar10_zt_on": 0.7778,
+    "ar10_zt_off": 0.3056,
+    "ar10_cfr_target_match": 0.8194
+  },
+  "loss_log": [
+    {
+      "step": 1,
+      "elapsed_s": 1.1,
+      "loss_fm": 0.0478,
+      "loss_core": 6.0089,
+      "sadl_k_over_q": 0.208
+    },
+    {
+      "step": 250,
+      "elapsed_s": 113.3,
+      "loss_fm": 0.0557,
+      "loss_core": 0.2293,
+      "sadl_k_over_q": 0.452
+    },
+    {
+      "step": 500,
+      "elapsed_s": 226.3,
+      "loss_fm": 0.0336,
+      "loss_core": 0.1631,
+      "sadl_k_over_q": 0.466
+    },
+    {
+      "step": 750,
+      "elapsed_s": 346.6,
+      "loss_fm": 0.0188,
+      "loss_core": 0.1414,
+      "sadl_k_over_q": 0.51
+    },
+    {
+      "step": 1000,
+      "elapsed_s": 465.4,
+      "loss_fm": 0.013,
+      "loss_core": 0.1414,
+      "sadl_k_over_q": 0.51
+    }
+  ],
+  "testb_curves": [
+    {
+      "t": 0,
+      "hidden_4cls_acc": 0.25,
+      "probe_r2": 1.0,
+      "block_xyz_rmse_cm": 0.0
+    },
+    {
+      "t": 8,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.999,
+      "block_xyz_rmse_cm": 0.89
+    },
+    {
+      "t": 17,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.999,
+      "block_xyz_rmse_cm": 0.65
+    },
+    {
+      "t": 26,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.9952,
+      "block_xyz_rmse_cm": 1.87
+    },
+    {
+      "t": 35,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.9978,
+      "block_xyz_rmse_cm": 1.39
+    },
+    {
+      "t": 44,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.9949,
+      "block_xyz_rmse_cm": 1.63
+    },
+    {
+      "t": 53,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.9985,
+      "block_xyz_rmse_cm": 1.0
+    },
+    {
+      "t": 63,
+      "hidden_4cls_acc": 1.0,
+      "probe_r2": 0.9994,
+      "block_xyz_rmse_cm": 0.54
+    }
+  ]
+}

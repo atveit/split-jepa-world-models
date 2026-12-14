@@ -1,0 +1,49 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "elapsed_s": 340.3,
+  "results": {
+    "AR_GPT_baseline": {
+      "params": 25385984,
+      "prose_bpb": 0.926,
+      "symbolic_exact_match": 0.2031,
+      "symbolic_digit_acc": 0.6953,
+      "decode_tok_per_s": 8228.4
+    },
+    "TextJEPA_BD_gamma_0.0": {
+      "gamma": 0.0,
+      "params": 27965026,
+      "prose_bpb": 2.145,
+      "symbolic_exact_match": 0.0781,
+      "symbolic_digit_acc": 0.5924,
+      "decode_tok_per_s": 47692.7,
+      "speedup_vs_ar": 5.8
+    },
+    "TextJEPA_BD_gamma_0.05": {
+      "gamma": 0.05,
+      "params": 27965026,
+      "prose_bpb": 2.128,
+      "symbolic_exact_match": 0.0762,
+      "symbolic_digit_acc": 0.5781,
+      "decode_tok_per_s": 48466.6,
+      "speedup_vs_ar": 5.89
+    },
+    "TextJEPA_BD_gamma_0.2": {
+      "gamma": 0.2,
+      "params": 27965026,
+      "prose_bpb": 2.107,
+      "symbolic_exact_match": 0.0625,
+      "symbolic_digit_acc": 0.6191,
+      "decode_tok_per_s": 47184.5,
+      "speedup_vs_ar": 5.73
+    },
+    "TextJEPA_BD_gamma_1.0": {
+      "gamma": 1.0,
+      "params": 27965026,
+      "prose_bpb": 2.086,
+      "symbolic_exact_match": 0.1523,
+      "symbolic_digit_acc": 0.6562,
+      "decode_tok_per_s": 48467.7,
+      "speedup_vs_ar": 5.89
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "elapsed_s": 472.5,
+  "arms": {
+    "A_v2_vision_only_masked": {
+      "train_s": 38.8,
+      "vis_only_semantic_skill_acc": 0.35,
+      "vis_proprio_r2": -0.1136,
+      "vis_fwd_cos": 0.9945,
+      "vis_goal_act_mse": 0.197,
+      "erank_vis": 55.03
+    },
+    "C_v2_joint_infonce_masked": {
+      "train_s": 31.4,
+      "vis_only_semantic_skill_acc": 0.5417,
+      "vis_proprio_r2": -0.0744,
+      "vis_fwd_cos": 0.997,
+      "vis_goal_act_mse": 0.2215,
+      "erank_vis": 27.62,
+      "cross_modal_exact_r5": 0.1417,
+      "cross_modal_skill_r5": 0.6417,
+      "lang_goal_act_mse": 0.2238,
+      "erank_txt": 36.68
+    },
+    "E_v2_shuffled_text_null": {
+      "train_s": 32.6,
+      "vis_only_semantic_skill_acc": 0.4,
+      "vis_proprio_r2": 0.0243,
+      "vis_fwd_cos": 0.9968,
+      "vis_goal_act_mse": 0.2131,
+      "erank_vis": 44.07,
+      "cross_modal_exact_r5": 0.025,
+      "cross_modal_skill_r5": 0.125,
+      "lang_goal_act_mse": 0.2133,
+      "erank_txt": 40.02
+    }
+  }
+}

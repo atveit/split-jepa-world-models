@@ -1,0 +1,140 @@
+{
+  "claim": "Claim 5A-1 v2: Spatial-64 Patch Ablation (Fixing the 1D CLS Coordinate Bottleneck)",
+  "device": "NVIDIA H100 80GB HBM3",
+  "elapsed_s": 348.4,
+  "models": {
+    "ar_spatial64_params_m": 29.28,
+    "ar_spatial64_train_s": 86.42,
+    "jepa_spatial64_params_m": 49.11,
+    "jepa_spatial64_train_s": 159.59,
+    "steps": 3000,
+    "batch_size": 128
+  },
+  "v1_reference_1d_cls": {
+    "open_loop_ar_v1": {
+      "exact_edit_match_pct": 17.58,
+      "rendered_psnr_db": 23.62,
+      "op_and_id_acc_pct": 93.75,
+      "color_acc_pct": 78.91
+    },
+    "split_jepa_v1_1shot": {
+      "exact_edit_match_pct": 1.95,
+      "rendered_psnr_db": 18.22,
+      "op_and_id_acc_pct": 97.27,
+      "color_acc_pct": 83.2
+    },
+    "split_jepa_v1_k8": {
+      "exact_edit_match_pct": 2.34,
+      "rendered_psnr_db": 18.39,
+      "op_and_id_acc_pct": 96.88,
+      "color_acc_pct": 82.81
+    }
+  },
+  "test1_forward_renderer_v2": {
+    "fwd_state_r1_pct": 99.22,
+    "fwd_state_r5_pct": 99.61,
+    "fwd_delta_r1_pct": 72.27,
+    "fwd_delta_r5_pct": 94.14,
+    "fwd_state_cos": 0.961,
+    "fwd_delta_cos": 0.8794,
+    "hard_neg_1attr_acc_pct": 89.84,
+    "erank_vis": 17.92,
+    "erank_code": 12.91,
+    "jepa_fwd_ms_per_transition": 0.00476,
+    "jepa_k8_score_ms": 1.196,
+    "pil_render_ms_per_transition": 0.1685,
+    "pil_k8_render_ms": 1.348,
+    "latent_vs_render_speedup_x": 35.4
+  },
+  "model_a_v2_ar_spatial64": {
+    "syntax_valid_pct": 100.0,
+    "exact_edit_match_pct": 98.05,
+    "op_and_id_acc_pct": 99.61,
+    "color_acc_pct": 100.0,
+    "rendered_psnr_db": 49.36,
+    "pixel_mae": 0.17
+  },
+  "model_b_v2_jepa_1shot": {
+    "syntax_valid_pct": 100.0,
+    "exact_edit_match_pct": 96.09,
+    "op_and_id_acc_pct": 99.61,
+    "color_acc_pct": 99.61,
+    "rendered_psnr_db": 48.81,
+    "pixel_mae": 0.27
+  },
+  "model_b_v2_jepa_k8_anchored": {
+    "syntax_valid_pct": 100.0,
+    "exact_edit_match_pct": 95.7,
+    "op_and_id_acc_pct": 99.61,
+    "color_acc_pct": 100.0,
+    "rendered_psnr_db": 48.67,
+    "pixel_mae": 0.29,
+    "oracle_k8_exact_pct": 96.09
+  },
+  "model_b_v2_jepa_k8_pure_sampled": {
+    "syntax_valid_pct": 100.0,
+    "exact_edit_match_pct": 95.7,
+    "op_and_id_acc_pct": 99.61,
+    "color_acc_pct": 100.0,
+    "rendered_psnr_db": 48.68,
+    "pixel_mae": 0.28
+  },
+  "sample_predictions": [
+    {
+      "idx": 0,
+      "gt": "EDIT id=3 SET cx=192 cy=064 r=032 fill=#ef4444;",
+      "ar_v2": "EDIT id=3 SET cx=192 cy=064 r=032 fill=#ef4444;",
+      "jepa_v2_1shot": "EDIT id=3 SET cx=192 cy=064 r=032 fill=#ef4444;",
+      "jepa_v2_k8": "EDIT id=3 SET cx=192 cy=064 r=032 fill=#ef4444;"
+    },
+    {
+      "idx": 1,
+      "gt": "ADD circle id=3 cx=208 cy=080 r=032 fill=#ec4899;",
+      "ar_v2": "ADD circle id=3 cx=208 cy=080 r=032 fill=#ec4899;",
+      "jepa_v2_1shot": "ADD circle id=3 cx=208 cy=080 r=032 fill=#ec4899;",
+      "jepa_v2_k8": "ADD circle id=3 cx=208 cy=080 r=032 fill=#ec4899;"
+    },
+    {
+      "idx": 2,
+      "gt": "EDIT id=1 SET x=144 y=144 w=048 h=048 fill=#06b6d4;",
+      "ar_v2": "EDIT id=1 SET x=144 y=144 w=048 h=048 fill=#06b6d4;",
+      "jepa_v2_1shot": "EDIT id=1 SET x=144 y=144 w=048 h=048 fill=#06b6d4;",
+      "jepa_v2_k8": "EDIT id=1 SET x=144 y=144 w=048 h=048 fill=#06b6d4;"
+    },
+    {
+      "idx": 3,
+      "gt": "EDIT id=1 SET x=160 y=192 w=080 h=048 fill=#06b6d4;",
+      "ar_v2": "EDIT id=1 SET x=160 y=192 w=080 h=048 fill=#06b6d4;",
+      "jepa_v2_1shot": "EDIT id=1 SET x=160 y=192 w=080 h=048 fill=#06b6d4;",
+      "jepa_v2_k8": "EDIT id=1 SET x=160 y=192 w=080 h=048 fill=#06b6d4;"
+    },
+    {
+      "idx": 4,
+      "gt": "EDIT id=3 SET cx=128 cy=144 r=016 fill=#3b82f6;",
+      "ar_v2": "EDIT id=3 SET cx=128 cy=144 r=016 fill=#3b82f6;",
+      "jepa_v2_1shot": "EDIT id=3 SET cx=128 cy=144 r=016 fill=#3b82f6;",
+      "jepa_v2_k8": "EDIT id=3 SET cx=128 cy=144 r=016 fill=#3b82f6;"
+    },
+    {
+      "idx": 5,
+      "gt": "EDIT id=2 SET x=096 y=080 w=096 h=016 fill=#8b5cf6;",
+      "ar_v2": "EDIT id=2 SET x=096 y=080 w=096 h=016 fill=#8b5cf6;",
+      "jepa_v2_1shot": "EDIT id=2 SET x=096 y=080 w=096 h=016 fill=#8b5cf6;",
+      "jepa_v2_k8": "EDIT id=2 SET x=096 y=080 w=096 h=016 fill=#8b5cf6;"
+    },
+    {
+      "idx": 6,
+      "gt": "EDIT id=3 SET cx=192 cy=144 r=032 fill=#10b981;",
+      "ar_v2": "EDIT id=3 SET cx=192 cy=144 r=032 fill=#10b981;",
+      "jepa_v2_1shot": "EDIT id=3 SET cx=192 cy=144 r=032 fill=#10b981;",
+      "jepa_v2_k8": "EDIT id=3 SET cx=192 cy=144 r=032 fill=#10b981;"
+    },
+    {
+      "idx": 7,
+      "gt": "EDIT id=1 SET x=016 y=032 w=048 h=064 fill=#ec4899;",
+      "ar_v2": "EDIT id=1 SET x=016 y=032 w=048 h=064 fill=#ec4899;",
+      "jepa_v2_1shot": "EDIT id=1 SET x=016 y=032 w=048 h=064 fill=#ec4899;",
+      "jepa_v2_k8": "EDIT id=1 SET x=016 y=032 w=048 h=064 fill=#ec4899;"
+    }
+  ]
+}

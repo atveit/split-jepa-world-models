@@ -1,0 +1,77 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "total_elapsed_s": 916.1,
+  "dataset": {
+    "n_episodes": 900,
+    "vocab_size": 83,
+    "enc_s": 476.6
+  },
+  "claim2_arms": {
+    "A_vision_only": {
+      "vis_proprio_r2": 0.3517,
+      "vis_goal_act_mse": 0.0169,
+      "vis_goal_act_cos": 0.8942,
+      "vis_fwd_cos": 0.9809,
+      "erank_vis": 70.33
+    },
+    "B_text_only": {
+      "txt_skill_recall1": 0.9667,
+      "txt_skill_recall5": 0.9944,
+      "erank_txt": 71.88
+    },
+    "C_joint_unfrozen_sadl": {
+      "vis_proprio_r2": 0.3573,
+      "vis_goal_act_mse": 0.0171,
+      "vis_goal_act_cos": 0.8903,
+      "vis_fwd_cos": 0.9857,
+      "erank_vis": 97.61,
+      "txt_skill_recall1": 0.9556,
+      "txt_skill_recall5": 0.9889,
+      "erank_txt": 70.34,
+      "lang_goal_act_mse": 0.0178,
+      "lang_goal_act_cos": 0.8793,
+      "platonic_txt_vis_cos": 0.7502,
+      "cross_modal_retrieval_r5": 0.0778
+    },
+    "D_frozen_vision": {
+      "vis_proprio_r2": 0.3517,
+      "vis_goal_act_mse": 0.1351,
+      "vis_goal_act_cos": 0.9169,
+      "vis_fwd_cos": 0.9807,
+      "erank_vis": 70.33,
+      "txt_skill_recall1": 0.9611,
+      "txt_skill_recall5": 0.9778,
+      "erank_txt": 53.85,
+      "lang_goal_act_mse": 0.1379,
+      "lang_goal_act_cos": 0.9086,
+      "platonic_txt_vis_cos": 0.4921,
+      "cross_modal_retrieval_r5": 0.1056
+    },
+    "E_shuffled_text_null": {
+      "vis_proprio_r2": 0.3569,
+      "vis_goal_act_mse": 0.0194,
+      "vis_goal_act_cos": 0.879,
+      "vis_fwd_cos": 0.9832,
+      "erank_vis": 104.28,
+      "txt_skill_recall1": 0.9556,
+      "txt_skill_recall5": 0.9833,
+      "erank_txt": 77.38,
+      "lang_goal_act_mse": 0.0197,
+      "lang_goal_act_cos": 0.8716,
+      "platonic_txt_vis_cos": 0.7521,
+      "cross_modal_retrieval_r5": 0.0222
+    }
+  },
+  "claim4_zero_search_vs_cem": {
+    "direct_1pass_ms": 0.305,
+    "direct_1pass_hz": 3279.0,
+    "cem_30x128_ms": 16.96,
+    "cem_30x128_hz": 59.0,
+    "speedup_factor": 55.6,
+    "vis_goal_mse_1pass": 0.0203,
+    "vis_goal_mse_cem": 3.3527,
+    "txt_goal_mse_1pass": 0.0212,
+    "txt_goal_mse_cem": 3.5299,
+    "forward_latent_mse_1pass": 0.0267
+  }
+}

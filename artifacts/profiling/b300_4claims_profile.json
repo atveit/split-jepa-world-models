@@ -1,0 +1,362 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA B300 SXM6 PC",
+    "compute_capability": "103",
+    "total_vram_gb": 267.7,
+    "torch_version": "2.9.1+cu128",
+    "cuda_version": "12.8",
+    "notes": [
+      "PyTorch 2.9.1+cu128 bundled CUPTI returns CUPTI_ERROR_INVALID_DEVICE (2) on Blackwell Ultra sm_103a.",
+      "PyTorch 2.9.1+cu128 bundled Triton ptxas does not yet define sm_103a (blocks torch.compile Inductor until CUDA 13 ptxas).",
+      "Hardware torch.cuda.Event(enable_timing=True) and native CUDA Graphs work at full speed on sm_103a."
+    ]
+  },
+  "claim1": {
+    "scaling_bench": {
+      "15M": {
+        "wall_ms_per_step": 44.0447,
+        "gpu_stream_ms_per_step": 44.0395,
+        "peak_vram_mb": 1446.2,
+        "params_m": 13.19,
+        "frames_per_sec": 5812.3
+      },
+      "50M": {
+        "wall_ms_per_step": 55.8629,
+        "gpu_stream_ms_per_step": 55.8592,
+        "peak_vram_mb": 3813.5,
+        "params_m": 46.79,
+        "frames_per_sec": 4582.6
+      },
+      "150M": {
+        "wall_ms_per_step": 77.7224,
+        "gpu_stream_ms_per_step": 77.7184,
+        "peak_vram_mb": 7341.0,
+        "params_m": 124.24,
+        "frames_per_sec": 3293.8
+      },
+      "300M": {
+        "wall_ms_per_step": 116.7479,
+        "gpu_stream_ms_per_step": 116.7443,
+        "peak_vram_mb": 13529.8,
+        "params_m": 269.75,
+        "frames_per_sec": 2192.8
+      }
+    },
+    "core50m_stages_b16": {
+      "1_enc_vis": {
+        "gpu_ms_per_step": 4.6365,
+        "cpu_dispatch_ms_per_step": 2.4193,
+        "calls_per_step": 1.0,
+        "pct_gpu": 8.28
+      },
+      "2_recurrent_pred_ram_T15": {
+        "gpu_ms_per_step": 5.3389,
+        "cpu_dispatch_ms_per_step": 13.771,
+        "calls_per_step": 1.0,
+        "pct_gpu": 9.53
+      },
+      "3_bn_proj_sigreg": {
+        "gpu_ms_per_step": 0.179,
+        "cpu_dispatch_ms_per_step": 0.3573,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.32
+      },
+      "4_sadl_fp32_logdet_cca": {
+        "gpu_ms_per_step": 2.0384,
+        "cpu_dispatch_ms_per_step": 2.1401,
+        "calls_per_step": 1.0,
+        "pct_gpu": 3.64
+      },
+      "5_backward": {
+        "gpu_ms_per_step": 40.5495,
+        "cpu_dispatch_ms_per_step": 33.1464,
+        "calls_per_step": 1.0,
+        "pct_gpu": 72.39
+      },
+      "6_optimizer_adamw": {
+        "gpu_ms_per_step": 3.2696,
+        "cpu_dispatch_ms_per_step": 0.9737,
+        "calls_per_step": 1.0,
+        "pct_gpu": 5.84
+      }
+    },
+    "core50m_top_aten_ops": [
+      {
+        "op": "aten::mm",
+        "self_cpu_ms_per_step": 5.5284,
+        "calls_per_step": 754.0
+      },
+      {
+        "op": "aten::copy_",
+        "self_cpu_ms_per_step": 4.7369,
+        "calls_per_step": 1701.0
+      },
+      {
+        "op": "aten::add_",
+        "self_cpu_ms_per_step": 3.4146,
+        "calls_per_step": 1284.0
+      },
+      {
+        "op": "aten::addmm",
+        "self_cpu_ms_per_step": 2.523,
+        "calls_per_step": 270.0
+      },
+      {
+        "op": "aten::empty",
+        "self_cpu_ms_per_step": 2.1198,
+        "calls_per_step": 2199.0
+      },
+      {
+        "op": "aten::sum",
+        "self_cpu_ms_per_step": 1.6806,
+        "calls_per_step": 412.0
+      },
+      {
+        "op": "aten::transpose",
+        "self_cpu_ms_per_step": 1.6204,
+        "calls_per_step": 3454.0
+      },
+      {
+        "op": "aten::view",
+        "self_cpu_ms_per_step": 1.3814,
+        "calls_per_step": 2289.0
+      },
+      {
+        "op": "aten::as_strided",
+        "self_cpu_ms_per_step": 1.375,
+        "calls_per_step": 4830.0
+      },
+      {
+        "op": "aten::_local_scalar_dense",
+        "self_cpu_ms_per_step": 1.2361,
+        "calls_per_step": 13.0
+      }
+    ],
+    "core50m_batch_roofline": {
+      "B=16": {
+        "wall_ms_per_step": 56.3249,
+        "gpu_stream_ms_per_step": 56.3198,
+        "peak_vram_mb": 3814.8,
+        "frames_per_sec": 4545.1
+      },
+      "B=64": {
+        "wall_ms_per_step": 90.9717,
+        "gpu_stream_ms_per_step": 90.9674,
+        "peak_vram_mb": 13246.7,
+        "frames_per_sec": 11256.2
+      },
+      "B=128": {
+        "wall_ms_per_step": 138.2187,
+        "gpu_stream_ms_per_step": 138.2139,
+        "peak_vram_mb": 25752.9,
+        "frames_per_sec": 14817.1
+      }
+    }
+  },
+  "claim3a": {
+    "dit_params_m": 251.54,
+    "dit_train_stages_b32": {
+      "1_dit_forward_13L": {
+        "gpu_ms_per_step": 5.34,
+        "cpu_dispatch_ms_per_step": 4.357,
+        "calls_per_step": 1.0,
+        "pct_gpu": 19.48
+      },
+      "2_flow_mse_loss": {
+        "gpu_ms_per_step": 0.0193,
+        "cpu_dispatch_ms_per_step": 0.0456,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.07
+      },
+      "3_dit_backward": {
+        "gpu_ms_per_step": 9.9855,
+        "cpu_dispatch_ms_per_step": 18.9893,
+        "calls_per_step": 1.0,
+        "pct_gpu": 36.43
+      },
+      "4_dit_optimizer_adamw": {
+        "gpu_ms_per_step": 12.0624,
+        "cpu_dispatch_ms_per_step": 0.6248,
+        "calls_per_step": 1.0,
+        "pct_gpu": 44.01
+      }
+    },
+    "dit_train_roofline": {
+      "B=32": {
+        "wall_ms_per_step": 27.4175,
+        "gpu_stream_ms_per_step": 27.4148,
+        "peak_vram_mb": 6014.5,
+        "samples_per_sec": 1167.1
+      },
+      "B=128": {
+        "wall_ms_per_step": 58.2882,
+        "gpu_stream_ms_per_step": 58.2837,
+        "peak_vram_mb": 13752.3,
+        "samples_per_sec": 2196.0
+      },
+      "B=256": {
+        "wall_ms_per_step": 101.5872,
+        "gpu_stream_ms_per_step": 101.5826,
+        "peak_vram_mb": 24043.1,
+        "samples_per_sec": 2520.0
+      }
+    },
+    "infer_b1_stages": {
+      "1_core50m_1step": {
+        "gpu_ms_per_step": 5.101,
+        "cpu_dispatch_ms_per_step": 5.1088,
+        "calls_per_step": 1.0,
+        "pct_gpu": 24.31
+      },
+      "2_dit250m_4step_cfg": {
+        "gpu_ms_per_step": 15.8823,
+        "cpu_dispatch_ms_per_step": 15.8894,
+        "calls_per_step": 1.0,
+        "pct_gpu": 75.69
+      }
+    },
+    "infer_b1_eager": {
+      "wall_ms_per_step": 22.9629,
+      "gpu_stream_ms_per_step": 22.9613,
+      "peak_vram_mb": 3005.4,
+      "fps": 43.5
+    },
+    "infer_b1_cudagraph": {
+      "wall_ms_per_step": 4.2931,
+      "gpu_stream_ms_per_step": 4.2923,
+      "peak_vram_mb": 3016.6,
+      "fps": 232.9
+    },
+    "infer_cudagraph_speedup": 5.35
+  },
+  "claim2_4": {
+    "train_b32_t8": {
+      "wall_ms_per_step": 45.4374,
+      "gpu_stream_ms_per_step": 45.4341,
+      "peak_vram_mb": 3283.5
+    },
+    "calvin_stages": {
+      "1_enc_vis": {
+        "gpu_ms_per_step": 9.1027,
+        "cpu_dispatch_ms_per_step": 7.2409,
+        "calls_per_step": 1.0,
+        "pct_gpu": 18.22
+      },
+      "2_enc_txt": {
+        "gpu_ms_per_step": 0.4133,
+        "cpu_dispatch_ms_per_step": 1.1887,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.83
+      },
+      "3_fwd_dynamics": {
+        "gpu_ms_per_step": 0.4278,
+        "cpu_dispatch_ms_per_step": 0.797,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.86
+      },
+      "4_intent_to_action": {
+        "gpu_ms_per_step": 0.2752,
+        "cpu_dispatch_ms_per_step": 0.7348,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.55
+      },
+      "5_sigreg_epps_pulley": {
+        "gpu_ms_per_step": 4.6055,
+        "cpu_dispatch_ms_per_step": 5.6877,
+        "calls_per_step": 1.0,
+        "pct_gpu": 9.22
+      },
+      "6_sadl_fp32_logdet_cca": {
+        "gpu_ms_per_step": 16.6722,
+        "cpu_dispatch_ms_per_step": 23.9008,
+        "calls_per_step": 1.0,
+        "pct_gpu": 33.37
+      },
+      "7_backward": {
+        "gpu_ms_per_step": 15.8428,
+        "cpu_dispatch_ms_per_step": 8.7475,
+        "calls_per_step": 1.0,
+        "pct_gpu": 31.71
+      },
+      "8_optimizer_adamw": {
+        "gpu_ms_per_step": 2.6233,
+        "cpu_dispatch_ms_per_step": 0.451,
+        "calls_per_step": 1.0,
+        "pct_gpu": 5.25
+      }
+    },
+    "planning_zero_search_ms": 1.4238,
+    "planning_cem_30x128_ms": 34.2205,
+    "planning_speedup": 24.0
+  },
+  "claim3b": {
+    "ar_train_b64": {
+      "wall_ms_per_step": 9.2601,
+      "gpu_stream_ms_per_step": 9.2579,
+      "peak_vram_mb": 1832.5
+    },
+    "text_jepa_train_b64": {
+      "wall_ms_per_step": 35.6746,
+      "gpu_stream_ms_per_step": 35.6725,
+      "peak_vram_mb": 1943.6
+    },
+    "text_jepa_stages": {
+      "1_chunk_encode": {
+        "gpu_ms_per_step": 0.0361,
+        "cpu_dispatch_ms_per_step": 0.1486,
+        "calls_per_step": 1.0,
+        "pct_gpu": 0.24
+      },
+      "2_sigreg_epps_pulley": {
+        "gpu_ms_per_step": 0.2471,
+        "cpu_dispatch_ms_per_step": 0.4049,
+        "calls_per_step": 1.0,
+        "pct_gpu": 1.65
+      },
+      "3_sadl_fp32_logdet_cca": {
+        "gpu_ms_per_step": 2.307,
+        "cpu_dispatch_ms_per_step": 6.1763,
+        "calls_per_step": 1.0,
+        "pct_gpu": 15.37
+      },
+      "4_jepa_causal_core": {
+        "gpu_ms_per_step": 1.557,
+        "cpu_dispatch_ms_per_step": 1.5651,
+        "calls_per_step": 1.0,
+        "pct_gpu": 10.37
+      },
+      "5_block_diffusion_dec": {
+        "gpu_ms_per_step": 1.2138,
+        "cpu_dispatch_ms_per_step": 0.7491,
+        "calls_per_step": 1.0,
+        "pct_gpu": 8.09
+      },
+      "6_backward": {
+        "gpu_ms_per_step": 7.7491,
+        "cpu_dispatch_ms_per_step": 4.9984,
+        "calls_per_step": 1.0,
+        "pct_gpu": 51.63
+      },
+      "7_optimizer_adamw": {
+        "gpu_ms_per_step": 1.8983,
+        "cpu_dispatch_ms_per_step": 0.275,
+        "calls_per_step": 1.0,
+        "pct_gpu": 12.65
+      }
+    },
+    "gen32_ar_b1": {
+      "wall_ms_per_step": 33.217,
+      "gpu_stream_ms_per_step": 33.2098,
+      "peak_vram_mb": 925.3,
+      "tok_per_sec": 963.4
+    },
+    "gen32_text_jepa_b1": {
+      "wall_ms_per_step": 11.5616,
+      "gpu_stream_ms_per_step": 11.5587,
+      "peak_vram_mb": 926.7,
+      "tok_per_sec": 2767.8
+    },
+    "gen32_speedup": 2.87
+  },
+  "total_profile_wall_sec": 46.18
+}

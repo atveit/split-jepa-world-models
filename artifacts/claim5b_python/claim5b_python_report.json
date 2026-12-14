@@ -1,0 +1,326 @@
+{
+  "claim": "Claim 5B: Executable Python Code World Model (Silent Latent Execution + Sandboxed exec() Bugfix pass@1)",
+  "device": "NVIDIA H100 80GB HBM3",
+  "seq_len": 160,
+  "prompt_len": 128,
+  "target_len": 32,
+  "train_examples": 24000,
+  "test_exec_total": 1000,
+  "test_fix_total": 1000,
+  "steps": 1800,
+  "batch_size": 128,
+  "elapsed_s": 242.1,
+  "results": {
+    "AR_GPT_8L_KV": {
+      "params": 25402368,
+      "train_s": 49.1,
+      "speedup_vs_ar": 1.0,
+      "n_exec_eval": 512,
+      "n_fix_eval": 512,
+      "exec_exact_match": 0.1211,
+      "exec_char_acc": 0.6978,
+      "exec_by_family": [
+        0.2073,
+        0.1013,
+        0.131,
+        0.0263,
+        0.1294,
+        0.1226
+      ],
+      "fix_exec_pass_at_1": 0.9531,
+      "fix_syntax_valid": 1.0,
+      "fix_string_exact": 0.9531,
+      "fix_by_family": [
+        0.9398,
+        0.9494,
+        1.0,
+        1.0,
+        1.0,
+        0.8256
+      ],
+      "decode_tok_per_s": 39057.5,
+      "exec_samples": [
+        {
+          "code": "def f(x,y):\n a=x+7\n for i in range(1,4): a=a+i*2 if a%3==0 else a+y-1\n return a",
+          "call": "f(06,06)",
+          "gt": "+027",
+          "pred": "+026",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*2+y for i in range(1,6) if (i+x)%2!=0]; return sum(v)+4",
+          "call": "f(14,01)",
+          "gt": "+025",
+          "pred": "+020",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): a=x+2; b=a*2-y; a=a+b if b>21 else b-6; return a+2*y",
+          "call": "f(17,02)",
+          "gt": "+059",
+          "pred": "+063",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*3+y for i in range(1,8) if (i+x)%3!=0]; return sum(v)+1",
+          "call": "f(17,04)",
+          "gt": "+065",
+          "pred": "+079",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): a=x*2+9; b=(a+y)//4; c=b*2-x if b>20 else b+y; return c+9",
+          "call": "f(18,16)",
+          "gt": "+040",
+          "pred": "+038",
+          "exact": false
+        }
+      ],
+      "fix_samples": [
+        {
+          "bug": "return sum(range(1,x+1))-y*4",
+          "gt_fix": "return sum(range(1,x+1))+y*4",
+          "pred_patch": "return sum(range(1,x+1))+y*4",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "return x-y if x>y else y*2+8",
+          "gt_fix": "return x+y if x>y else y*2+8",
+          "pred_patch": "return x+y if x>y else y*2+8",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x+5; b=a*3+2; return b+y",
+          "gt_fix": "a=x+5; b=a*3+2; return b-y",
+          "pred_patch": "a=x+5; b=a*3+2; return b-y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x*4-y; return a//2+9",
+          "gt_fix": "a=x*4+y; return a//2+9",
+          "pred_patch": "a=x*4+y; return a//2+9",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x-6; return a if a>y else y",
+          "gt_fix": "a=x+6; return a if a>y else y",
+          "pred_patch": "a=x+6; return a if a>y else y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        }
+      ]
+    },
+    "RecDepth_16L_CodeJEPA": {
+      "params": 26454016,
+      "inference_params": 25928704,
+      "train_s": 89.6,
+      "speedup_vs_ar": 0.57,
+      "n_exec_eval": 512,
+      "n_fix_eval": 512,
+      "exec_exact_match": 0.0723,
+      "exec_char_acc": 0.688,
+      "exec_by_family": [
+        0.0732,
+        0.0759,
+        0.0595,
+        0.0263,
+        0.1294,
+        0.066
+      ],
+      "fix_exec_pass_at_1": 0.9473,
+      "fix_syntax_valid": 1.0,
+      "fix_string_exact": 0.9473,
+      "fix_by_family": [
+        0.9398,
+        0.9367,
+        1.0,
+        1.0,
+        1.0,
+        0.8023
+      ],
+      "decode_tok_per_s": 22256.1,
+      "exec_samples": [
+        {
+          "code": "def f(x,y):\n a=x+7\n for i in range(1,4): a=a+i*2 if a%3==0 else a+y-1\n return a",
+          "call": "f(06,06)",
+          "gt": "+027",
+          "pred": "+026",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*2+y for i in range(1,6) if (i+x)%2!=0]; return sum(v)+4",
+          "call": "f(14,01)",
+          "gt": "+025",
+          "pred": "+019",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): a=x+2; b=a*2-y; a=a+b if b>21 else b-6; return a+2*y",
+          "call": "f(17,02)",
+          "gt": "+059",
+          "pred": "+060",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*3+y for i in range(1,8) if (i+x)%3!=0]; return sum(v)+1",
+          "call": "f(17,04)",
+          "gt": "+065",
+          "pred": "+079",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): a=x*2+9; b=(a+y)//4; c=b*2-x if b>20 else b+y; return c+9",
+          "call": "f(18,16)",
+          "gt": "+040",
+          "pred": "+036",
+          "exact": false
+        }
+      ],
+      "fix_samples": [
+        {
+          "bug": "return sum(range(1,x+1))-y*4",
+          "gt_fix": "return sum(range(1,x+1))+y*4",
+          "pred_patch": "return sum(range(1,x+1))+y*4",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "return x-y if x>y else y*2+8",
+          "gt_fix": "return x+y if x>y else y*2+8",
+          "pred_patch": "return x+y if x>y else y*2+8",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x+5; b=a*3+2; return b+y",
+          "gt_fix": "a=x+5; b=a*3+2; return b-y",
+          "pred_patch": "a=x+5; b=a*3+2; return b-y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x*4-y; return a//2+9",
+          "gt_fix": "a=x*4+y; return a//2+9",
+          "pred_patch": "a=x*4+y; return a//2+9",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x-6; return a if a>y else y",
+          "gt_fix": "a=x+6; return a if a>y else y",
+          "pred_patch": "a=x+6; return a if a>y else y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        }
+      ]
+    },
+    "Adaptive_20L_to_8L_Par4_CodeJEPA": {
+      "params": 26918280,
+      "inference_params": 26392968,
+      "train_s": 97.7,
+      "speedup_vs_ar": 3.38,
+      "n_exec_eval": 512,
+      "n_fix_eval": 512,
+      "exec_exact_match": 0.0664,
+      "exec_char_acc": 0.6821,
+      "exec_by_family": [
+        0.1585,
+        0.0127,
+        0.0833,
+        0.0132,
+        0.0588,
+        0.066
+      ],
+      "fix_exec_pass_at_1": 0.9551,
+      "fix_syntax_valid": 1.0,
+      "fix_string_exact": 0.9551,
+      "fix_by_family": [
+        0.9518,
+        0.9241,
+        1.0,
+        1.0,
+        1.0,
+        0.8488
+      ],
+      "decode_tok_per_s": 132201.9,
+      "exec_samples": [
+        {
+          "code": "def f(x,y):\n a=x+7\n for i in range(1,4): a=a+i*2 if a%3==0 else a+y-1\n return a",
+          "call": "f(06,06)",
+          "gt": "+027",
+          "pred": "+029",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*2+y for i in range(1,6) if (i+x)%2!=0]; return sum(v)+4",
+          "call": "f(14,01)",
+          "gt": "+025",
+          "pred": "+025",
+          "exact": true
+        },
+        {
+          "code": "def f(x,y): a=x+2; b=a*2-y; a=a+b if b>21 else b-6; return a+2*y",
+          "call": "f(17,02)",
+          "gt": "+059",
+          "pred": "+063",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): v=[i*3+y for i in range(1,8) if (i+x)%3!=0]; return sum(v)+1",
+          "call": "f(17,04)",
+          "gt": "+065",
+          "pred": "+079",
+          "exact": false
+        },
+        {
+          "code": "def f(x,y): a=x*2+9; b=(a+y)//4; c=b*2-x if b>20 else b+y; return c+9",
+          "call": "f(18,16)",
+          "gt": "+040",
+          "pred": "+035",
+          "exact": false
+        }
+      ],
+      "fix_samples": [
+        {
+          "bug": "return sum(range(1,x+1))-y*4",
+          "gt_fix": "return sum(range(1,x+1))+y*4",
+          "pred_patch": "return sum(range(1,x+1))+y*4",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "return x-y if x>y else y*2+8",
+          "gt_fix": "return x+y if x>y else y*2+8",
+          "pred_patch": "return x+y if x>y else y*2+8",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x+5; b=a*3+2; return b+y",
+          "gt_fix": "a=x+5; b=a*3+2; return b-y",
+          "pred_patch": "a=x+5; b=a*3+2; return b-y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x*4-y; return a//2+9",
+          "gt_fix": "a=x*4+y; return a//2+9",
+          "pred_patch": "a=x*4+y; return a//2+9",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        },
+        {
+          "bug": "a=x-6; return a if a>y else y",
+          "gt_fix": "a=x+6; return a if a>y else y",
+          "pred_patch": "a=x+6; return a if a>y else y",
+          "syntax_ok": true,
+          "exec_pass_at_1": true
+        }
+      ]
+    }
+  }
+}

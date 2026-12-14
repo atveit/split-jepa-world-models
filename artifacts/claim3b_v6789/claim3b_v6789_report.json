@@ -1,0 +1,79 @@
+{
+  "device": "NVIDIA H100 PCIe",
+  "elapsed_s": 828.8,
+  "results": {
+    "AR_GPT_baseline_KV": {
+      "params": 25385984,
+      "train_s": 75.6,
+      "prose_bpb": 0.757,
+      "symbolic_exact_match": 0.2852,
+      "symbolic_digit_acc": 0.7409,
+      "decode_tok_per_s": 94736.0,
+      "speedup_vs_ar": 1.0
+    },
+    "v3_BD3LM_LLMJEPA": {
+      "params": 26966626,
+      "train_s": 168.6,
+      "prose_bpb": 1.1344,
+      "symbolic_exact_match": 0.0371,
+      "symbolic_digit_acc": 0.5,
+      "decode_tok_per_s": 122796.0,
+      "speedup_vs_ar": 1.3
+    },
+    "v4_CALM_EnergyJEPA": {
+      "params": 26524296,
+      "ae_recon_acc": 1.0,
+      "train_s": 85.5,
+      "prose_bpb": 2.5,
+      "symbolic_exact_match": 0.1094,
+      "symbolic_digit_acc": 0.6686,
+      "decode_tok_per_s": 208906.4,
+      "speedup_vs_ar": 2.21
+    },
+    "v5_BD3LM_CODI_SilentJEPA": {
+      "params": 27482112,
+      "train_s": 371.2,
+      "prose_bpb": 2.1535,
+      "symbolic_exact_match": 0.0762,
+      "symbolic_digit_acc": 0.6621,
+      "decode_tok_per_s": 111661.4,
+      "speedup_vs_ar": 1.18
+    },
+    "v6_RecurrentDepth_16L_JEPA": {
+      "params": 26429440,
+      "train_s": 115.3,
+      "prose_bpb": 0.7397,
+      "symbolic_exact_match": 0.793,
+      "symbolic_digit_acc": 0.918,
+      "decode_tok_per_s": 48251.2,
+      "speedup_vs_ar": 0.51
+    },
+    "v7_BD3LM_FullMask_JEPA": {
+      "params": 26953728,
+      "train_s": 98.6,
+      "prose_bpb": 1.1063,
+      "symbolic_exact_match": 0.1016,
+      "symbolic_digit_acc": 0.6608,
+      "decode_tok_per_s": 120304.2,
+      "speedup_vs_ar": 1.27
+    },
+    "v8_BD3LM_StateSup_SilentJEPA_K8": {
+      "params": 27812480,
+      "train_s": 379.8,
+      "prose_bpb": 3.1684,
+      "symbolic_exact_match": 0.082,
+      "symbolic_digit_acc": 0.5872,
+      "decode_tok_per_s": 102836.7,
+      "speedup_vs_ar": 1.09
+    },
+    "v9_Hybrid_AR_SilentJEPA_Par4": {
+      "params": 26435592,
+      "train_s": 231.1,
+      "prose_bpb": 0.8183,
+      "symbolic_exact_match": 0.2598,
+      "symbolic_digit_acc": 0.7402,
+      "decode_tok_per_s": 259044.8,
+      "speedup_vs_ar": 2.73
+    }
+  }
+}

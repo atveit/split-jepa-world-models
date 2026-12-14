@@ -1,0 +1,104 @@
+{
+  "device": "NVIDIA GeForce RTX 5090",
+  "total_elapsed_s": 595.9,
+  "stage0_zero_pixel_leak": {
+    "max_pixel_diff_by_t": {
+      "0": 0,
+      "17": 0,
+      "26": 0,
+      "35": 0,
+      "44": 0,
+      "53": 0
+    },
+    "reopen_oracle": {
+      "empty": "empty",
+      "red": "red",
+      "blue": "blue",
+      "green": "green"
+    }
+  },
+  "stage1_dataset": {
+    "gen_s": 45.7,
+    "enc_s": 91.4,
+    "latent_leak_check": {
+      "0": 0.25,
+      "17": 0.25,
+      "35": 0.25,
+      "53": 0.25,
+      "63": 1.0
+    }
+  },
+  "stage2_scaling_and_testb": {
+    "resumed_from": "sealed_50m_core_fp16.pt"
+  },
+  "stage3_4_300m_and_gamma": {
+    "core_params": 52393996,
+    "shader_params": 251540512,
+    "total_params": 303934508,
+    "warmup_s": 124.7,
+    "shader_250m_4step_ms": 13.32,
+    "shader_250m_4step_fps": 75.1,
+    "sealed_testc_warmup": {
+      "gt_oracle_acc": 1.0,
+      "direct_psnr_db": 33.3,
+      "direct_cond1_zt_on_anchor_on": 0.2639,
+      "direct_cond2_zt_off_anchor_on": 0.2917,
+      "direct_cond3_zt_on_anchor_off": 0.3889,
+      "direct_cond4_cfr_target_match": 0.3194,
+      "direct_cond4_cfr_flip_rate": 0.8056,
+      "ar10_cond1_zt_on_anchor_on": 0.4444,
+      "ar10_cond2_zt_off_anchor_on": 0.2917,
+      "ar10_cond4_cfr_target_match": 0.4444
+    },
+    "gamma_sweep": [
+      {
+        "gamma": 0.0,
+        "elapsed_s": 44.5,
+        "erank_53": 1.69,
+        "testb_t35_4cls": 0.875,
+        "testb_t53_4cls": 0.875,
+        "testb_t53_r2": 0.7939,
+        "testc_psnr_db": 35.26,
+        "testc_zt_on": 0.3472,
+        "testc_zt_off": 0.2778,
+        "testc_cfr_match": 0.3611
+      },
+      {
+        "gamma": 0.05,
+        "elapsed_s": 85.5,
+        "erank_53": 3.39,
+        "testb_t35_4cls": 1.0,
+        "testb_t53_4cls": 1.0,
+        "testb_t53_r2": 0.9953,
+        "testc_psnr_db": 36.37,
+        "testc_zt_on": 0.6389,
+        "testc_zt_off": 0.2361,
+        "testc_cfr_match": 0.6111
+      },
+      {
+        "gamma": 0.2,
+        "elapsed_s": 85.3,
+        "erank_53": 3.82,
+        "testb_t35_4cls": 0.9861,
+        "testb_t53_4cls": 1.0,
+        "testb_t53_r2": 0.997,
+        "testc_psnr_db": 36.17,
+        "testc_zt_on": 0.5278,
+        "testc_zt_off": 0.2361,
+        "testc_cfr_match": 0.4722
+      },
+      {
+        "gamma": 1.0,
+        "elapsed_s": 85.4,
+        "erank_53": 3.96,
+        "testb_t35_4cls": 1.0,
+        "testb_t53_4cls": 1.0,
+        "testb_t53_r2": 0.9985,
+        "testc_psnr_db": 37.61,
+        "testc_zt_on": 0.6667,
+        "testc_zt_off": 0.2222,
+        "testc_cfr_match": 0.6389
+      }
+    ]
+  }
+}

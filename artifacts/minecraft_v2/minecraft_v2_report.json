@@ -1,0 +1,68 @@
+{
+  "device": "NVIDIA B300 SXM6 PC",
+  "n_gpus_used_for_encode": 4,
+  "stage1_data": {
+    "decode_s": 108.8,
+    "enc_s": 117.8,
+    "enc_img_per_s": 326.1,
+    "dcae_psnr_db": 25.86,
+    "n_frames": 38400
+  },
+  "stage2_core": {
+    "core_params": 52402196,
+    "train_s": 129.9,
+    "ms_per_step": 185.6,
+    "erank_final": 150.7,
+    "loss_fwd_final": 0.0042,
+    "probes_persistent_50m": {
+      "sin_yaw": -0.0332,
+      "cos_yaw": -0.0218,
+      "cum_pitch": 0.1732,
+      "cum_fwd": 0.5371,
+      "cum_lat": 0.2854,
+      "mean_r2": 0.1881
+    },
+    "probes_markov_50m": {
+      "sin_yaw": -0.0298,
+      "cos_yaw": -0.0815,
+      "cum_pitch": 0.0958,
+      "cum_fwd": 0.1101,
+      "cum_lat": -0.0813,
+      "mean_r2": 0.0026
+    }
+  },
+  "stage3_shader": {
+    "shader_params": 251540512,
+    "dit_train_s": 141.5,
+    "dit_frames_seen": 358400,
+    "dit_samples_per_s": 2532.9,
+    "dit_loss_fm_final": 1.4871,
+    "psnr_on_curve": {
+      "1": 20.78,
+      "5": 18.89,
+      "10": 16.39,
+      "20": 16.62,
+      "30": 15.97,
+      "45": 14.45,
+      "60": 14.95
+    },
+    "psnr_off_curve": {
+      "1": 20.65,
+      "5": 17.94,
+      "10": 15.26,
+      "20": 15.07,
+      "30": 14.24,
+      "45": 13.36,
+      "60": 13.36
+    },
+    "steering_lr_l2": 5.05,
+    "steering_lr_pixel_diff": 4.96,
+    "steering_fwd_up_l2": 45.59,
+    "infer_b1_eager_ms": 9.669,
+    "infer_b1_eager_fps": 103.4,
+    "infer_b1_cudagraph_ms": 4.315,
+    "infer_b1_cudagraph_fps": 231.7,
+    "infer_cudagraph_speedup": 2.24
+  },
+  "eval_s": 37.4
+}

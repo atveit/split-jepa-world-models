@@ -1,0 +1,51 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments & OS/IDE files
+.venv/
+venv/
+env/
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets & environment files
+.env
+.env.*
+
+# Large model checkpoints, exported weights, videos, traces, and datasets
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.npz
+*.npy
+*.mp4
+*.mov
+*.avi
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.zip
+*.parquet
+data/
+datasets/
+checkpoints/
+artifacts/**/mlx/
+
+# Raw training/evaluation logs (keep structured *.json reports and *.png figures)
+*.log
