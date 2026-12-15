@@ -1,0 +1,5393 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-15T20:43:24.362718+00:00",
+    "smoke_test": false,
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA H200",
+    "seed": 42,
+    "param_count": 15669579,
+    "max_actions_per_game": 600,
+    "level_budget_formula": "min(200, max(60, 3 * baseline_actions[lvl]))",
+    "total_environments": 25,
+    "total_levels": 183,
+    "total_eval_wall_time_s": 222.33,
+    "zero_leakage_attestation": "100% black-box evaluation; zero ARC-AGI-3 source files read or inspected; pretraining uses strictly disjoint synthetic 2D procedural grid worlds; environments cached in /tmp/arc3_envs."
+  },
+  "pretraining": {
+    "n_transitions": 40000,
+    "n_train": 37952,
+    "n_val": 2048,
+    "epochs": 12,
+    "batch_size": 256,
+    "param_count": 15669579,
+    "gen_time_s": 1.34,
+    "train_time_s": 183.77,
+    "val_next_z_r1_at_256": 0.9766,
+    "val_next_z_r5_at_256": 1.0,
+    "val_next_z_cos": 0.9947,
+    "val_effect_acc": 0.8667,
+    "val_delta_mask_f1": 0.4786,
+    "val_inv_action_acc": 0.485,
+    "val_effective_rank": 124.07,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 3.7184,
+        "effect_acc": 0.7855,
+        "delta_f1": 0.2116,
+        "cos_sim": 0.9916
+      },
+      {
+        "epoch": 2,
+        "loss": 2.8656,
+        "effect_acc": 0.7978,
+        "delta_f1": 0.2963,
+        "cos_sim": 0.9942
+      },
+      {
+        "epoch": 3,
+        "loss": 2.6187,
+        "effect_acc": 0.8217,
+        "delta_f1": 0.3235,
+        "cos_sim": 0.9941
+      },
+      {
+        "epoch": 4,
+        "loss": 2.4544,
+        "effect_acc": 0.8286,
+        "delta_f1": 0.3348,
+        "cos_sim": 0.993
+      },
+      {
+        "epoch": 5,
+        "loss": 2.3286,
+        "effect_acc": 0.8318,
+        "delta_f1": 0.3518,
+        "cos_sim": 0.9917
+      },
+      {
+        "epoch": 6,
+        "loss": 2.2166,
+        "effect_acc": 0.8336,
+        "delta_f1": 0.3776,
+        "cos_sim": 0.9924
+      },
+      {
+        "epoch": 7,
+        "loss": 2.1373,
+        "effect_acc": 0.8332,
+        "delta_f1": 0.4006,
+        "cos_sim": 0.9937
+      },
+      {
+        "epoch": 8,
+        "loss": 2.0432,
+        "effect_acc": 0.8336,
+        "delta_f1": 0.4208,
+        "cos_sim": 0.994
+      },
+      {
+        "epoch": 9,
+        "loss": 1.9774,
+        "effect_acc": 0.8339,
+        "delta_f1": 0.437,
+        "cos_sim": 0.9945
+      },
+      {
+        "epoch": 10,
+        "loss": 1.9219,
+        "effect_acc": 0.834,
+        "delta_f1": 0.4471,
+        "cos_sim": 0.9945
+      },
+      {
+        "epoch": 11,
+        "loss": 1.8826,
+        "effect_acc": 0.8366,
+        "delta_f1": 0.4554,
+        "cos_sim": 0.9947
+      },
+      {
+        "epoch": 12,
+        "loss": 1.8497,
+        "effect_acc": 0.8466,
+        "delta_f1": 0.4607,
+        "cos_sim": 0.9948
+      }
+    ],
+    "fp16_ckpt_path": "artifacts/arc3_split_jepa/arc3_split_jepa_15m_fp16.pt",
+    "fp16_ckpt_mb": 30.69
+  },
+  "arms": {
+    "random": {
+      "official_rhae_score": 0.0499,
+      "total_levels_completed": 1,
+      "total_levels": 183,
+      "total_environments_completed": 0,
+      "total_environments": 25,
+      "total_actions": 2661,
+      "total_resets": 17,
+      "tags_scores": {
+        "keyboard_click": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 93,
+          "number_of_environments": 13,
+          "actions": 1379
+        },
+        "keyboard": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 29,
+          "number_of_environments": 4,
+          "actions": 630
+        },
+        "click": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 55,
+          "number_of_environments": 7,
+          "actions": 508
+        }
+      },
+      "per_game": {
+        "tu93-0768757b": {
+          "game_id": "tu93-0768757b",
+          "title": "TU93",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            19,
+            16,
+            34,
+            42,
+            123,
+            80,
+            14,
+            23,
+            111
+          ]
+        },
+        "wa30-ee6fef47": {
+          "game_id": "wa30-ee6fef47",
+          "title": "WA30",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 200,
+          "resets": 0,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            71,
+            119,
+            183,
+            98,
+            368,
+            68,
+            79,
+            442,
+            415
+          ]
+        },
+        "sk48-d8078629": {
+          "game_id": "sk48-d8078629",
+          "title": "SK48",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 183,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            183,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            61,
+            177,
+            101,
+            103,
+            230,
+            181,
+            125,
+            92
+          ]
+        },
+        "vc33-5430563c": {
+          "game_id": "vc33-5430563c",
+          "title": "VC33",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            7,
+            18,
+            44,
+            61,
+            131,
+            34,
+            152
+          ]
+        },
+        "tr87-cd924810": {
+          "game_id": "tr87-cd924810",
+          "title": "TR87",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 163,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            163,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            54,
+            58,
+            40,
+            45,
+            71,
+            146
+          ]
+        },
+        "g50t-5849a774": {
+          "game_id": "g50t-5849a774",
+          "title": "G50T",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 201,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ]
+        },
+        "s5i5-18d95033": {
+          "game_id": "s5i5-18d95033",
+          "title": "S5I5",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            20,
+            89,
+            106,
+            54,
+            162,
+            38,
+            86,
+            83
+          ]
+        },
+        "ls20-9607627b": {
+          "game_id": "ls20-9607627b",
+          "title": "LS20",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 66,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            123,
+            73,
+            84,
+            96,
+            192,
+            186
+          ]
+        },
+        "lp85-305b61c3": {
+          "game_id": "lp85-305b61c3",
+          "title": "LP85",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 60,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            17,
+            38,
+            31,
+            16,
+            41,
+            60,
+            26,
+            159
+          ]
+        },
+        "ka59-38d34dbb": {
+          "game_id": "ka59-38d34dbb",
+          "title": "KA59",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 84,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            84,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            28,
+            109,
+            51,
+            51,
+            33,
+            132,
+            326
+          ]
+        },
+        "cn04-2fe56bfb": {
+          "game_id": "cn04-2fe56bfb",
+          "title": "CN04",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 88,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            88,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            29,
+            54,
+            85,
+            300,
+            208,
+            113
+          ]
+        },
+        "bp35-0a0ad940": {
+          "game_id": "bp35-0a0ad940",
+          "title": "BP35",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 64,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            64,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            21,
+            48,
+            44,
+            38,
+            33,
+            87,
+            86,
+            131,
+            163
+          ]
+        },
+        "m0r0-492f87ba": {
+          "game_id": "m0r0-492f87ba",
+          "title": "M0R0",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 90,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            90,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            30,
+            111,
+            203,
+            26,
+            500,
+            237
+          ]
+        },
+        "lf52-271a04aa": {
+          "game_id": "lf52-271a04aa",
+          "title": "LF52",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 10,
+          "completed": false,
+          "actions": 96,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            96,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            81,
+            60,
+            71,
+            205,
+            148,
+            244,
+            109,
+            164,
+            225
+          ]
+        },
+        "sc25-635fd71a": {
+          "game_id": "sc25-635fd71a",
+          "title": "SC25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 109,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            109,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            36,
+            6,
+            32,
+            83,
+            143,
+            50
+          ]
+        },
+        "su15-1944f8ab": {
+          "game_id": "su15-1944f8ab",
+          "title": "SU15",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 66,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            42,
+            26,
+            115,
+            36,
+            31,
+            8,
+            40,
+            41
+          ]
+        },
+        "ar25-0c556536": {
+          "game_id": "ar25-0c556536",
+          "title": "AR25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            50,
+            75,
+            37,
+            89,
+            159,
+            233,
+            73
+          ]
+        },
+        "dc22-fdcac232": {
+          "game_id": "dc22-fdcac232",
+          "title": "DC22",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 178,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            178,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            59,
+            102,
+            67,
+            98,
+            324,
+            578
+          ]
+        },
+        "sp80-589a99af": {
+          "game_id": "sp80-589a99af",
+          "title": "SP80",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 121,
+          "resets": 4,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            121,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            39,
+            58,
+            25,
+            148,
+            96,
+            152
+          ]
+        },
+        "cd82-fb555c5d": {
+          "game_id": "cd82-fb555c5d",
+          "title": "CD82",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 166,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            166,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            55,
+            8,
+            41,
+            21,
+            23,
+            23
+          ]
+        },
+        "tn36-ef4dde99": {
+          "game_id": "tn36-ef4dde99",
+          "title": "TN36",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            72,
+            26,
+            40,
+            30,
+            55,
+            62
+          ]
+        },
+        "re86-8af5384d": {
+          "game_id": "re86-8af5384d",
+          "title": "RE86",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 78,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            26,
+            42,
+            86,
+            108,
+            189,
+            139,
+            424,
+            241
+          ]
+        },
+        "ft09-0d8bbf25": {
+          "game_id": "ft09-0d8bbf25",
+          "title": "FT09",
+          "tags": [],
+          "official_rhae": 1.2478,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 144,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            26.205,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            84,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            43,
+            12,
+            23,
+            28,
+            65,
+            37
+          ]
+        },
+        "r11l-495a7899": {
+          "game_id": "r11l-495a7899",
+          "title": "R11L",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            33,
+            51,
+            26,
+            52,
+            49
+          ]
+        },
+        "sb26-7fbdac44": {
+          "game_id": "sb26-7fbdac44",
+          "title": "SB26",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 60,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            18,
+            28,
+            18,
+            19,
+            31,
+            23,
+            58,
+            18
+          ]
+        }
+      },
+      "arm": "random",
+      "device": "cpu",
+      "wall_time_s": 6.29
+    },
+    "tabular_bfs": {
+      "official_rhae_score": 0.0625,
+      "total_levels_completed": 2,
+      "total_levels": 183,
+      "total_environments_completed": 0,
+      "total_environments": 25,
+      "total_actions": 2711,
+      "total_resets": 21,
+      "tags_scores": {
+        "keyboard_click": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 93,
+          "number_of_environments": 13,
+          "actions": 1379
+        },
+        "keyboard": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 29,
+          "number_of_environments": 4,
+          "actions": 620
+        },
+        "click": {
+          "official_rhae": 0.3104,
+          "levels_completed": 2,
+          "number_of_levels": 55,
+          "number_of_environments": 7,
+          "actions": 687
+        }
+      },
+      "per_game": {
+        "tu93-0768757b": {
+          "game_id": "tu93-0768757b",
+          "title": "TU93",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            19,
+            16,
+            34,
+            42,
+            123,
+            80,
+            14,
+            23,
+            111
+          ]
+        },
+        "wa30-ee6fef47": {
+          "game_id": "wa30-ee6fef47",
+          "title": "WA30",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 200,
+          "resets": 0,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            71,
+            119,
+            183,
+            98,
+            368,
+            68,
+            79,
+            442,
+            415
+          ]
+        },
+        "sk48-d8078629": {
+          "game_id": "sk48-d8078629",
+          "title": "SK48",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 183,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            183,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            61,
+            177,
+            101,
+            103,
+            230,
+            181,
+            125,
+            92
+          ]
+        },
+        "vc33-5430563c": {
+          "game_id": "vc33-5430563c",
+          "title": "VC33",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            7,
+            18,
+            44,
+            61,
+            131,
+            34,
+            152
+          ]
+        },
+        "tr87-cd924810": {
+          "game_id": "tr87-cd924810",
+          "title": "TR87",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 163,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            163,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            54,
+            58,
+            40,
+            45,
+            71,
+            146
+          ]
+        },
+        "g50t-5849a774": {
+          "game_id": "g50t-5849a774",
+          "title": "G50T",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 191,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            191,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ]
+        },
+        "s5i5-18d95033": {
+          "game_id": "s5i5-18d95033",
+          "title": "S5I5",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 54,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            20,
+            89,
+            106,
+            54,
+            162,
+            38,
+            86,
+            83
+          ]
+        },
+        "ls20-9607627b": {
+          "game_id": "ls20-9607627b",
+          "title": "LS20",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 66,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            123,
+            73,
+            84,
+            96,
+            192,
+            186
+          ]
+        },
+        "lp85-305b61c3": {
+          "game_id": "lp85-305b61c3",
+          "title": "LP85",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.4551,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 156,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            16.383,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            42,
+            114,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            17,
+            38,
+            31,
+            16,
+            41,
+            60,
+            26,
+            159
+          ]
+        },
+        "ka59-38d34dbb": {
+          "game_id": "ka59-38d34dbb",
+          "title": "KA59",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 84,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            84,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            28,
+            109,
+            51,
+            51,
+            33,
+            132,
+            326
+          ]
+        },
+        "cn04-2fe56bfb": {
+          "game_id": "cn04-2fe56bfb",
+          "title": "CN04",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 88,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            88,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            29,
+            54,
+            85,
+            300,
+            208,
+            113
+          ]
+        },
+        "bp35-0a0ad940": {
+          "game_id": "bp35-0a0ad940",
+          "title": "BP35",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 65,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            65,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            21,
+            48,
+            44,
+            38,
+            33,
+            87,
+            86,
+            131,
+            163
+          ]
+        },
+        "m0r0-492f87ba": {
+          "game_id": "m0r0-492f87ba",
+          "title": "M0R0",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 90,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            90,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            30,
+            111,
+            203,
+            26,
+            500,
+            237
+          ]
+        },
+        "lf52-271a04aa": {
+          "game_id": "lf52-271a04aa",
+          "title": "LF52",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 1.1076,
+          "levels_completed": 1,
+          "win_levels": 10,
+          "completed": false,
+          "actions": 241,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            60.916,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            41,
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            81,
+            60,
+            71,
+            205,
+            148,
+            244,
+            109,
+            164,
+            225
+          ]
+        },
+        "sc25-635fd71a": {
+          "game_id": "sc25-635fd71a",
+          "title": "SC25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 109,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            109,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            36,
+            6,
+            32,
+            83,
+            143,
+            50
+          ]
+        },
+        "su15-1944f8ab": {
+          "game_id": "su15-1944f8ab",
+          "title": "SU15",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            42,
+            26,
+            115,
+            36,
+            31,
+            8,
+            40,
+            41
+          ]
+        },
+        "ar25-0c556536": {
+          "game_id": "ar25-0c556536",
+          "title": "AR25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            50,
+            75,
+            37,
+            89,
+            159,
+            233,
+            73
+          ]
+        },
+        "dc22-fdcac232": {
+          "game_id": "dc22-fdcac232",
+          "title": "DC22",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 178,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            178,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            59,
+            102,
+            67,
+            98,
+            324,
+            578
+          ]
+        },
+        "sp80-589a99af": {
+          "game_id": "sp80-589a99af",
+          "title": "SP80",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 120,
+          "resets": 3,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            39,
+            58,
+            25,
+            148,
+            96,
+            152
+          ]
+        },
+        "cd82-fb555c5d": {
+          "game_id": "cd82-fb555c5d",
+          "title": "CD82",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 166,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            166,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            55,
+            8,
+            41,
+            21,
+            23,
+            23
+          ]
+        },
+        "tn36-ef4dde99": {
+          "game_id": "tn36-ef4dde99",
+          "title": "TN36",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 41,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            41,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            72,
+            26,
+            40,
+            30,
+            55,
+            62
+          ]
+        },
+        "re86-8af5384d": {
+          "game_id": "re86-8af5384d",
+          "title": "RE86",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 78,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            26,
+            42,
+            86,
+            108,
+            189,
+            139,
+            424,
+            241
+          ]
+        },
+        "ft09-0d8bbf25": {
+          "game_id": "ft09-0d8bbf25",
+          "title": "FT09",
+          "tags": [],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 25,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            43,
+            12,
+            23,
+            28,
+            65,
+            37
+          ]
+        },
+        "r11l-495a7899": {
+          "game_id": "r11l-495a7899",
+          "title": "R11L",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            33,
+            51,
+            26,
+            52,
+            49
+          ]
+        },
+        "sb26-7fbdac44": {
+          "game_id": "sb26-7fbdac44",
+          "title": "SB26",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 60,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            18,
+            28,
+            18,
+            19,
+            31,
+            23,
+            58,
+            18
+          ]
+        }
+      },
+      "arm": "tabular_bfs",
+      "device": "cpu",
+      "wall_time_s": 2.25
+    },
+    "split_jepa_online": {
+      "official_rhae_score": 0.3316,
+      "total_levels_completed": 5,
+      "total_levels": 183,
+      "total_environments_completed": 0,
+      "total_environments": 25,
+      "total_actions": 2805,
+      "total_resets": 23,
+      "tags_scores": {
+        "keyboard_click": {
+          "official_rhae": 0.1884,
+          "levels_completed": 2,
+          "number_of_levels": 93,
+          "number_of_environments": 13,
+          "actions": 1544
+        },
+        "keyboard": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 29,
+          "number_of_environments": 4,
+          "actions": 630
+        },
+        "click": {
+          "official_rhae": 0.6582,
+          "levels_completed": 3,
+          "number_of_levels": 55,
+          "number_of_environments": 7,
+          "actions": 606
+        }
+      },
+      "per_game": {
+        "tu93-0768757b": {
+          "game_id": "tu93-0768757b",
+          "title": "TU93",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            19,
+            16,
+            34,
+            42,
+            123,
+            80,
+            14,
+            23,
+            111
+          ]
+        },
+        "wa30-ee6fef47": {
+          "game_id": "wa30-ee6fef47",
+          "title": "WA30",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 200,
+          "resets": 0,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            71,
+            119,
+            183,
+            98,
+            368,
+            68,
+            79,
+            442,
+            415
+          ]
+        },
+        "sk48-d8078629": {
+          "game_id": "sk48-d8078629",
+          "title": "SK48",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 183,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            183,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            61,
+            177,
+            101,
+            103,
+            230,
+            181,
+            125,
+            92
+          ]
+        },
+        "vc33-5430563c": {
+          "game_id": "vc33-5430563c",
+          "title": "VC33",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.8929,
+          "levels_completed": 1,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 75,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            14,
+            61,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            7,
+            18,
+            44,
+            61,
+            131,
+            34,
+            152
+          ]
+        },
+        "tr87-cd924810": {
+          "game_id": "tr87-cd924810",
+          "title": "TR87",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 163,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            163,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            54,
+            58,
+            40,
+            45,
+            71,
+            146
+          ]
+        },
+        "g50t-5849a774": {
+          "game_id": "g50t-5849a774",
+          "title": "G50T",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 201,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ]
+        },
+        "s5i5-18d95033": {
+          "game_id": "s5i5-18d95033",
+          "title": "S5I5",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            20,
+            89,
+            106,
+            54,
+            162,
+            38,
+            86,
+            83
+          ]
+        },
+        "ls20-9607627b": {
+          "game_id": "ls20-9607627b",
+          "title": "LS20",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 66,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            123,
+            73,
+            84,
+            96,
+            192,
+            186
+          ]
+        },
+        "lp85-305b61c3": {
+          "game_id": "lp85-305b61c3",
+          "title": "LP85",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 2.7778,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 127,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            115.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            13,
+            114,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            17,
+            38,
+            31,
+            16,
+            41,
+            60,
+            26,
+            159
+          ]
+        },
+        "ka59-38d34dbb": {
+          "game_id": "ka59-38d34dbb",
+          "title": "KA59",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 84,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            84,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            28,
+            109,
+            51,
+            51,
+            33,
+            132,
+            326
+          ]
+        },
+        "cn04-2fe56bfb": {
+          "game_id": "cn04-2fe56bfb",
+          "title": "CN04",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 88,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            88,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            29,
+            54,
+            85,
+            300,
+            208,
+            113
+          ]
+        },
+        "bp35-0a0ad940": {
+          "game_id": "bp35-0a0ad940",
+          "title": "BP35",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 65,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            65,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            21,
+            48,
+            44,
+            38,
+            33,
+            87,
+            86,
+            131,
+            163
+          ]
+        },
+        "m0r0-492f87ba": {
+          "game_id": "m0r0-492f87ba",
+          "title": "M0R0",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.5411,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 290,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            11.362,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            89,
+            201,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            30,
+            111,
+            203,
+            26,
+            500,
+            237
+          ]
+        },
+        "lf52-271a04aa": {
+          "game_id": "lf52-271a04aa",
+          "title": "LF52",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 10,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            81,
+            60,
+            71,
+            205,
+            148,
+            244,
+            109,
+            164,
+            225
+          ]
+        },
+        "sc25-635fd71a": {
+          "game_id": "sc25-635fd71a",
+          "title": "SC25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 110,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            36,
+            6,
+            32,
+            83,
+            143,
+            50
+          ]
+        },
+        "su15-1944f8ab": {
+          "game_id": "su15-1944f8ab",
+          "title": "SU15",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            42,
+            26,
+            115,
+            36,
+            31,
+            8,
+            40,
+            41
+          ]
+        },
+        "ar25-0c556536": {
+          "game_id": "ar25-0c556536",
+          "title": "AR25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            50,
+            75,
+            37,
+            89,
+            159,
+            233,
+            73
+          ]
+        },
+        "dc22-fdcac232": {
+          "game_id": "dc22-fdcac232",
+          "title": "DC22",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 178,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            178,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            59,
+            102,
+            67,
+            98,
+            324,
+            578
+          ]
+        },
+        "sp80-589a99af": {
+          "game_id": "sp80-589a99af",
+          "title": "SP80",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 120,
+          "resets": 3,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            39,
+            58,
+            25,
+            148,
+            96,
+            152
+          ]
+        },
+        "cd82-fb555c5d": {
+          "game_id": "cd82-fb555c5d",
+          "title": "CD82",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 2.9397,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 130,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            61.735,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            70,
+            60,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            55,
+            8,
+            41,
+            21,
+            23,
+            23
+          ]
+        },
+        "tn36-ef4dde99": {
+          "game_id": "tn36-ef4dde99",
+          "title": "TN36",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 32,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            72,
+            26,
+            40,
+            30,
+            55,
+            62
+          ]
+        },
+        "re86-8af5384d": {
+          "game_id": "re86-8af5384d",
+          "title": "RE86",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 78,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            26,
+            42,
+            86,
+            108,
+            189,
+            139,
+            424,
+            241
+          ]
+        },
+        "ft09-0d8bbf25": {
+          "game_id": "ft09-0d8bbf25",
+          "title": "FT09",
+          "tags": [],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 25,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            43,
+            12,
+            23,
+            28,
+            65,
+            37
+          ]
+        },
+        "r11l-495a7899": {
+          "game_id": "r11l-495a7899",
+          "title": "R11L",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 1.1382,
+          "levels_completed": 1,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 147,
+          "resets": 3,
+          "state": "GAME_OVER",
+          "level_scores": [
+            23.901,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            45,
+            102,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            33,
+            51,
+            26,
+            52,
+            49
+          ]
+        },
+        "sb26-7fbdac44": {
+          "game_id": "sb26-7fbdac44",
+          "title": "SB26",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 60,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            18,
+            28,
+            18,
+            19,
+            31,
+            23,
+            58,
+            18
+          ]
+        }
+      },
+      "arm": "split_jepa_online",
+      "device": "cuda:0",
+      "wall_time_s": 188.69,
+      "online_world_model_metrics": {
+        "total_evaluated_steps": 2929,
+        "overall_effect_acc": 0.7849,
+        "overall_next_z_cos": 0.9499,
+        "overall_next_z_r1": 0.2184,
+        "overall_delta_f1": 0.4358,
+        "lvl1_first10_effect_acc": 0.596,
+        "lvl2plus_first10_effect_acc": 0.76,
+        "learning_curve": [
+          {
+            "step_bin": "0-20",
+            "n": 500,
+            "effect_acc": 0.644,
+            "next_z_cos": 0.8908,
+            "next_z_r1": 0.1976,
+            "delta_f1": 0.145
+          },
+          {
+            "step_bin": "20-50",
+            "n": 744,
+            "effect_acc": 0.7809,
+            "next_z_cos": 0.9781,
+            "next_z_r1": 0.2573,
+            "delta_f1": 0.4734
+          },
+          {
+            "step_bin": "50-100",
+            "n": 926,
+            "effect_acc": 0.7883,
+            "next_z_cos": 0.9625,
+            "next_z_r1": 0.1796,
+            "delta_f1": 0.5749
+          },
+          {
+            "step_bin": "100-200",
+            "n": 671,
+            "effect_acc": 0.8614,
+            "next_z_cos": 0.9434,
+            "next_z_r1": 0.1978,
+            "delta_f1": 0.7135
+          },
+          {
+            "step_bin": "200+",
+            "n": 88,
+            "effect_acc": 1.0,
+            "next_z_cos": 0.9646,
+            "next_z_r1": 0.5,
+            "delta_f1": 0.832
+          }
+        ]
+      }
+    },
+    "split_jepa_prior_online": {
+      "official_rhae_score": 0.1223,
+      "total_levels_completed": 2,
+      "total_levels": 183,
+      "total_environments_completed": 0,
+      "total_environments": 25,
+      "total_actions": 2567,
+      "total_resets": 19,
+      "tags_scores": {
+        "keyboard_click": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 93,
+          "number_of_environments": 13,
+          "actions": 1378
+        },
+        "keyboard": {
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 29,
+          "number_of_environments": 4,
+          "actions": 630
+        },
+        "click": {
+          "official_rhae": 0.4849,
+          "levels_completed": 2,
+          "number_of_levels": 55,
+          "number_of_environments": 7,
+          "actions": 534
+        }
+      },
+      "per_game": {
+        "tu93-0768757b": {
+          "game_id": "tu93-0768757b",
+          "title": "TU93",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 61,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            19,
+            16,
+            34,
+            42,
+            123,
+            80,
+            14,
+            23,
+            111
+          ]
+        },
+        "wa30-ee6fef47": {
+          "game_id": "wa30-ee6fef47",
+          "title": "WA30",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 200,
+          "resets": 0,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            71,
+            119,
+            183,
+            98,
+            368,
+            68,
+            79,
+            442,
+            415
+          ]
+        },
+        "sk48-d8078629": {
+          "game_id": "sk48-d8078629",
+          "title": "SK48",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 183,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            183,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            61,
+            177,
+            101,
+            103,
+            230,
+            181,
+            125,
+            92
+          ]
+        },
+        "vc33-5430563c": {
+          "game_id": "vc33-5430563c",
+          "title": "VC33",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.28,
+          "levels_completed": 1,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 86,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            7.84,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            25,
+            61,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            7,
+            18,
+            44,
+            61,
+            131,
+            34,
+            152
+          ]
+        },
+        "tr87-cd924810": {
+          "game_id": "tr87-cd924810",
+          "title": "TR87",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 163,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            163,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            54,
+            58,
+            40,
+            45,
+            71,
+            146
+          ]
+        },
+        "g50t-5849a774": {
+          "game_id": "g50t-5849a774",
+          "title": "G50T",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 201,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ]
+        },
+        "s5i5-18d95033": {
+          "game_id": "s5i5-18d95033",
+          "title": "S5I5",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 58,
+          "resets": 2,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            58,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            20,
+            89,
+            106,
+            54,
+            162,
+            38,
+            86,
+            83
+          ]
+        },
+        "ls20-9607627b": {
+          "game_id": "ls20-9607627b",
+          "title": "LS20",
+          "tags": [
+            "keyboard"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 66,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            123,
+            73,
+            84,
+            96,
+            192,
+            186
+          ]
+        },
+        "lp85-305b61c3": {
+          "game_id": "lp85-305b61c3",
+          "title": "LP85",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 2.7778,
+          "levels_completed": 1,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 130,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            112.891,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            16,
+            114,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            17,
+            38,
+            31,
+            16,
+            41,
+            60,
+            26,
+            159
+          ]
+        },
+        "ka59-38d34dbb": {
+          "game_id": "ka59-38d34dbb",
+          "title": "KA59",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 84,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            84,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            28,
+            109,
+            51,
+            51,
+            33,
+            132,
+            326
+          ]
+        },
+        "cn04-2fe56bfb": {
+          "game_id": "cn04-2fe56bfb",
+          "title": "CN04",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 88,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            88,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            29,
+            54,
+            85,
+            300,
+            208,
+            113
+          ]
+        },
+        "bp35-0a0ad940": {
+          "game_id": "bp35-0a0ad940",
+          "title": "BP35",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 64,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            64,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            21,
+            48,
+            44,
+            38,
+            33,
+            87,
+            86,
+            131,
+            163
+          ]
+        },
+        "m0r0-492f87ba": {
+          "game_id": "m0r0-492f87ba",
+          "title": "M0R0",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 90,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            90,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            30,
+            111,
+            203,
+            26,
+            500,
+            237
+          ]
+        },
+        "lf52-271a04aa": {
+          "game_id": "lf52-271a04aa",
+          "title": "LF52",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 10,
+          "completed": false,
+          "actions": 96,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            96,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            81,
+            60,
+            71,
+            205,
+            148,
+            244,
+            109,
+            164,
+            225
+          ]
+        },
+        "sc25-635fd71a": {
+          "game_id": "sc25-635fd71a",
+          "title": "SC25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 109,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            109,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            36,
+            6,
+            32,
+            83,
+            143,
+            50
+          ]
+        },
+        "su15-1944f8ab": {
+          "game_id": "su15-1944f8ab",
+          "title": "SU15",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 9,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            42,
+            26,
+            115,
+            36,
+            31,
+            8,
+            40,
+            41
+          ]
+        },
+        "ar25-0c556536": {
+          "game_id": "ar25-0c556536",
+          "title": "AR25",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 97,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            50,
+            75,
+            37,
+            89,
+            159,
+            233,
+            73
+          ]
+        },
+        "dc22-fdcac232": {
+          "game_id": "dc22-fdcac232",
+          "title": "DC22",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 178,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            178,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            59,
+            102,
+            67,
+            98,
+            324,
+            578
+          ]
+        },
+        "sp80-589a99af": {
+          "game_id": "sp80-589a99af",
+          "title": "SP80",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 120,
+          "resets": 3,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            39,
+            58,
+            25,
+            148,
+            96,
+            152
+          ]
+        },
+        "cd82-fb555c5d": {
+          "game_id": "cd82-fb555c5d",
+          "title": "CD82",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 166,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            166,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            55,
+            8,
+            41,
+            21,
+            23,
+            23
+          ]
+        },
+        "tn36-ef4dde99": {
+          "game_id": "tn36-ef4dde99",
+          "title": "TN36",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 7,
+          "completed": false,
+          "actions": 30,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            32,
+            72,
+            26,
+            40,
+            30,
+            55,
+            62
+          ]
+        },
+        "re86-8af5384d": {
+          "game_id": "re86-8af5384d",
+          "title": "RE86",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 78,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            26,
+            42,
+            86,
+            108,
+            189,
+            139,
+            424,
+            241
+          ]
+        },
+        "ft09-0d8bbf25": {
+          "game_id": "ft09-0d8bbf25",
+          "title": "FT09",
+          "tags": [],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 25,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            43,
+            12,
+            23,
+            28,
+            65,
+            37
+          ]
+        },
+        "r11l-495a7899": {
+          "game_id": "r11l-495a7899",
+          "title": "R11L",
+          "tags": [
+            "click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 6,
+          "completed": false,
+          "actions": 67,
+          "resets": 1,
+          "state": "GAME_OVER",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            67,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            22,
+            33,
+            51,
+            26,
+            52,
+            49
+          ]
+        },
+        "sb26-7fbdac44": {
+          "game_id": "sb26-7fbdac44",
+          "title": "SB26",
+          "tags": [
+            "keyboard_click"
+          ],
+          "official_rhae": 0.0,
+          "levels_completed": 0,
+          "win_levels": 8,
+          "completed": false,
+          "actions": 60,
+          "resets": 0,
+          "state": "NOT_FINISHED",
+          "level_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            18,
+            28,
+            18,
+            19,
+            31,
+            23,
+            58,
+            18
+          ]
+        }
+      },
+      "arm": "split_jepa_prior_online",
+      "device": "cuda:1",
+      "wall_time_s": 191.64,
+      "online_world_model_metrics": {
+        "total_evaluated_steps": 2706,
+        "overall_effect_acc": 0.7812,
+        "overall_next_z_cos": 0.9636,
+        "overall_next_z_r1": 0.2365,
+        "overall_delta_f1": 0.5624,
+        "lvl1_first10_effect_acc": 0.352,
+        "lvl2plus_first10_effect_acc": 0.55,
+        "learning_curve": [
+          {
+            "step_bin": "0-20",
+            "n": 500,
+            "effect_acc": 0.484,
+            "next_z_cos": 0.9935,
+            "next_z_r1": 0.2476,
+            "delta_f1": 0.2218
+          },
+          {
+            "step_bin": "20-50",
+            "n": 746,
+            "effect_acc": 0.7855,
+            "next_z_cos": 0.973,
+            "next_z_r1": 0.2351,
+            "delta_f1": 0.5245
+          },
+          {
+            "step_bin": "50-100",
+            "n": 893,
+            "effect_acc": 0.8387,
+            "next_z_cos": 0.9495,
+            "next_z_r1": 0.2261,
+            "delta_f1": 0.6831
+          },
+          {
+            "step_bin": "100-200",
+            "n": 567,
+            "effect_acc": 0.9471,
+            "next_z_cos": 0.9471,
+            "next_z_r1": 0.2491,
+            "delta_f1": 0.8662
+          },
+          {
+            "step_bin": "200+",
+            "n": 0,
+            "effect_acc": 0.0,
+            "next_z_cos": 0.0,
+            "next_z_r1": 0.0,
+            "delta_f1": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "profiling": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA H200",
+    "amp_dtype": "torch.bfloat16",
+    "param_count": 15669579,
+    "encode_single_ms": 1.755,
+    "frontier_batch32_ms": 3.695,
+    "frontier_batch128_ms": 3.796,
+    "online_update_6steps_b32_ms": 228.691,
+    "amortized_ms_per_env_step": 34.037,
+    "peak_vram_mb": 1115.72,
+    "top10_kernels": [
+      {
+        "name": "aten::linear",
+        "calls": 140,
+        "cuda_time_ms": 0.88,
+        "cpu_time_ms": 6.534
+      },
+      {
+        "name": "aten::add",
+        "calls": 72,
+        "cuda_time_ms": 0.253,
+        "cpu_time_ms": 0.758
+      },
+      {
+        "name": "aten::addmm",
+        "calls": 46,
+        "cuda_time_ms": 0.245,
+        "cpu_time_ms": 1.094
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 148,
+        "cuda_time_ms": 0.244,
+        "cpu_time_ms": 1.178
+      },
+      {
+        "name": "aten::to",
+        "calls": 151,
+        "cuda_time_ms": 0.234,
+        "cpu_time_ms": 2.115
+      },
+      {
+        "name": "aten::_to_copy",
+        "calls": 144,
+        "cuda_time_ms": 0.234,
+        "cpu_time_ms": 1.973
+      },
+      {
+        "name": "aten::conv2d",
+        "calls": 16,
+        "cuda_time_ms": 0.219,
+        "cpu_time_ms": 1.653
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kern",
+        "calls": 129,
+        "cuda_time_ms": 0.201,
+        "cpu_time_ms": 0.0
+      },
+      {
+        "name": "aten::layer_norm",
+        "calls": 34,
+        "cuda_time_ms": 0.188,
+        "cpu_time_ms": 1.061
+      },
+      {
+        "name": "aten::native_layer_norm",
+        "calls": 34,
+        "cuda_time_ms": 0.188,
+        "cpu_time_ms": 0.887
+      }
+    ]
+  },
+  "solved_rollout_summary": {
+    "tu93-0768757b": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "wa30-ee6fef47": {
+      "n_captured_keyframes": 37,
+      "events": [
+        "start",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "sk48-d8078629": {
+      "n_captured_keyframes": 11,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "vc33-5430563c": {
+      "n_captured_keyframes": 24,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "level_up",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 1
+    },
+    "tr87-cd924810": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "g50t-5849a774": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "step",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "s5i5-18d95033": {
+      "n_captured_keyframes": 5,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "step",
+        "step"
+      ],
+      "max_level_reached": 0
+    },
+    "ls20-9607627b": {
+      "n_captured_keyframes": 6,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "step",
+        "step",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "lp85-305b61c3": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "level_up",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 1
+    },
+    "ka59-38d34dbb": {
+      "n_captured_keyframes": 8,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "step",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "cn04-2fe56bfb": {
+      "n_captured_keyframes": 36,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "bp35-0a0ad940": {
+      "n_captured_keyframes": 9,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "m0r0-492f87ba": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "lf52-271a04aa": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "sc25-635fd71a": {
+      "n_captured_keyframes": 15,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "su15-1944f8ab": {
+      "n_captured_keyframes": 20,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "ar25-0c556536": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "dc22-fdcac232": {
+      "n_captured_keyframes": 5,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "step",
+        "step"
+      ],
+      "max_level_reached": 0
+    },
+    "sp80-589a99af": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "cd82-fb555c5d": {
+      "n_captured_keyframes": 5,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "step",
+        "step"
+      ],
+      "max_level_reached": 0
+    },
+    "tn36-ef4dde99": {
+      "n_captured_keyframes": 5,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "step",
+        "step"
+      ],
+      "max_level_reached": 0
+    },
+    "re86-8af5384d": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "ft09-0d8bbf25": {
+      "n_captured_keyframes": 5,
+      "events": [
+        "start",
+        "step",
+        "step",
+        "step",
+        "step"
+      ],
+      "max_level_reached": 0
+    },
+    "r11l-495a7899": {
+      "n_captured_keyframes": 40,
+      "events": [
+        "start",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    },
+    "sb26-7fbdac44": {
+      "n_captured_keyframes": 15,
+      "events": [
+        "start",
+        "milestone",
+        "step",
+        "milestone",
+        "step",
+        "step",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone",
+        "milestone"
+      ],
+      "max_level_reached": 0
+    }
+  }
+}

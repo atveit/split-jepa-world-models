@@ -1,0 +1,74 @@
+{
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA H200",
+  "amp_dtype": "torch.bfloat16",
+  "param_count": 15669579,
+  "encode_single_ms": 1.755,
+  "frontier_batch32_ms": 3.695,
+  "frontier_batch128_ms": 3.796,
+  "online_update_6steps_b32_ms": 228.691,
+  "amortized_ms_per_env_step": 34.037,
+  "peak_vram_mb": 1115.72,
+  "top10_kernels": [
+    {
+      "name": "aten::linear",
+      "calls": 140,
+      "cuda_time_ms": 0.88,
+      "cpu_time_ms": 6.534
+    },
+    {
+      "name": "aten::add",
+      "calls": 72,
+      "cuda_time_ms": 0.253,
+      "cpu_time_ms": 0.758
+    },
+    {
+      "name": "aten::addmm",
+      "calls": 46,
+      "cuda_time_ms": 0.245,
+      "cpu_time_ms": 1.094
+    },
+    {
+      "name": "aten::copy_",
+      "calls": 148,
+      "cuda_time_ms": 0.244,
+      "cpu_time_ms": 1.178
+    },
+    {
+      "name": "aten::to",
+      "calls": 151,
+      "cuda_time_ms": 0.234,
+      "cpu_time_ms": 2.115
+    },
+    {
+      "name": "aten::_to_copy",
+      "calls": 144,
+      "cuda_time_ms": 0.234,
+      "cpu_time_ms": 1.973
+    },
+    {
+      "name": "aten::conv2d",
+      "calls": 16,
+      "cuda_time_ms": 0.219,
+      "cpu_time_ms": 1.653
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kern",
+      "calls": 129,
+      "cuda_time_ms": 0.201,
+      "cpu_time_ms": 0.0
+    },
+    {
+      "name": "aten::layer_norm",
+      "calls": 34,
+      "cuda_time_ms": 0.188,
+      "cpu_time_ms": 1.061
+    },
+    {
+      "name": "aten::native_layer_norm",
+      "calls": 34,
+      "cuda_time_ms": 0.188,
+      "cpu_time_ms": 0.887
+    }
+  ]
+}
