@@ -1,0 +1,167 @@
+{
+  "device": "NVIDIA H200",
+  "profiler_activity_metric": "self_cuda_time_total",
+  "smoke_test": false,
+  "decode_bytes_profiled": 512,
+  "k_rerank": 8,
+  "profiling_wall_s": 120.66,
+  "per_component_latency_ms_per_site": {
+    "dcae_encode_amortized_ms": 3.28,
+    "model_a_enc_vis_64patches_ms": 2.353,
+    "model_a_ar_decode_ms": 910.71,
+    "model_a_total_e2e_ms": 916.343,
+    "model_b_enc_vis_64patches_ms": 2.293,
+    "model_b_recdepth_16l_decode_ms": 1835.723,
+    "model_b_mode0_best8_rerank_single_ms": 2.547,
+    "model_b_mode0_best8_rerank_batched_ms": 1.328,
+    "model_b_total_1shot_plus_rerank_ms": 1843.843
+  },
+  "peak_vram_mb": {
+    "model_a_ar_peak_vram_mb": 1196.44,
+    "model_b_split_jepa_peak_vram_mb": 1161.11
+  },
+  "model_a_top10_kernels": [
+    {
+      "op_name": "aten::addmm",
+      "calls": 8225,
+      "self_time_ms": 38.738,
+      "total_time_ms": 38.747,
+      "pct_of_total_time": 10.4
+    },
+    {
+      "op_name": "aten::_flash_attention_forward",
+      "calls": 4104,
+      "self_time_ms": 35.345,
+      "total_time_ms": 35.345,
+      "pct_of_total_time": 9.49
+    },
+    {
+      "op_name": "aten::mm",
+      "calls": 8704,
+      "self_time_ms": 28.031,
+      "total_time_ms": 28.034,
+      "pct_of_total_time": 7.52
+    },
+    {
+      "op_name": "aten::native_layer_norm",
+      "calls": 8721,
+      "self_time_ms": 23.836,
+      "total_time_ms": 23.839,
+      "pct_of_total_time": 6.4
+    },
+    {
+      "op_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 8721,
+      "self_time_ms": 23.836,
+      "total_time_ms": 23.836,
+      "pct_of_total_time": 6.4
+    },
+    {
+      "op_name": "nvjet_tst_8x64_64x16_4x1_v_bz_bias_TNN",
+      "calls": 4088,
+      "self_time_ms": 23.082,
+      "total_time_ms": 23.082,
+      "pct_of_total_time": 6.2
+    },
+    {
+      "op_name": "aten::add",
+      "calls": 8722,
+      "self_time_ms": 22.459,
+      "total_time_ms": 22.459,
+      "pct_of_total_time": 6.03
+    },
+    {
+      "op_name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+      "calls": 8209,
+      "self_time_ms": 21.795,
+      "total_time_ms": 21.795,
+      "pct_of_total_time": 5.85
+    },
+    {
+      "op_name": "aten::cat",
+      "calls": 8180,
+      "self_time_ms": 18.734,
+      "total_time_ms": 18.736,
+      "pct_of_total_time": 5.03
+    },
+    {
+      "op_name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1, 8>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+      "calls": 8160,
+      "self_time_ms": 18.683,
+      "total_time_ms": 18.683,
+      "pct_of_total_time": 5.02
+    }
+  ],
+  "model_b_top10_kernels": [
+    {
+      "op_name": "aten::addmm",
+      "calls": 17973,
+      "self_time_ms": 80.633,
+      "total_time_ms": 80.633,
+      "pct_of_total_time": 10.7
+    },
+    {
+      "op_name": "aten::_flash_attention_forward",
+      "calls": 8200,
+      "self_time_ms": 70.676,
+      "total_time_ms": 70.694,
+      "pct_of_total_time": 9.38
+    },
+    {
+      "op_name": "aten::mm",
+      "calls": 16896,
+      "self_time_ms": 53.518,
+      "total_time_ms": 53.518,
+      "pct_of_total_time": 7.1
+    },
+    {
+      "op_name": "aten::add",
+      "calls": 19999,
+      "self_time_ms": 52.978,
+      "total_time_ms": 52.981,
+      "pct_of_total_time": 7.03
+    },
+    {
+      "op_name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+      "calls": 19473,
+      "self_time_ms": 52.221,
+      "total_time_ms": 52.221,
+      "pct_of_total_time": 6.93
+    },
+    {
+      "op_name": "nvjet_tst_8x64_64x16_4x1_v_bz_bias_TNN",
+      "calls": 9711,
+      "self_time_ms": 51.203,
+      "total_time_ms": 51.203,
+      "pct_of_total_time": 6.79
+    },
+    {
+      "op_name": "aten::native_layer_norm",
+      "calls": 16927,
+      "self_time_ms": 44.044,
+      "total_time_ms": 44.051,
+      "pct_of_total_time": 5.84
+    },
+    {
+      "op_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 16927,
+      "self_time_ms": 44.044,
+      "total_time_ms": 44.044,
+      "pct_of_total_time": 5.84
+    },
+    {
+      "op_name": "aten::cat",
+      "calls": 17894,
+      "self_time_ms": 39.592,
+      "total_time_ms": 39.595,
+      "pct_of_total_time": 5.25
+    },
+    {
+      "op_name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1, 8>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+      "calls": 16320,
+      "self_time_ms": 37.511,
+      "total_time_ms": 37.511,
+      "pct_of_total_time": 4.98
+    }
+  ]
+}

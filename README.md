@@ -22,7 +22,7 @@ To be completely clear: **we have no insider knowledge of what Junhan Sun, Randa
 - **Initial literature & X/Twitter discovery:** **Grok on `x.com`**
 - **Engineering, ablations & experimentation:** **Gemini 4 Neon + Antigravity**
 - **Editorial architecture figures:** **Gemini Nano Banana Pro 3**
-- **Cloud GPU compute:** **`runpod.io`** (NVIDIA RTX 5090, H100 PCIe & H100 80GB HBM3, and 4× NVIDIA B300)
+- **Cloud GPU compute:** **`runpod.io`** (NVIDIA RTX 5090, H100 PCIe/HBM3, H200 SXM, and 4× NVIDIA B300)
 - **Local Apple Silicon inference:** **Apple M2 Max (MLX)** (`pip install mlx diffusers "huggingface-hub>=1.5.0,<2.0"`)
 
 ---
@@ -57,6 +57,18 @@ Extending `Recurrent-Depth` + `Queue-SADL` + `SIGReg` + `Platonic JEPA` to compa
 | **Embed Track 4: SciFact, NFCorpus & Zarc** | Zero-shot `mteb/scifact` + `mteb/nfcorpus` + IEEE-754 `float64` Zarc Certified Exclusion (`100.0%` exact `R@10`, `1× B300`) | `Arm 3` leads `≤35M` macro `nDCG@10` (`0.5297`, NFCorpus `0.3506` vs `bge-small` `0.3432`), cuts SciFact anisotropy `0.628 → 0.299`, and lifts exact Zarc `Orth-128` pruning from `62.6%` (`2.67×`) to **`83.2%` (`5.94×`)** (`96.4%` / `28.0×` at `Orth-192`) | [`track4_mteb_scifact_report.json`](artifacts/embed_track4_mteb_scifact/track4_mteb_scifact_report.json) |
 | **`modded-nanogpt-JEPA` FineWeb** | 6 `Muon` arms (`124M`, `51.5M 20L`, `32.5M 18L`) on real `kjj0/fineweb10B-gpt2` (`78.64M` tok/arm, `4× H200`) | `Arm B` (`JEPA + Queue-SADL`) edges strict `124M` `Arm A` (`4.0862` vs `4.0879` val loss, `0` extra inf params); **`Arm D` (`JEPA + Par4 Spec`)** ties `#1` (`4.0862`) with **`295.4 tok/s`** lossless decoding (**`1.63×`** vs `Arm A`, **`2.08×`** vs own AR, `100%` bit-exact); `32.5M Arm F` trains `5.3%` faster (`207.2 s`) with `2×` better isotropy (`0.321` vs `0.606`), while trailing on raw FineWeb CE (`4.2555`) | [`modded_nanogpt_jepa_report.json`](artifacts/modded_nanogpt_jepa/modded_nanogpt_jepa_report.json) |
 
+### Code-JEPA Generalization Tracks 1–3, JEV-JEPA Agent Routing & Apple Silicon MLX
+
+Scaling Code-JEPA to strict OOD generalization (`NVIDIA H200`), real agent tool-routing (`nvidia/When2Call` + AA-Symmetry), and native Apple Silicon FP16 MLX inference (`mlx_client/code_jepa_mlx.py`):
+
+| Track / Experiment | Script & Hardware | Key Verified Result | Report |
+|---|---|---|---|
+| **Code Track 1: SVG Visual-Diff OOD** | [`code_track1_svg_generalization.py`](scripts/code_track1_svg_generalization.py) (`1× H200`, `16k` train, 5 splits) | Split-JEPA v2 hits **98.83%** ID exact (**49.64 dB**), **84.77%** OOD count (5–7 shapes, `k=8`), **91.41%** compound 2-edit, and **99.61% / 98.83% / 99.61%** 3-step Mode 0 rollout R@1 (**30.7×** faster than PIL); honest OOD-composition gap (**79.69%** vs AR **95.31%** on 4 held-out `(shape, color)` pairs) | [`code_track1_svg_generalization.json`](artifacts/code_track1_svg_generalization.json) |
+| **Code Track 2: Real WebSight (12k)** | [`code_track2_websight_generalization.py`](scripts/code_track2_websight_generalization.py), [`render_websight_gallery.py`](scripts/render_websight_gallery.py) (`1× H200`) | 6× scaled `WebSight v0.2` (`12k` train / `500` ID / `300` dark-theme OOD, SHA-256 0-leak): **43.6%** img→HTML & **60.6%** HTML→img R@5 (**88.0%** Tailwind color hard-neg acc); zero-browser Best-of-8 rerank lifts struct F1 on both ID (**63.98%** vs AR **62.91%**, `+1.07 pts`) & dark-theme OOD (**40.55%** vs **39.49%**, `+1.06 pts`) at **1.33 ms/site** | [`code_track2_websight_generalization.json`](artifacts/code_track2_websight_generalization.json), [`code_track2_websight_render_audit.json`](artifacts/code_track2_websight_render_audit.json) |
+| **Code Track 3: Python, MBPP & Lossless SpecVerify** | [`code_track3_python_generalization.py`](scripts/code_track3_python_generalization.py) (`1× H200`) | `Adaptive_20L_to_8L_Par4_SpecVerify` matches **93.75%** ID `pass@1` & lifts real `MBPP` (`304` tasks) `pass@1` (**6.25%** vs AR **4.61%**, **57.89%** line loc) at **1,320.6 tok/s** (**2.34× AR**, **2.29×** own 1-tok KV, `mean ᾱ = 3.67`, **100%** lossless); honest negative: 26M scratch arms score **0%** on LOFO/length-OOD bugfix & **0.8%–1.8%** on length-OOD silent execution | [`code_track3_python_generalization.json`](artifacts/code_track3_python_generalization.json) |
+| **JEV-JEPA Agent Routing (`When2Call`)** | [`jev_jepa_agent_benchmark.py`](scripts/jev_jepa_agent_benchmark.py) (`1× H200`, `3,652` BFCL v2 Live MCQ) | `SplitJEPA-Decision-33M` lifts Decision Score **+7.89 pts** over `Flat-33M` (**26.54** vs **18.65**), symmetry **88.14%** vs **70.59%**, and worst-view DS **+25.84** vs **-12.62** at **7.93 ms** B=1 (`4,440 dec/s`); honest gap remains vs zero-shot `GLiDE-0.4B` (**59.09**) & `GLiDE-2B` (**65.64**) | [`jev_jepa_agent_report.json`](artifacts/jev_jepa_agent_report.json) |
+| **Local Apple Silicon MLX (Code Tracks 1–3)** | [`mlx_client/code_jepa_mlx.py`](mlx_client/code_jepa_mlx.py) (`Apple M2 Max` FP16) | Direct `.pt` → native MLX with exact PyTorch MPS parity: SVG 16L KV **324.1 tok/s** (**3.72×** MPS) & **0.606 ms** Mode 0; WebSight 16L **584.9 tok/s** (**4.42×** MPS); Python lossless `Par4_SpecVerify` **1,018.5 tok/s** (**2.11×** MPS) & raw Par4 **1,662.9 tok/s** | [`local_apple_silicon_inference.json`](artifacts/local_apple_silicon_inference.json) |
+
 ---
 
 ## Repository Layout
@@ -75,13 +87,14 @@ split-jepa-world-models/
 │   └── envs/
 │       ├── drawer_orbit.py     # PyBullet 360° Drawer-Orbit permanence environment (v1)
 │       └── drawer_orbit_v2.py  # Ray-trace verified 0-bit pixel-leak sealed Drawer-Orbit (v2)
-├── mlx_client/                 # Native Apple Silicon MLX 303.9M Neural Minecraft engine & web UI
+├── mlx_client/                 # Native Apple Silicon MLX clients (Neural Minecraft & Code-JEPA Tracks 1–3)
 │   ├── play_minecraft_mlx.py   # Zero-framework HTTP + HTML5 Canvas client (live z_t ON/OFF toggle)
 │   ├── mlx_split_jepa.py       # Native MLX FP16 Core + 4-step DiT Flow Shader with mx.compile
+│   ├── code_jepa_mlx.py        # Direct .pt -> native MLX CLI for Code-JEPA Tracks 1–3 (SVG, WebSight, Python)
 │   ├── dcae_decoder.py         # DC-AE f32c32 MPS FP16 / CPU / mock RGB decoder
 │   └── convert_pt_to_mlx.py    # PyTorch FP16 .pt -> MLX .safetensors converter
-├── scripts/                    # GPU experiment, 4-track embedder, FineWeb Muon & B300 profiling scripts
-├── tests/                      # Unit, zero-leakage, embedder/Queue-SADL, NumPy & MLX parity tests (30)
+├── scripts/                    # GPU benchmarks: Split-JEPA, 4-track embedders, FineWeb Muon, Code Tracks 1–3 & JEV-JEPA
+├── tests/                      # Unit, zero-leakage, embedder/Queue-SADL, NumPy & MLX parity tests (35)
 └── artifacts/                  # Verified JSON benchmark reports & publication PNG figures
 ```
 
@@ -101,7 +114,8 @@ pip install mlx
 python3 -m pytest -v
 ```
 
-This runs 30 tests across:
+This runs 35 tests across:
+- **Code-JEPA MLX parity** (`tests/test_code_jepa_mlx_parity.py`): 5 tests verifying exact FP32 mathematical parity, lossless `Par4_SpecVerify` KV-rollback equivalence, and direct PyTorch `.pt` loading across Tracks 1–3 (`SVG`, `WebSight`, `Python`).
 - **JEPA Embedder & Queue-SADL** (`tests/test_jepa_embedder.py`): 11 tests covering 33M scratch/warm-start recurrent-depth parity, zero-init identity, FIFO Queue-SADL rank stability, lazy scheduling without `.item()` syncs, and exact retrieval/isotropy metrics.
 - **Zero-leakage proofs** (`tests/test_no_leakage.py`): verifies Mode 0 forward dynamics has strictly zero gradient/information flow from future targets and learns genuine action dependence.
 - **Exact SADL & Epps–Pulley SIGReg** (`tests/test_sadl_sigreg.py`): verifies FP32 numerical stability under BF16 autocast and collapse detection on BatchNorm nullspace perturbations.
@@ -150,6 +164,14 @@ To run the full **303.9M FP16 MLX Neural Minecraft** weights locally on Apple Si
      --open
    ```
 See [`mlx_client/README.md`](mlx_client/README.md) for all flags, HUD telemetry, and keybindings.
+
+### 4. Local Apple Silicon (MLX) Code-JEPA Tracks 1–3 CLI
+
+Run native Apple Silicon MLX inference directly from the FP16 PyTorch checkpoints (or benchmark MLX vs PyTorch MPS) across SVG visual-diff (`--task svg`), WebSight HTML/Tailwind zero-browser reranking (`--task websight`), and lossless Python `Par4_SpecVerify` (`--task python`):
+
+```bash
+python3 mlx_client/code_jepa_mlx.py --task all --benchmark-mps
+```
 
 ---
 

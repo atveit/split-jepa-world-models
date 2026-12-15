@@ -46,6 +46,9 @@ data/
 datasets/
 checkpoints/
 artifacts/**/mlx/
+artifacts/websight_rendered_tiles/
+websight_rendered_tiles/
+artifacts/websight_gt_samples/
 
 # Raw training/evaluation logs (keep structured *.json reports and *.png figures)
 *.log

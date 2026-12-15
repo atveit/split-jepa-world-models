@@ -1,0 +1,209 @@
+{
+  "device": "NVIDIA H200",
+  "smoke_test": false,
+  "k_search": 8,
+  "profile_elapsed_s": 29.55,
+  "kernel_profile_batch_size": 16,
+  "ar_v2_spatial64": {
+    "component_latency": {
+      "B1": {
+        "batch_size": 1,
+        "enc_vis_spatial64_ms": 0.8606,
+        "ar_decoder_greedy_ms": 25.1844,
+        "total_1shot_inference_ms": 26.3679,
+        "ms_per_sample": 26.3679,
+        "peak_vram_mb": 881.73
+      },
+      "B32": {
+        "batch_size": 32,
+        "enc_vis_spatial64_ms": 0.875,
+        "ar_decoder_greedy_ms": 29.5139,
+        "total_1shot_inference_ms": 30.5965,
+        "ms_per_sample": 0.9561,
+        "peak_vram_mb": 941.06
+      }
+    },
+    "cuda_kernels": {
+      "profiler_mode": "cuda_and_cpu",
+      "sort_metric": "self_cuda_time_total",
+      "total_profiled_ms": 53.6211,
+      "profiled_steps": 3,
+      "top_10_kernels": [
+        {
+          "op_name": "aten::addmm",
+          "self_cuda_time_ms": 5.6018,
+          "self_time_ms": 5.6018,
+          "pct_total_time": 10.45,
+          "calls": 741
+        },
+        {
+          "op_name": "aten::_efficient_attention_forward",
+          "self_cuda_time_ms": 4.0135,
+          "self_time_ms": 4.0135,
+          "pct_total_time": 7.48,
+          "calls": 360
+        },
+        {
+          "op_name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+          "self_cuda_time_ms": 4.0135,
+          "self_time_ms": 4.0135,
+          "pct_total_time": 7.48,
+          "calls": 360
+        },
+        {
+          "op_name": "aten::mm",
+          "self_cuda_time_ms": 3.9832,
+          "self_time_ms": 3.9832,
+          "pct_total_time": 7.43,
+          "calls": 765
+        },
+        {
+          "op_name": "aten::native_layer_norm",
+          "self_cuda_time_ms": 3.5641,
+          "self_time_ms": 3.5641,
+          "pct_total_time": 6.65,
+          "calls": 783
+        },
+        {
+          "op_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+          "self_cuda_time_ms": 3.5641,
+          "self_time_ms": 3.5641,
+          "pct_total_time": 6.65,
+          "calls": 783
+        },
+        {
+          "op_name": "aten::add",
+          "self_cuda_time_ms": 2.9135,
+          "self_time_ms": 2.9135,
+          "pct_total_time": 5.43,
+          "calls": 789
+        },
+        {
+          "op_name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+          "self_cuda_time_ms": 2.757,
+          "self_time_ms": 2.757,
+          "pct_total_time": 5.14,
+          "calls": 726
+        },
+        {
+          "op_name": "aten::copy_",
+          "self_cuda_time_ms": 2.3774,
+          "self_time_ms": 2.3774,
+          "pct_total_time": 4.43,
+          "calls": 1332
+        },
+        {
+          "op_name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+          "self_cuda_time_ms": 1.663,
+          "self_time_ms": 1.663,
+          "pct_total_time": 3.1,
+          "calls": 969
+        }
+      ]
+    }
+  },
+  "split_jepa_v2_spatial64": {
+    "component_latency": {
+      "B1": {
+        "batch_size": 1,
+        "enc_vis_spatial64_ms": 4.2494,
+        "mode0_forward_predictor_ms": 1.2942,
+        "mode1_16l_recurrent_emitter_ms": 48.5584,
+        "total_1shot_inference_ms": 52.8078,
+        "k8_mode0_scoring_only_ms": 1.3879,
+        "k8_latent_rerank_total_ms": 105.1656,
+        "k8_ms_per_sample": 105.1656,
+        "peak_vram_mb": 923.61
+      },
+      "B32": {
+        "batch_size": 32,
+        "enc_vis_spatial64_ms": 4.4514,
+        "mode0_forward_predictor_ms": 1.3725,
+        "mode1_16l_recurrent_emitter_ms": 56.2411,
+        "total_1shot_inference_ms": 60.6925,
+        "k8_mode0_scoring_only_ms": 1.4072,
+        "k8_latent_rerank_total_ms": 161.2766,
+        "k8_ms_per_sample": 5.0399,
+        "peak_vram_mb": 1287.74
+      }
+    },
+    "cuda_kernels": {
+      "profiler_mode": "cuda_and_cpu",
+      "sort_metric": "self_cuda_time_total",
+      "total_profiled_ms": 398.3295,
+      "profiled_steps": 3,
+      "top_10_kernels": [
+        {
+          "op_name": "aten::addmm",
+          "self_cuda_time_ms": 39.7721,
+          "self_time_ms": 39.7721,
+          "pct_total_time": 9.98,
+          "calls": 3333
+        },
+        {
+          "op_name": "aten::_efficient_attention_forward",
+          "self_cuda_time_ms": 34.1681,
+          "self_time_ms": 34.1681,
+          "pct_total_time": 8.58,
+          "calls": 1446
+        },
+        {
+          "op_name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+          "self_cuda_time_ms": 34.1681,
+          "self_time_ms": 34.1681,
+          "pct_total_time": 8.58,
+          "calls": 1446
+        },
+        {
+          "op_name": "aten::native_layer_norm",
+          "self_cuda_time_ms": 33.3071,
+          "self_time_ms": 33.3071,
+          "pct_total_time": 8.36,
+          "calls": 3096
+        },
+        {
+          "op_name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+          "self_cuda_time_ms": 33.3071,
+          "self_time_ms": 33.3071,
+          "pct_total_time": 8.36,
+          "calls": 3096
+        },
+        {
+          "op_name": "aten::add",
+          "self_cuda_time_ms": 27.4753,
+          "self_time_ms": 27.4753,
+          "pct_total_time": 6.9,
+          "calls": 3375
+        },
+        {
+          "op_name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+          "self_cuda_time_ms": 24.4697,
+          "self_time_ms": 24.4697,
+          "pct_total_time": 6.14,
+          "calls": 2946
+        },
+        {
+          "op_name": "aten::mm",
+          "self_cuda_time_ms": 22.9262,
+          "self_time_ms": 22.9262,
+          "pct_total_time": 5.76,
+          "calls": 2976
+        },
+        {
+          "op_name": "aten::copy_",
+          "self_cuda_time_ms": 13.96,
+          "self_time_ms": 13.96,
+          "pct_total_time": 3.5,
+          "calls": 5337
+        },
+        {
+          "op_name": "aten::gelu",
+          "self_cuda_time_ms": 12.7213,
+          "self_time_ms": 12.7213,
+          "pct_total_time": 3.19,
+          "calls": 1500
+        }
+      ]
+    }
+  }
+}

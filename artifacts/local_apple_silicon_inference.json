@@ -1,0 +1,605 @@
+{
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_brand": "Apple M2 Max",
+    "memory_gb": 32.0,
+    "mlx_device": "Device(gpu, 0)",
+    "torch_version": "2.9.1",
+    "mps_available": true
+  },
+  "dtype": "fp16",
+  "benchmark_mps": true,
+  "timestamp_utc": "2026-12-15T19:38:59Z",
+  "tasks": {
+    "svg": {
+      "status": "ok",
+      "checkpoint": "/Users/amund/src/amund.blog/IDEAS/newjepa/pico-split-jepa/artifacts/code_track1_svg_gen/split_jepa_v2_svg_gen_fp16.pt",
+      "checkpoint_loaded": true,
+      "dtype": "fp16",
+      "latent_source": "AutoencoderDC (mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers)",
+      "n_examples": 6,
+      "exact_match_rate": 1.0,
+      "valid_dsl_rate": 1.0,
+      "avg_tokens_per_diff": 14.33,
+      "mlx": {
+        "mode0_transition_ms": 0.606,
+        "mode1_16l_greedy_kv_ms": 44.222,
+        "mode1_16l_greedy_kv_tok_s": 324.1,
+        "mode1_16l_greedy_recomp_ms": 70.529,
+        "mode1_16l_greedy_recomp_tok_s": 203.2
+      },
+      "examples": [
+        {
+          "split": "ID_Unseen",
+          "gt_diff": "EDIT id=0 SET x=064 y=048 w=064 h=096 fill=#8b5cf6;",
+          "mlx_pred_diff": "EDIT id=0 SET x=064 y=048 w=064 h=096 fill=#8b5cf6;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 9.3177,
+          "mode0_cos_gt": 0.9232,
+          "mode0_l2_pred": 9.3177,
+          "mode0_cos_pred": 0.9232
+        },
+        {
+          "split": "OOD_Count_6Shapes",
+          "gt_diff": "EDIT id=0 SET x=128 y=144 w=080 h=096 fill=#8b5cf6;",
+          "mlx_pred_diff": "EDIT id=0 SET x=128 y=144 w=080 h=096 fill=#8b5cf6;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 3.4583,
+          "mode0_cos_gt": 0.9896,
+          "mode0_l2_pred": 3.4583,
+          "mode0_cos_pred": 0.9896
+        },
+        {
+          "split": "OOD_Comp_HeldOut",
+          "gt_diff": "EDIT id=0 SET x=160 y=064 w=080 h=064 fill=#ef4444;",
+          "mlx_pred_diff": "EDIT id=0 SET x=160 y=064 w=080 h=064 fill=#ef4444;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 40.9447,
+          "mode0_cos_gt": 0.1457,
+          "mode0_l2_pred": 40.9447,
+          "mode0_cos_pred": 0.1457
+        },
+        {
+          "split": "OOD_Comp_HeldOut2",
+          "gt_diff": "EDIT id=3 SET cx=112 cy=160 r=016 fill=#ec4899;",
+          "mlx_pred_diff": "EDIT id=3 SET cx=112 cy=160 r=016 fill=#ec4899;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 41.4743,
+          "mode0_cos_gt": 0.2125,
+          "mode0_l2_pred": 41.4743,
+          "mode0_cos_pred": 0.2125
+        },
+        {
+          "split": "ID_Unseen",
+          "gt_diff": "EDIT id=1 SET x=064 y=064 w=080 h=048 fill=#ef4444;",
+          "mlx_pred_diff": "EDIT id=1 SET x=064 y=064 w=080 h=048 fill=#ef4444;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 6.6792,
+          "mode0_cos_gt": 0.9632,
+          "mode0_l2_pred": 6.6792,
+          "mode0_cos_pred": 0.9632
+        },
+        {
+          "split": "OOD_Count_6Shapes",
+          "gt_diff": "EDIT id=3 SET cx=112 cy=224 r=016 fill=#e2e8f0;",
+          "mlx_pred_diff": "EDIT id=3 SET cx=112 cy=224 r=016 fill=#e2e8f0;",
+          "exact_match": true,
+          "valid_dsl": true,
+          "rendered_psnr_db": 50.0,
+          "mode0_l2_gt": 6.0784,
+          "mode0_cos_gt": 0.969,
+          "mode0_l2_pred": 6.0784,
+          "mode0_cos_pred": 0.969
+        }
+      ],
+      "pytorch_mps": {
+        "device": "mps",
+        "mode0_transition_ms": 0.799,
+        "mode1_16l_greedy_ms": 164.346,
+        "mode1_16l_greedy_tok_s": 87.2,
+        "example0_pred_diff": "EDIT id=0 SET x=064 y=048 w=064 h=096 fill=#8b5cf6;",
+        "example0_matches_mlx": true
+      },
+      "speedup_mlx_vs_mps": {
+        "mode0_x": 1.32,
+        "mode1_greedy_kv_x": 3.72
+      }
+    },
+    "websight": {
+      "status": "ok",
+      "checkpoint": "/Users/amund/src/amund.blog/IDEAS/newjepa/pico-split-jepa/artifacts/code_track2_websight_gen/split_jepa_websight_16l_fp16.pt",
+      "checkpoint_loaded": true,
+      "dtype": "fp16",
+      "gen_bytes": 512,
+      "latent_source": "AutoencoderDC (mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers)",
+      "n_examples": 6,
+      "mlx": {
+        "emit_16l_greedy_ms": 875.41,
+        "emit_16l_greedy_tok_s": 584.9,
+        "mode0_rerank_k8_ms": 19.797,
+        "mode0_rerank_k8_per_site_ms": 20.235,
+        "best8_total_batch_ms": 4481.74
+      },
+      "examples": [
+        {
+          "sample_id": 0,
+          "split": "id",
+          "source": "site_0.png",
+          "gt_html_preview": "<body class=\"bg-gray-100\"> <header class=\"w-full h-64 bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div c",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl t",
+          "mlx_best8_html_preview": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl t",
+          "best8_selected_k": 0,
+          "best8_cand_vis_cos": [
+            0.3058,
+            0.2207,
+            0.3237,
+            0.0852,
+            0.2515,
+            0.3307,
+            0.3058,
+            0.29
+          ],
+          "best8_cand_joint_scores": [
+            0.5808,
+            0.4707,
+            0.5737,
+            0.3352,
+            0.5015,
+            0.5807,
+            0.5558,
+            0.54
+          ],
+          "syntax_validity_greedy": 1.0,
+          "syntax_validity_best8": 1.0,
+          "mode0_cos_greedy": 0.3058,
+          "mode0_cos_best8": 0.3058,
+          "mode0_cos_gt": 0.4308,
+          "mode0_cos_hard_neg": 0.0926,
+          "gt_beats_hard_neg": true,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.8,
+            "html_tag_f1": 0.9091,
+            "tailwind_class_f1": 0.7778,
+            "tailwind_color_f1": 0.75,
+            "char_4gram_f1": 0.6973
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.8,
+            "html_tag_f1": 0.9091,
+            "tailwind_class_f1": 0.7778,
+            "tailwind_color_f1": 0.75,
+            "char_4gram_f1": 0.6973
+          }
+        },
+        {
+          "sample_id": 6,
+          "split": "ood_dark_theme",
+          "source": "site_6.png",
+          "gt_html_preview": "<body class=\"bg-gray-900 text-white\"> <header class=\"bg-gray-800 p-4\"> <h1 class=\"text-2xl font-bold\">Architecture Firm</h1> </header> <main class=\"flex flex-col md:flex-row\"> <section class=\"w-full md:w-1/2 p-4\"> <h2 class=\"text-xl font-bo",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-gray-800 text-white p-4\"> <h1 class=\"text-2xl font-bold\">Welcome to Our Education Institution</h1> <p class=\"mt-2\">We are a leading institution in the fie",
+          "mlx_best8_html_preview": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-gray-800 text-white p-4\"> <h1 class=\"text-2xl font-bold\">Welcome to Our Education Institution</h1> <p class=\"mt-2\">We are a leading institution in the fie",
+          "best8_selected_k": 0,
+          "best8_cand_vis_cos": [
+            0.4747,
+            0.4692,
+            0.4714,
+            0.2588,
+            0.3208,
+            0.1446,
+            0.3288,
+            0.4228
+          ],
+          "best8_cand_joint_scores": [
+            0.7497,
+            0.7192,
+            0.7214,
+            0.5088,
+            0.5708,
+            0.3946,
+            0.5788,
+            0.6728
+          ],
+          "syntax_validity_greedy": 1.0,
+          "syntax_validity_best8": 1.0,
+          "mode0_cos_greedy": 0.4747,
+          "mode0_cos_best8": 0.4747,
+          "mode0_cos_gt": 0.3972,
+          "mode0_cos_hard_neg": 0.4373,
+          "gt_beats_hard_neg": false,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.75,
+            "html_tag_f1": 0.7692,
+            "tailwind_class_f1": 0.7407,
+            "tailwind_color_f1": 0.6667,
+            "char_4gram_f1": 0.401
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.75,
+            "html_tag_f1": 0.7692,
+            "tailwind_class_f1": 0.7407,
+            "tailwind_color_f1": 0.6667,
+            "char_4gram_f1": 0.401
+          }
+        },
+        {
+          "sample_id": 1,
+          "split": "id",
+          "source": "site_1.png",
+          "gt_html_preview": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?art\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"path_to_your_logo\"",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-200\"> <header class=\"w-full\"> <img src=\"https://source.unsplash.com/random/1600x400/?tech\" alt=\"Header Image\" class=\"w-full\"> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex space-x-4 justify-center\">",
+          "mlx_best8_html_preview": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?art\" alt=\"Art Gallery\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"https://source.unsp",
+          "best8_selected_k": 1,
+          "best8_cand_vis_cos": [
+            0.3915,
+            0.6054,
+            0.4214,
+            0.4835,
+            0.4474,
+            0.5749,
+            0.3915,
+            0.5965
+          ],
+          "best8_cand_joint_scores": [
+            0.6424,
+            0.8554,
+            0.6714,
+            0.7335,
+            0.6974,
+            0.8249,
+            0.6174,
+            0.8465
+          ],
+          "syntax_validity_greedy": 0.9036,
+          "syntax_validity_best8": 1.0,
+          "mode0_cos_greedy": 0.3915,
+          "mode0_cos_best8": 0.6054,
+          "mode0_cos_gt": 0.63,
+          "mode0_cos_hard_neg": 0.6356,
+          "gt_beats_hard_neg": false,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.75,
+            "html_tag_f1": 0.875,
+            "tailwind_class_f1": 0.6667,
+            "tailwind_color_f1": 0.75,
+            "char_4gram_f1": 0.6875
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.9524,
+            "html_tag_f1": 1.0,
+            "tailwind_class_f1": 0.9231,
+            "tailwind_color_f1": 0.8571,
+            "char_4gram_f1": 0.7756
+          }
+        },
+        {
+          "sample_id": 7,
+          "split": "ood_dark_theme",
+          "source": "site_7.png",
+          "gt_html_preview": "<body class=\"bg-gray-900 text-white\"> <header class=\"flex justify-center items-center h-24 bg-gray-800 fixed w-full\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"hover:text-gray-300\">Home</a></li> <li><a href=\"#\" class=\"hover:t",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col items-center justify-center h-screen\"> <header class=\"bg-black text-white p-4\"> <h1 class=\"text-4xl\">Welcome to Our Tech Company</h1> </header> <main class=\"flex-grow\"> <section class=\"w-",
+          "mlx_best8_html_preview": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col items-center justify-center h-screen\"> <header class=\"bg-black text-white p-4\"> <h1 class=\"text-4xl\">Welcome to Our Education Platform</h1> </header> <nav class=\"flex justify-center p-4\">",
+          "best8_selected_k": 4,
+          "best8_cand_vis_cos": [
+            0.2009,
+            0.3314,
+            0.1996,
+            0.342,
+            0.5091,
+            0.2207,
+            0.4792,
+            0.5033
+          ],
+          "best8_cand_joint_scores": [
+            0.4759,
+            0.5814,
+            0.4496,
+            0.592,
+            0.7591,
+            0.4707,
+            0.7292,
+            0.7533
+          ],
+          "syntax_validity_greedy": 1.0,
+          "syntax_validity_best8": 1.0,
+          "mode0_cos_greedy": 0.2009,
+          "mode0_cos_best8": 0.5091,
+          "mode0_cos_gt": 0.6195,
+          "mode0_cos_hard_neg": 0.5295,
+          "gt_beats_hard_neg": true,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.4167,
+            "html_tag_f1": 0.5,
+            "tailwind_class_f1": 0.375,
+            "tailwind_color_f1": 0.2857,
+            "char_4gram_f1": 0.3319
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.6522,
+            "html_tag_f1": 0.9412,
+            "tailwind_class_f1": 0.4828,
+            "tailwind_color_f1": 0.2857,
+            "char_4gram_f1": 0.7158
+          }
+        },
+        {
+          "sample_id": 2,
+          "split": "id",
+          "source": "site_2.png",
+          "gt_html_preview": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-16\"> <h1 class=\"text-4xl\">Non-Profit Organization</h1> <p class=\"mt-4\">We are a human-centric design with a mission to provide support and resources to those in",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-gray-500 text-white text-center py-12\"> <h1 class=\"text-4xl\">Welcome to Our Educational Institution</h1> <p class=\"mt-4\">We are a premier institution dedi",
+          "mlx_best8_html_preview": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-16\"> <h1 class=\"text-4xl\">Welcome to Our Educational Institution</h1> <p class=\"mt-4\">We are a leading institution institution dedicated to providing high-quali",
+          "best8_selected_k": 7,
+          "best8_cand_vis_cos": [
+            0.5967,
+            0.5561,
+            0.6572,
+            0.542,
+            0.4674,
+            0.5495,
+            0.6672,
+            0.695
+          ],
+          "best8_cand_joint_scores": [
+            0.8717,
+            0.8061,
+            0.9072,
+            0.792,
+            0.7174,
+            0.7995,
+            0.9172,
+            0.9219
+          ],
+          "syntax_validity_greedy": 1.0,
+          "syntax_validity_best8": 0.9074,
+          "mode0_cos_greedy": 0.5967,
+          "mode0_cos_best8": 0.695,
+          "mode0_cos_gt": 0.647,
+          "mode0_cos_hard_neg": 0.0799,
+          "gt_beats_hard_neg": true,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.6522,
+            "html_tag_f1": 0.8571,
+            "tailwind_class_f1": 0.5625,
+            "tailwind_color_f1": 0.75,
+            "char_4gram_f1": 0.483
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.8261,
+            "html_tag_f1": 0.8571,
+            "tailwind_class_f1": 0.8125,
+            "tailwind_color_f1": 1.0,
+            "char_4gram_f1": 0.5279
+          }
+        },
+        {
+          "sample_id": 8,
+          "split": "ood_dark_theme",
+          "source": "site_8.png",
+          "gt_html_preview": "<body class=\"bg-black text-white\"> <nav class=\"flex justify-between items-center p-4\"> <div> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\"> </div> <div> <button class=\"bg-white text-black px-4 py-2 rounded\">Search</b",
+          "mlx_greedy_html_preview": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-white text-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav class=\"mt-4\"> <ul class=\"flex space-x-4\"> <li",
+          "mlx_best8_html_preview": "<body class=\"bg-white font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?tech')\"> <div class=\"container mx-auto px-6 md:flex md:i",
+          "best8_selected_k": 3,
+          "best8_cand_vis_cos": [
+            -0.0976,
+            0.058,
+            0.1147,
+            0.5059,
+            0.325,
+            0.1276,
+            0.3762,
+            0.2404
+          ],
+          "best8_cand_joint_scores": [
+            0.1774,
+            0.308,
+            0.3647,
+            0.7559,
+            0.575,
+            0.3776,
+            0.6262,
+            0.4904
+          ],
+          "syntax_validity_greedy": 1.0,
+          "syntax_validity_best8": 1.0,
+          "mode0_cos_greedy": -0.0976,
+          "mode0_cos_best8": 0.5059,
+          "mode0_cos_gt": 0.5492,
+          "mode0_cos_hard_neg": 0.3744,
+          "gt_beats_hard_neg": true,
+          "greedy_metrics": {
+            "combined_struct_f1": 0.2667,
+            "html_tag_f1": 0.4,
+            "tailwind_class_f1": 0.2,
+            "tailwind_color_f1": 0.25,
+            "char_4gram_f1": 0.3664
+          },
+          "best8_metrics": {
+            "combined_struct_f1": 0.3774,
+            "html_tag_f1": 0.4615,
+            "tailwind_class_f1": 0.35,
+            "tailwind_color_f1": 0.6667,
+            "char_4gram_f1": 0.4149
+          }
+        }
+      ],
+      "pytorch_mps": {
+        "device": "mps",
+        "emit_16l_greedy_ms": 3869.77,
+        "emit_16l_greedy_tok_s": 132.3,
+        "mode0_rerank_k8_ms": 28.798,
+        "example0_matches_mlx": true
+      },
+      "speedup_mlx_vs_mps": {
+        "emit_16l_greedy_x": 4.42,
+        "mode0_rerank_k8_x": 1.45
+      }
+    },
+    "python": {
+      "status": "ok",
+      "checkpoint": "/Users/amund/src/amund.blog/IDEAS/newjepa/pico-split-jepa/artifacts/code_track3_python_gen/adaptive_par4_code_jepa_fp16.pt",
+      "checkpoint_loaded": true,
+      "dtype": "fp16",
+      "prompt_len": 384,
+      "target_len": 64,
+      "n_examples": 6,
+      "lossless_exact_match_rate": 1.0,
+      "exec_pass_rate_spec": 0.1667,
+      "exec_pass_rate_par4": 0.1667,
+      "mean_alpha_bar_full": 3.562,
+      "mean_alpha_bar_code": 3.291,
+      "mlx": {
+        "adaptive_1tok_ms": 70.7,
+        "adaptive_1tok_tok_s": 905.2,
+        "adaptive_par4_raw_ms": 38.49,
+        "adaptive_par4_raw_tok_s": 1662.9,
+        "adaptive_par4_spec_ms": 62.84,
+        "adaptive_par4_spec_tok_s": 1018.5,
+        "spec_speedup_vs_1tok_x": 1.13,
+        "par4_raw_speedup_vs_1tok_x": 1.84
+      },
+      "examples": [
+        {
+          "label": "MBPP#11(cmp_flip)",
+          "kind": "MBPP_TEST_UNSEEN",
+          "prompt_preview": "MBPP | L1: def remove_Occ(s,ch):\nL2:     for i in range(len(s)):\nL3:         if (s[i] != ch):\nL4:             s = s[0 : i] + s[i + 1:]\nL5:             break\nL6:     for i in range(len(s) - 1,-1,-1):\nL7:         if (s[i] ",
+          "gt_target": "L3:         if (s[i] == ch):",
+          "mlx_spec_pred": "L10:         return ar[i] + 1]",
+          "mlx_par4_pred": "L9:         res = aarr[key+ 1j",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": false,
+          "syntax_ok_spec": false,
+          "exec_pass_par4": false,
+          "alpha_bar_full": 3.421,
+          "alpha_bar_code": 3.0,
+          "n_verify_steps": 19,
+          "task_id": 11,
+          "bug_kind": "cmp_flip",
+          "buggy_code": "def remove_Occ(s,ch):\n    for i in range(len(s)):\n        if (s[i] != ch):\n            s = s[0 : i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1,-1,-1):\n        if (s[i] == ch):\n            s = s[0 : i] + s[i + 1:]\n            break\n    return s",
+          "patched_code_spec": "def remove_Occ(s,ch):\n    for i in range(len(s)):\n        if (s[i] != ch):\n            s = s[0 : i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1,-1,-1):\n        if (s[i] == ch):\n            s = s[0 : i] + s[i + 1:]\n            break\n        return ar[i] + 1]",
+          "n_unit_tests": 3
+        },
+        {
+          "label": "MBPP#14(op_flip)",
+          "kind": "MBPP_TEST_UNSEEN",
+          "prompt_preview": "MBPP | L1: def find_Volume(l,b,h) :\nL2:     return ((l * b + h) / 2) | FAIL: assert find_Volume(10,8,6) == 240 | PATCH                                                                                                      ",
+          "gt_target": "L2:     return ((l * b * h) / 2)",
+          "mlx_spec_pred": "L2:     return (2 * (b / * (ber * + 1)",
+          "mlx_par4_pred": "L2:     return (2** (7 * b + 1) / 22)",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": false,
+          "syntax_ok_spec": false,
+          "exec_pass_par4": false,
+          "alpha_bar_full": 2.87,
+          "alpha_bar_code": 2.375,
+          "n_verify_steps": 23,
+          "task_id": 14,
+          "bug_kind": "op_flip",
+          "buggy_code": "def find_Volume(l,b,h) :\n    return ((l * b + h) / 2)",
+          "patched_code_spec": "def find_Volume(l,b,h) :\n    return (2 * (b / * (ber * + 1)",
+          "n_unit_tests": 3
+        },
+        {
+          "label": "MBPP#17(off_by_one)",
+          "kind": "MBPP_TEST_UNSEEN",
+          "prompt_preview": "MBPP | L1: def square_perimeter(a):\nL2:   perimeter=3*a\nL3:   return perimeter | FAIL: assert square_perimeter(10)==40 | PATCH                                                                                              ",
+          "gt_target": "L2:   perimeter=4*a",
+          "mlx_spec_pred": "L2:   perimeter=4*a",
+          "mlx_par4_pred": "L2:   perimeter=4*a",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": true,
+          "syntax_ok_spec": true,
+          "exec_pass_par4": true,
+          "alpha_bar_full": 4.0,
+          "alpha_bar_code": 4.0,
+          "n_verify_steps": 16,
+          "task_id": 17,
+          "bug_kind": "off_by_one",
+          "buggy_code": "def square_perimeter(a):\n  perimeter=3*a\n  return perimeter",
+          "patched_code_spec": "def square_perimeter(a):\n  perimeter=4*a\n  return perimeter",
+          "n_unit_tests": 3
+        },
+        {
+          "label": "MBPP#19(cmp_flip)",
+          "kind": "MBPP_TEST_UNSEEN",
+          "prompt_preview": "MBPP | L1: def test_duplicate(arraynums):\nL2:     nums_set = set(arraynums)\nL3:     return len(arraynums) == len(nums_set) | FAIL: assert test_duplicate(([1,2,3,4,5]))==False | PATCH                                      ",
+          "gt_target": "L3:     return len(arraynums) != len(nums_set)",
+          "mlx_spec_pred": "L2:     sum_num = (numanums)",
+          "mlx_par4_pred": "L2:     sum_numst == (umbda x:nnums)",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": false,
+          "syntax_ok_spec": true,
+          "exec_pass_par4": false,
+          "alpha_bar_full": 3.316,
+          "alpha_bar_code": 2.818,
+          "n_verify_steps": 19,
+          "task_id": 19,
+          "bug_kind": "cmp_flip",
+          "buggy_code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(arraynums) == len(nums_set)",
+          "patched_code_spec": "def test_duplicate(arraynums):\n    sum_num = (numanums)\n    return len(arraynums) == len(nums_set)",
+          "n_unit_tests": 3
+        },
+        {
+          "label": "LEN_OOD_FIX_F4",
+          "kind": "LEN_OOD_FIX",
+          "prompt_preview": "FIX | BUG: def f(x,y): return sum(range(1,9))+x*1+y | SPEC: f(12,5)=62 f(5,11)=61 f(18,9)=72 | PATCH                                                                                                                        ",
+          "gt_target": "return sum(range(1,10))+x*1+y",
+          "mlx_spec_pred": "return sum(range(1,7))+x*1+y",
+          "mlx_par4_pred": "return sum(range(1,7))+x*1+y",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": false,
+          "syntax_ok_spec": true,
+          "exec_pass_par4": false,
+          "alpha_bar_full": 4.0,
+          "alpha_bar_code": 4.0,
+          "n_verify_steps": 16,
+          "bug": "return sum(range(1,9))+x*1+y",
+          "n_unit_tests": 5
+        },
+        {
+          "label": "LOFO_OOD_FIX_F5",
+          "kind": "LOFO_OOD_FIX",
+          "prompt_preview": "FIX | BUG: def f(x,y): a=x*3+y; return a%2+3 if a<y*2 else a+3 | SPEC: f(15,2)=4 f(6,12)=3 f(16,7)=4 | PATCH                                                                                                                ",
+          "gt_target": "a=x*3+y; return a%2+3 if a>y*2 else a+3",
+          "mlx_spec_pred": "a=x+3; return a if a>y else y",
+          "mlx_par4_pred": "a=x+3; return a*2-y",
+          "lossless_vs_1tok": true,
+          "exec_pass_spec": false,
+          "syntax_ok_spec": true,
+          "exec_pass_par4": false,
+          "alpha_bar_full": 3.765,
+          "alpha_bar_code": 3.556,
+          "n_verify_steps": 17,
+          "bug": "a=x*3+y; return a%2+3 if a<y*2 else a+3",
+          "n_unit_tests": 5
+        }
+      ],
+      "pytorch_mps": {
+        "device": "mps",
+        "adaptive_1tok_ms": 139.31,
+        "adaptive_1tok_tok_s": 459.4,
+        "adaptive_par4_raw_ms": 70.72,
+        "adaptive_par4_raw_tok_s": 904.9,
+        "adaptive_par4_spec_ms": 132.35,
+        "adaptive_par4_spec_tok_s": 483.6,
+        "example0_alpha_bar_full": 3.421,
+        "example0_matches_mlx": true
+      },
+      "speedup_mlx_vs_mps": {
+        "adaptive_1tok_x": 1.97,
+        "adaptive_par4_raw_x": 1.84,
+        "adaptive_par4_spec_x": 2.11
+      }
+    }
+  }
+}

@@ -1,0 +1,942 @@
+{
+  "n_samples": 12,
+  "max_bytes": 512,
+  "samples": [
+    {
+      "sample_id": 0,
+      "split": "id",
+      "split_index": 494,
+      "gt_png_path": "artifacts/websight_gt_samples/site_0.png",
+      "sha256_prefix_16": "15bc7974f18d1e4d",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 2,
+      "retrieval_rank_c2i": 1,
+      "paired_cosine": 0.4164,
+      "selected_candidate_idx": 6,
+      "candidate_vis_cosines": [
+        0.2977,
+        0.2483,
+        0.4187,
+        0.278,
+        0.4168,
+        0.2428,
+        0.4563,
+        0.2871
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.5727,
+        0.4983,
+        0.6687,
+        0.528,
+        0.6668,
+        0.4928,
+        0.7063,
+        0.5371
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-100\"> <header class=\"w-full h-64 bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Travel Agency</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:flex-grow\"> <a href=\"#responsive-header\" cl",
+      "gt_html_full_capped": "<body class=\"bg-gray-100\"> <header class=\"w-full h-64 bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Travel Agency</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:flex-grow\"> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white mr-4\"> Home </a> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white mr-4\"> About </a> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white\"> Contact </a> </div> </div> </nav> </header> <main class=\"container mx-auto px-4 py-8\"> <h1 class=\"text-3xl font-bold mb-4\">Welcome to our Travel Agency</h1> <p class=\"mb-4\"> At our travel agency, we specialize in creating unforgettable travel experiences for our clients. We understand that every traveler is unique and we strive to provide personalized service that meets their individual needs and preferences. Whether you're planning a romantic getaway, a family vacation, a business trip, or a solo adventure, we're here to help you plan your next adventure. </p> <!-- Add more sections as needed --> </main> <footer class=\"bg-gray-800 text-white p-4\"> <p class=\"text-center\"> 2022 Travel Agency. All rights reserved.</p> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-64\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <div class=\"container mx-auto px-6 md:flex md:items-center md:justify-between\"> <div class=\"text-center py-10 md:py-24\"> <h1 class=\"text-5xl font-bold mb-4\">Welcome to our Travel Agency</h1> <p class=\"text-2xl mb-8\">We are a travel agency that offers a wide range of services to make your travel experience unforgettab",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Financial Services</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:flex-grow\"> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white mr-4\"> Home </a>",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"w-full h-64 bg-cover bg-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"flex items-center justify-between flex-wrap bg-teal-500 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Travel Agency</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:fl",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.25,
+          "html_tag_f1": 0.5455,
+          "tailwind_class_f1": 0.1778,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.475
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.8,
+          "html_tag_f1": 0.9091,
+          "tailwind_class_f1": 0.7778,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.6973
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.918,
+          "html_tag_f1": 0.9091,
+          "tailwind_class_f1": 0.92,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.9237
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.918,
+          "html_tag_f1": 0.9091,
+          "tailwind_class_f1": 0.92,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.8692
+        }
+      }
+    },
+    {
+      "sample_id": 1,
+      "split": "id",
+      "split_index": 242,
+      "gt_png_path": "artifacts/websight_gt_samples/site_1.png",
+      "sha256_prefix_16": "a48dc90f8efee51d",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 3,
+      "paired_cosine": 0.6238,
+      "selected_candidate_idx": 1,
+      "candidate_vis_cosines": [
+        0.3841,
+        0.4906,
+        0.433,
+        0.2697,
+        0.4783,
+        0.4058,
+        0.4134,
+        0.2882
+      ],
+      "candidate_syntax_scores": [
+        0.9036,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.905
+      ],
+      "candidate_joint_scores": [
+        0.635,
+        0.7406,
+        0.683,
+        0.5197,
+        0.7283,
+        0.6558,
+        0.6634,
+        0.5144
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?art\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"path_to_your_logo\" alt=\"Logo\" class=\"h-16\"> </div> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex space-x-4 justify-center\"> <li><a href=\"#artist-bios\" class=\"hover:text-gray-300\">Artist Bios</a></li> <li><a href=\"#exhibitions\" class=\"hover:text-gray-300\">Exhibitions</a",
+      "gt_html_full_capped": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?art\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"path_to_your_logo\" alt=\"Logo\" class=\"h-16\"> </div> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex space-x-4 justify-center\"> <li><a href=\"#artist-bios\" class=\"hover:text-gray-300\">Artist Bios</a></li> <li><a href=\"#exhibitions\" class=\"hover:text-gray-300\">Exhibitions</a></li> <li><a href=\"#shop\" class=\"hover:text-gray-300\">Shop</a></li> </ul> </nav> <main class=\"max-w-4xl mx-auto p-4\"> <section id=\"artist-bios\" class=\"my-8\"> <h2 class=\"text-2xl font-bold mb-4\">Artist Bios</h2> <p class=\"text-gray-800\"> Artist bios are a brief introduction to the artists who create the art displayed in the gallery. They provide insight into the artists' personal and artistic histories, as well as their inspirations and influences. </p> </section> <section id=\"exhibitions\" class=\"my-8\"> <h2 class=\"text-2xl font-bold mb-4\">Exhibitions</h2> <p class=\"text-gray-800\"> Exhibitions are a way to showcase the art of the artists. They can be temporary or permanent, and can be held in the gallery or in other locations. They can be themed or unthemed, and can be open to the public or not. </p> </section> <section id=\"shop\" class=\"my-8\"> <h2 class=\"text-2xl font-bold mb-4\">Shop</h2> <p class=\"text-gray-800\"> The online shop is a place where you can purchase the art displayed in the gallery. It's a great way to support the artists and to get your hands on some of the best art. </p> </section> </main> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-200\"> <header class=\"w-full\"> <img src=\"https://source.unsplash.com/random/1600x400/?travel\" alt=\"Travel Agency Logo\" class=\"w-full\"> </header> <main class=\"container mx-auto p-4\"> <section class=\"my-8\"> <h2 class=\"text-2xl font-bold mb-4\">Welcome to our Travel Agency</h2> <p class=\"mb-4\"> At our travel agency, we specialize in providing unforgettable travel experiences. We understand that every traveler is unique and we strive to create a personalized travel plan that fits your needs. ",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200\"> <header class=\"w-full\"> <img src=\"https://source.unsplash.com/random/1600x400/?tech\" alt=\"Header Image\" class=\"w-full\"> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex space-x-4 justify-center\"> <li><a href=\"#\" class=\"hover:text-gray-200\">Home</a></li> <li><a href=\"#\" class=\"hover:text-gray-200\">About</a></li> <li><a href=\"#\" class=\"hover:text-gray-200\">Services</a></li> <li><a href=\"#\" class=\"hover:text-gray-200\">Contact</a></li> </ul> </nav> <main class=\"conta",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200\"> <header class=\"relative\"> <img src=\"https://source.unsplash.com/random/1600x400/?fashion\" alt=\"Header Image\" class=\"w-full\"> <div class=\"absolute inset-0 flex items-center justify-center\"> <img src=\"https://source.unsplash.com/random/200x200/?logo\" alt=\"Logo\" class=\"h-16\"> </div> </header> <nav class=\"bg-gray-800 text-white p-4\"> <ul class=\"flex justify-center space-x-8\"> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Home</a></li> <li><a href=\"#\" class=\"text-gray-600 h",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.3158,
+          "html_tag_f1": 0.4,
+          "tailwind_class_f1": 0.2609,
+          "tailwind_color_f1": 0.4,
+          "char_4gram_f1": 0.3185
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.75,
+          "html_tag_f1": 0.875,
+          "tailwind_class_f1": 0.6667,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.6875
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.8889,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.8276,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.8111
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 1.0,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 1.0,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.8316
+        }
+      }
+    },
+    {
+      "sample_id": 2,
+      "split": "id",
+      "split_index": 224,
+      "gt_png_path": "artifacts/websight_gt_samples/site_2.png",
+      "sha256_prefix_16": "8ec664c12901e8c5",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 1,
+      "paired_cosine": 0.6409,
+      "selected_candidate_idx": 1,
+      "candidate_vis_cosines": [
+        0.5865,
+        0.751,
+        0.5173,
+        0.3609,
+        0.7119,
+        0.3084,
+        0.4821,
+        0.5524
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        0.9114,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.8615,
+        0.9789,
+        0.7673,
+        0.6109,
+        0.9619,
+        0.5584,
+        0.7321,
+        0.8024
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-16\"> <h1 class=\"text-4xl\">Non-Profit Organization</h1> <p class=\"mt-4\">We are a human-centric design with a mission to provide support and resources to those in need.</p> <button class=\"mt-8 bg-white text-gray-500 px-4 py-2 rounded\">Donate Now</button> </header> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">About Us</h2> <p class=\"text-center\">We are a non-profit organization dedicated to helping those in need. O",
+      "gt_html_full_capped": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-16\"> <h1 class=\"text-4xl\">Non-Profit Organization</h1> <p class=\"mt-4\">We are a human-centric design with a mission to provide support and resources to those in need.</p> <button class=\"mt-8 bg-white text-gray-500 px-4 py-2 rounded\">Donate Now</button> </header> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">About Us</h2> <p class=\"text-center\">We are a non-profit organization dedicated to helping those in need. Our mission is to provide support and resources to those in need.</p> </section> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">Programs</h2> <p class=\"text-center\">We offer a variety of programs to help those in need. These include food drives, clothing drives, and more.</p> </section> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">Volunteer Opportunities</h2> <p class=\"text-center\">We always need volunteers to help with our programs. If you are interested in volunteering, please contact us.</p> </section> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">Success Stories</h2> <p class=\"text-center\">We have helped many people in need. Here are some of our success stories.</p> </section> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-16\"> <h1 class=\"text-4xl\">Welcome to Our Education Institution</h1> <p class=\"mt-4\">We are a leading institution institution dedicated to providing high-quality education to our students.</p> </header> <nav class=\"bg-gray-800 text-white text-center py-4\"> <ul class=\"flex justify-center space-x-8\"> <li><a href=\"#\" class=\"hover:underline\">Home</a></li> <li><a href=\"#\" class=\"hover:underline\">About</a></li> <li><a href=\"#\" class=\"h",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-gray-500 text-white text-center py-12\"> <h1 class=\"text-4xl\">Welcome to Our Educational Institution</h1> <p class=\"mt-4\">We are a premier institution dedicated to providing high-quality education to our students.</p> </header> <section class=\"py-12\"> <h2 class=\"text-3xl text-center mb-8\">Our Programs</h2> <div class=\"container mx-auto px-4 py-12\"> <h2 class=\"text-3xl mb-8\">Our Programs</h2> <div class=\"grid grid-cols-1 md:",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100\"> <header class=\"bg-gray-500 text-white text-center py-12\"> <h1 class=\"text-4xl\">Welcome to Our Education Institution</h1> <p class=\"mt-4\">We are a leading institution institution dedicated to providing innovative and efficient solutions.</p> <button class=\"mt-8 bg-white text-gray-500 px-4 py-2 rounded\">Donate Now</button> </header> <section class=\"py-16\"> <h2 class=\"text-3xl text-center mb-8\">Our Mission</h2> <div class=\"flex justify-center\"> <div class=\"w-1/2 p-10\"> <h2 class=\"tex",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.5,
+          "html_tag_f1": 0.5333,
+          "tailwind_class_f1": 0.4828,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.4326
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.6522,
+          "html_tag_f1": 0.8571,
+          "tailwind_class_f1": 0.5625,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.483
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.8627,
+          "html_tag_f1": 0.9333,
+          "tailwind_class_f1": 0.8333,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.6468
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.8627,
+          "html_tag_f1": 0.9333,
+          "tailwind_class_f1": 0.8333,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.6468
+        }
+      }
+    },
+    {
+      "sample_id": 3,
+      "split": "id",
+      "split_index": 16,
+      "gt_png_path": "artifacts/websight_gt_samples/site_3.png",
+      "sha256_prefix_16": "5b4a73989c7e2a15",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 1,
+      "paired_cosine": 0.5225,
+      "selected_candidate_idx": 2,
+      "candidate_vis_cosines": [
+        0.3669,
+        0.3938,
+        0.5032,
+        0.4371,
+        0.3036,
+        0.3938,
+        0.4188,
+        0.3346
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.6419,
+        0.6438,
+        0.7532,
+        0.6871,
+        0.5536,
+        0.6438,
+        0.6688,
+        0.5846
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen flex items-center justify-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?restaurant')\"> <div class=\"text-center px-6\"> <h1 class=\"text-5xl text-white font-bold mb-4\">Welcome to Our Restaurant</h1> <p class=\"text-2xl text-white mb-6\">Experience the best of culinary delights at our restaurant.</p> <button class=\"bg-white hover:bg-gray-100 text-gray-800 font-semibol",
+      "gt_html_full_capped": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen flex items-center justify-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?restaurant')\"> <div class=\"text-center px-6\"> <h1 class=\"text-5xl text-white font-bold mb-4\">Welcome to Our Restaurant</h1> <p class=\"text-2xl text-white mb-6\">Experience the best of culinary delights at our restaurant.</p> <button class=\"bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow\"> Make a Reservation </button> </div> </header> <main class=\"container mx-auto px-4 py-6\"> <section class=\"mb-6\"> <h2 class=\"text-3xl mb-4\">About Us</h2> <p class=\"mb-4\">Our restaurant is a place where you can enjoy the best of traditional cuisine. We use only the freshest ingredients and prepare them with care. Our chefs are experts in their fields and are always ready to surprise you with their creations.</p> <p>We are committed to providing a warm and welcoming atmosphere where you can relax and enjoy your meal. Our menu offers a variety of dishes, from classic favorites to modern creations.</p> </section> <!-- Add more sections as needed --> </main> <footer class=\"bg-gray-800 text-white py-6\"> <div class=\"container mx-auto px-4\"> <p class=\"mb-4\"> 2022 Restaurant Name. All rights reserved.</p> <!-- Add your contact form and other footer content here --> </div> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"container mx-auto px-6 py-4\"> <ul class=\"flex justify-between\"> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">Home</a></li> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">About</a></li> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">Services</a></li> <li><a href=\"#\" class=\"tex",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?travel')\"> <nav class=\"container mx-auto px-6 py-4\"> <ul class=\"flex justify-between items-center\"> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">Home</a></li> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">About</a></li> <li><a href=\"#\" class=\"text-white hover:text-gray-200\">Services</a></li> <li><a href=\"",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-cover bg-center h-screen flex items-center justify-center\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?tech')\"> <div class=\"text-center\"> <h1 class=\"text-5xl font-bold text-white\">Tech Company</h1> <p class=\"text-2xl text-white\">We are a tech startup dedicated to providing the best in technology solutions.</p> </div> </header> <nav class=\"bg-white p-4\"> <ul class=\"flex justify-center space-x-",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.4898,
+          "html_tag_f1": 0.3333,
+          "tailwind_class_f1": 0.5405,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.5589
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.5306,
+          "html_tag_f1": 0.3333,
+          "tailwind_class_f1": 0.5946,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.5734
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.8235,
+          "html_tag_f1": 0.7692,
+          "tailwind_class_f1": 0.8421,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.659
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.8235,
+          "html_tag_f1": 0.7692,
+          "tailwind_class_f1": 0.8421,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.659
+        }
+      }
+    },
+    {
+      "sample_id": 4,
+      "split": "id",
+      "split_index": 148,
+      "gt_png_path": "artifacts/websight_gt_samples/site_4.png",
+      "sha256_prefix_16": "60155304e58c2076",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 2,
+      "retrieval_rank_c2i": 3,
+      "paired_cosine": 0.4728,
+      "selected_candidate_idx": 1,
+      "candidate_vis_cosines": [
+        0.4938,
+        0.5279,
+        0.4197,
+        0.4624,
+        0.436,
+        0.3663,
+        0.2379,
+        0.4938
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.7688,
+        0.7779,
+        0.6697,
+        0.7124,
+        0.686,
+        0.6163,
+        0.4879,
+        0.7438
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-100\"> <header class=\"bg-white p-4 flex justify-between items-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Home</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">About</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Programs</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Contact</a></li>",
+      "gt_html_full_capped": "<body class=\"bg-gray-100\"> <header class=\"bg-white p-4 flex justify-between items-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Home</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">About</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Programs</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-700\">Contact</a></li> </ul> </nav> </header> <section class=\"bg-green-500 text-white p-16 flex flex-col items-center justify-center\"> <h1 class=\"text-4xl mb-4\">Welcome to Our Education Institution</h1> <p class=\"text-center mb-8\">We are a leading institution in the field of education, providing high-quality education to students from all over the world. Our programs are designed to meet the needs of students, and our faculty are experts in their fields.</p> <button class=\"bg-white text-green-500 px-4 py-2 rounded\">Learn More</button> </section> <section class=\"p-16\"> <h2 class=\"text-3xl mb-8\">Featured Programs</h2> <!-- Add your featured programs here --> </section> <footer class=\"bg-white p-4 flex justify-between items-center\"> <p> 2022 Education Institution</p> <div> <a href=\"#\" class=\"text-green-500 hover:text-green-700\">Facebook</a> <a href=\"#\" class=\"text-green-500 hover:text-green-700\">Twitter</a> <a href=\"#\" class=\"text-green-500 hover:text-green-700\">Instagram</a> </div> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-white p-4 flex justify-between items-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Home</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">About</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Services</a></li> <li><a href=\"#\" class=\"text-gray-600 hove",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100\"> <header class=\"bg-white p-4 flex justify-between items-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Home</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">About</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Services</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Contact</a></li> </ul> <",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100\"> <header class=\"bg-white p-4 flex justify-between items-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-green-500 hover:text-green-800\">Home</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-800\">About</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-800\">Services</a></li> <li><a href=\"#\" class=\"text-green-500 hover:text-green-800\">Contact</a></li>",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.8108,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.6957,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.8444
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.8824,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.8,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.9145
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.9412,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.9,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.9478
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.9412,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.9,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.9478
+        }
+      }
+    },
+    {
+      "sample_id": 5,
+      "split": "id",
+      "split_index": 365,
+      "gt_png_path": "artifacts/websight_gt_samples/site_5.png",
+      "sha256_prefix_16": "e9bb2f39cf49974f",
+      "dark_theme_body_classes": [],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 4,
+      "paired_cosine": 0.5082,
+      "selected_candidate_idx": 1,
+      "candidate_vis_cosines": [
+        0.4024,
+        0.4776,
+        0.3141,
+        0.4104,
+        0.4425,
+        0.3817,
+        0.2063,
+        0.465
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9114,
+        1.0,
+        0.9125
+      ],
+      "candidate_joint_scores": [
+        0.6774,
+        0.7276,
+        0.5641,
+        0.6604,
+        0.6925,
+        0.6095,
+        0.4563,
+        0.6931
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <div class=\"flex items-center justify-between\"> <div> <a href=\"#\" class=\"text-xl font-bold text-gray-800\">Education Institution</a> </div> <div class=\"flex items-center space-x-4\"> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">About Us</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Programs</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Contact Us</a> </div> </div> </nav> <main class=\"container mx-auto px-6 py-8\"> <h1 ",
+      "gt_html_full_capped": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <div class=\"flex items-center justify-between\"> <div> <a href=\"#\" class=\"text-xl font-bold text-gray-800\">Education Institution</a> </div> <div class=\"flex items-center space-x-4\"> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">About Us</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Programs</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Contact Us</a> </div> </div> </nav> <main class=\"container mx-auto px-6 py-8\"> <h1 class=\"text-3xl font-bold mb-6\">Welcome to Our Education Institution</h1> <p class=\"text-lg mb-6\"> At our institution, we are committed to providing a high-quality education that prepares students for success in their chosen fields. Our experienced faculty and state-of-the-art facilities ensure that our students receive the best possible education. We offer a wide range of programs, from undergraduate to graduate degrees, and our faculty members are experts in their respective fields. </p> <p class=\"text-lg mb-6\"> We believe in the power of education to change lives. That's why we strive to create a supportive and inclusive learning environment where students can thrive. We are committed to providing opportunities for students to explore their passions, develop their skills, and reach their full potential. </p> </main> <footer class=\"bg-white px-6 py-4\"> <div class=\"flex items-center justify-between\"> <div> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Privacy Policy</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\">Terms of Service</a> </div> <div> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\"> <i class=\"fab fa-facebook\"></i> </a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\"> <i class=\"fab fa-twitter\"></i> </a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-500\"> <i class=\"fab fa-instagram\"></i> </a> </div> </div> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-white text-gray-800\"> <div class=\"container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center\"> <a class=\"flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0\"> <span class=\"ml-3 text-xl\">Architecture Firm</span> </a> <nav class=\"md:ml-auto flex flex-wrap items-center text-base justify-center\"> <a href=\"#\" class=\"mr-5 hover:text-gray-900\">Home</a> <a href=\"#\" class=\"mr-5 hover:text-gray-900\">About",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <div class=\"flex items-center justify-between\"> <div> <a href=\"#\" class=\"text-xl font-bold text-gray-800\">Tech Company</a> </div> <div> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Home</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">About</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Contact</a> </div> </nav> <div class=\"container mx-auto px-6 py-10\"> <h1 class=\"text-3xl font-bold mb-6\">Welcome to Our Tech Company</h",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-100\"> <nav class=\"bg-white px-6 py-4\"> <div class=\"flex items-center justify-between\"> <div> <a href=\"#\" class=\"text-xl font-bold text-gray-800\">Travel Agency</a> </div> <div class=\"flex items-center space-x-4\"> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Home</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">About</a> <a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Contact</a> </div> </div> </nav> <main class=\"container mx-auto px-6 py-8\"> <h1 class=\"text-3xl fo",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.4528,
+          "html_tag_f1": 0.6667,
+          "tailwind_class_f1": 0.3902,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.439
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.8095,
+          "html_tag_f1": 0.9091,
+          "tailwind_class_f1": 0.7742,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.7426
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.9302,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.9032,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.835
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.9302,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.9032,
+          "tailwind_color_f1": 0.75,
+          "char_4gram_f1": 0.835
+        }
+      }
+    },
+    {
+      "sample_id": 6,
+      "split": "ood_dark_theme",
+      "split_index": 37,
+      "gt_png_path": "artifacts/websight_gt_samples/site_6.png",
+      "sha256_prefix_16": "3b847a4adfa54e0f",
+      "dark_theme_body_classes": [
+        "bg-gray-900"
+      ],
+      "retrieval_rank_i2c": 9,
+      "retrieval_rank_c2i": 2,
+      "paired_cosine": 0.3882,
+      "selected_candidate_idx": 3,
+      "candidate_vis_cosines": [
+        0.4482,
+        0.2294,
+        0.1725,
+        0.5687,
+        0.1281,
+        0.1123,
+        0.2462,
+        0.1999
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9107,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.7232,
+        0.4794,
+        0.4225,
+        0.8187,
+        0.3557,
+        0.3623,
+        0.4962,
+        0.4499
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-900 text-white\"> <header class=\"bg-gray-800 p-4\"> <h1 class=\"text-2xl font-bold\">Architecture Firm</h1> </header> <main class=\"flex flex-col md:flex-row\"> <section class=\"w-full md:w-1/2 p-4\"> <h2 class=\"text-xl font-bold mb-4\">About Us</h2> <p class=\"mb-4\"> At our architecture firm, we are committed to creating spaces that are not just beautiful, but also functional and sustainable. Our team of experienced architects and designers work closely with our clients to understand their needs",
+      "gt_html_full_capped": "<body class=\"bg-gray-900 text-white\"> <header class=\"bg-gray-800 p-4\"> <h1 class=\"text-2xl font-bold\">Architecture Firm</h1> </header> <main class=\"flex flex-col md:flex-row\"> <section class=\"w-full md:w-1/2 p-4\"> <h2 class=\"text-xl font-bold mb-4\">About Us</h2> <p class=\"mb-4\"> At our architecture firm, we are committed to creating spaces that are not just beautiful, but also functional and sustainable. Our team of experienced architects and designers work closely with our clients to understand their needs and translate them into beautiful, innovative designs. </p> <h3 class=\"text-lg font-bold mb-2\">Our Services</h3> <ul class=\"list-disc ml-4 mb-4\"> <li>Residential Design</li> <li>Commercial Design</li> <li>Interior Design</li> <li>Landscape Design</li> </ul> <h3 class=\"text-lg font-bold mb-2\">Our Team</h3> <p> Our team is made up of highly skilled and experienced professionals who are passionate about creating spaces that are not just beautiful, but also functional and sustainable. </p> </section> <section class=\"w-full md:w-1/2 p-4\"> <h2 class=\"text-xl font-bold mb-4\">Our Work</h2> <div class=\"flex flex-wrap\"> <img src=\"https://source.unsplash.com/random/300x200/?architecture\" alt=\"Architecture Project\" class=\"w-full md:w-1/2 p-2\"> <img src=\"https://source.unsplash.com/random/300x200/?architecture\" alt=\"Architecture Project\" class=\"w-full md:w-1/2 p-2\"> <img src=\"https://source.unsplash.com/random/300x200/?architecture\" alt=\"Architecture Project\" class=\"w-full md:w-1/2 p-2\"> <img src=\"https://source.unsplash.com/random/300x200/?architecture\" alt=\"Architecture Project\" class=\"w-full md:w-1/2 p-2\"> </div> </section> </main> <footer class=\"bg-gray-800 p-4 text-center\"> <p> 2022 Architecture Firm. All rights reserved.</p> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-200 text-white\"> <header class=\"flex justify-between items-center p-4\"> <img src=\"https://source.unsplash.com/random/100x100/?logo\" alt=\"Logo\" class=\"h-10\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"hover:underline\">Home</a></li> <li><a href=\"#\" class=\"hover:underline\">About</a></li> <li><a href=\"#\" class=\"hover:underline\">Services</a></li> <li><a href=\"#\" class=\"hover:underline\">Contact</a></li> </ul> </nav> </header> <main class=\"container mx-auto p-4\"> <section id=\"abo",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-gray-800 text-white p-4\"> <h1 class=\"text-2xl font-bold\">Welcome to Our Education Institution</h1> <p class=\"mt-2\">We are a leading institution in the field of education in the world. Our mission is to provide a high-quality education to our students. We believe in the power of education to transform lives and the world to create a better future.</p> </header> <main class=\"flex-grow flex-1 p-4\"> <div class=\"w-full md:w-1/2",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200 text-white\"> <div class=\"flex flex-col md:flex-row\"> <div class=\"w-full md:w-1/4 bg-gray-800 p-4\"> <h1 class=\"text-2xl mb-4\">Welcome to Our Fashion Brand</h1> <p class=\"mb-4\"> At our fashion brand, we believe in the power of good food to bring people together. We believe in the power of community and strive to make a difference in the world. We are a committed to providing our clients with the highest level of service and expertise. </p> <h2 class=\"text-2xl mb-4\">Our Services</h2> <",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.35,
+          "html_tag_f1": 0.5,
+          "tailwind_class_f1": 0.25,
+          "tailwind_color_f1": 0.4,
+          "char_4gram_f1": 0.234
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.6667,
+          "html_tag_f1": 0.7692,
+          "tailwind_class_f1": 0.6154,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.3867
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.7222,
+          "html_tag_f1": 0.6667,
+          "tailwind_class_f1": 0.75,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.4106
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.7273,
+          "html_tag_f1": 0.8571,
+          "tailwind_class_f1": 0.6667,
+          "tailwind_color_f1": 0.2857,
+          "char_4gram_f1": 0.4507
+        }
+      }
+    },
+    {
+      "sample_id": 7,
+      "split": "ood_dark_theme",
+      "split_index": 175,
+      "gt_png_path": "artifacts/websight_gt_samples/site_7.png",
+      "sha256_prefix_16": "bff519957a2a4440",
+      "dark_theme_body_classes": [
+        "bg-gray-900"
+      ],
+      "retrieval_rank_i2c": 2,
+      "retrieval_rank_c2i": 24,
+      "paired_cosine": 0.6139,
+      "selected_candidate_idx": 3,
+      "candidate_vis_cosines": [
+        0.2499,
+        0.3325,
+        0.4755,
+        0.4942,
+        0.2617,
+        0.4112,
+        0.2787,
+        0.4812
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.5249,
+        0.5825,
+        0.7255,
+        0.7442,
+        0.5117,
+        0.6612,
+        0.5287,
+        0.7312
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-900 text-white\"> <header class=\"flex justify-center items-center h-24 bg-gray-800 fixed w-full\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"hover:text-gray-300\">Home</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">About</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">Services</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">Contact</a></li> </ul> </nav> </header> <main class=\"container mx-auto pt-24\"> <h1 class=\"text-4xl text-center mb-8\">Welcome to Our IT So",
+      "gt_html_full_capped": "<body class=\"bg-gray-900 text-white\"> <header class=\"flex justify-center items-center h-24 bg-gray-800 fixed w-full\"> <nav> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"hover:text-gray-300\">Home</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">About</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">Services</a></li> <li><a href=\"#\" class=\"hover:text-gray-300\">Contact</a></li> </ul> </nav> </header> <main class=\"container mx-auto pt-24\"> <h1 class=\"text-4xl text-center mb-8\">Welcome to Our IT Solutions Company</h1> <p class=\"text-xl mb-8\"> At our IT Solutions Company, we are committed to providing innovative and reliable IT solutions to our clients. Our team of experts is dedicated to delivering the best possible service, ensuring that your business is always in the best possible hands. </p> <p class=\"text-xl mb-8\"> We specialize in a wide range of services, including software development, IT consulting, and IT support. Our team has the expertise to help you navigate the complexities of the digital world and find the solutions that best meet your needs. </p> <p class=\"text-xl mb-8\"> We believe in the power of technology to transform businesses and improve lives. That's why we are committed to staying at the forefront of the latest trends and technologies, ensuring that our clients are always equipped with the most advanced tools and resources. </p> </main> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-200 font-sans leading-normal tracking-normal\"> <nav class=\"flex items-center justify-between flex-wrap bg-gray-800 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Architecture Firm</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:flex-grow\"> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white mr-4\"> Home </a> ",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col items-center justify-center h-screen\"> <header class=\"bg-black text-white p-4\"> <h1 class=\"text-4xl\">Tech Company</h1> </header> <main class=\"flex-grow\"> <section class=\"w-full md:w-1/3 p-4\"> <h2 class=\"text-2xl mb-4\">About Us</h2> <p class=\"mb-4\"> At Tech Company, we are dedicated to providing innovative and efficient solutions for your technology needs. Our team of experts is committed to delivering high-quality products and services that meet your need",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200 text-white\"> <div class=\"container mx-auto px-4\"> <header class=\"flex justify-center items-center h-24\"> <img src=\"https://source.unsplash.com/random/300x200/?construction\" alt=\"Construction Logo\" class=\"h-16\"> </header> <nav class=\"flex justify-center items-center h-16 bg-gray-800\"> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">Home</a></li> <li><a href=\"#\" class=\"text-gray-600 hover:text-gray-800\">About</a></li> <li><a href=\"#\" class=\"text-g",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.2667,
+          "html_tag_f1": 0.4615,
+          "tailwind_class_f1": 0.2128,
+          "tailwind_color_f1": 0.4444,
+          "char_4gram_f1": 0.2951
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.4167,
+          "html_tag_f1": 0.5,
+          "tailwind_class_f1": 0.375,
+          "tailwind_color_f1": 0.2857,
+          "char_4gram_f1": 0.3026
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.625,
+          "html_tag_f1": 0.75,
+          "tailwind_class_f1": 0.5625,
+          "tailwind_color_f1": 0.4444,
+          "char_4gram_f1": 0.6127
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.625,
+          "html_tag_f1": 0.75,
+          "tailwind_class_f1": 0.5625,
+          "tailwind_color_f1": 0.4444,
+          "char_4gram_f1": 0.6127
+        }
+      }
+    },
+    {
+      "sample_id": 8,
+      "split": "ood_dark_theme",
+      "split_index": 70,
+      "gt_png_path": "artifacts/websight_gt_samples/site_8.png",
+      "sha256_prefix_16": "ffbb46bb2b70835e",
+      "dark_theme_body_classes": [
+        "bg-black"
+      ],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 3,
+      "paired_cosine": 0.5435,
+      "selected_candidate_idx": 7,
+      "candidate_vis_cosines": [
+        -0.1004,
+        0.2645,
+        0.2335,
+        0.3043,
+        0.2819,
+        0.0482,
+        0.102,
+        0.3673
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.1746,
+        0.5145,
+        0.4835,
+        0.5543,
+        0.5319,
+        0.2982,
+        0.352,
+        0.6173
+      ],
+      "gt_html_prefix": "<body class=\"bg-black text-white\"> <nav class=\"flex justify-between items-center p-4\"> <div> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\"> </div> <div> <button class=\"bg-white text-black px-4 py-2 rounded\">Search</button> </div> </nav> <section class=\"flex flex-col items-center justify-center h-screen\"> <h1 class=\"text-4xl mb-4\">Welcome to our Music Streaming Service</h1> <p class=\"text-center mb-8\">Experience the best in music streaming with our service. Enjoy a vast collection of ",
+      "gt_html_full_capped": "<body class=\"bg-black text-white\"> <nav class=\"flex justify-between items-center p-4\"> <div> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\"> </div> <div> <button class=\"bg-white text-black px-4 py-2 rounded\">Search</button> </div> </nav> <section class=\"flex flex-col items-center justify-center h-screen\"> <h1 class=\"text-4xl mb-4\">Welcome to our Music Streaming Service</h1> <p class=\"text-center mb-8\">Experience the best in music streaming with our service. Enjoy a vast collection of artists and tracks, all at your fingertips.</p> <button class=\"bg-white text-black px-4 py-2 rounded\">Start Listening Now</button> </section> <section class=\"p-4\"> <h2 class=\"text-2xl mb-4\">Featured Artists</h2> <div class=\"grid grid-cols-3 gap-4\"> <div class=\"bg-white text-black p-4 rounded\"> <img src=\"https://source.unsplash.com/random/100x100/?artist\" alt=\"Artist\"> <h3 class=\"text-xl mb-2\">Artist Name</h3> <button class=\"bg-black text-white px-4 py-2 rounded\">Play</button> </div> <!-- Repeat the above div for each artist --> </div> </section> <footer class=\"p-4\"> <p class=\"text-center\"> 2022 Music Streaming Service. All rights reserved.</p> </footer> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?tech');\"> <header class=\"bg-white p-4\"> <nav class=\"flex justify-between items-center\"> <a href=\"#\" class=\"text-xl font-bold\">Tech Company</a> <div> <a href=\"#\" class=\"text-gray-600 mr-4\">Home</a> <a href=\"#\" class=\"text-gray-600\">About</a> <a href=\"#\" class=\"text-gray-600\">Services</a> <a href=\"#\" class=\"text-gray-600\">Contact</a> </nav> </div> ",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-100 font-sans leading-normal tracking-normal\"> <header class=\"bg-white text-center\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav class=\"mt-4\"> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Home</a></li> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">About</a></li> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-600\">Services</a></li> <li><a href=\"#\" class=\"text-gray-800 hover:text-gray-6",
+      "model_b_jepa_best_of_8": "<body class=\"font-sans leading-normal tracking-normal\"> <header class=\"flex items-center justify-between bg-white p-4\"> <img src=\"https://source.unsplash.com/random/100x50/?logo\" alt=\"Logo\" class=\"h-10\"> <nav class=\"ml-6\"> <ul class=\"flex space-x-4\"> <li><a href=\"#\" class=\"text-white\">Home</a></li> <li><a href=\"#\" class=\"text-white\">About</a></li> <li><a href=\"#\" class=\"text-white\">Contact</a></li> </ul> </nav> </header> <main class=\"container mx-auto p-4\"> <section class=\"flex flex-col md:flex-row\"> <div c",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.3478,
+          "html_tag_f1": 0.4615,
+          "tailwind_class_f1": 0.303,
+          "tailwind_color_f1": 0.2857,
+          "char_4gram_f1": 0.3439
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.2667,
+          "html_tag_f1": 0.4,
+          "tailwind_class_f1": 0.2,
+          "tailwind_color_f1": 0.25,
+          "char_4gram_f1": 0.3664
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.4615,
+          "html_tag_f1": 0.5556,
+          "tailwind_class_f1": 0.4118,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.4533
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.4615,
+          "html_tag_f1": 0.5556,
+          "tailwind_class_f1": 0.4118,
+          "tailwind_color_f1": 0.6667,
+          "char_4gram_f1": 0.4533
+        }
+      }
+    },
+    {
+      "sample_id": 9,
+      "split": "ood_dark_theme",
+      "split_index": 111,
+      "gt_png_path": "artifacts/websight_gt_samples/site_9.png",
+      "sha256_prefix_16": "2b424803f0e02359",
+      "dark_theme_body_classes": [
+        "bg-gray-900"
+      ],
+      "retrieval_rank_i2c": 9,
+      "retrieval_rank_c2i": 61,
+      "paired_cosine": 0.4628,
+      "selected_candidate_idx": 6,
+      "candidate_vis_cosines": [
+        0.105,
+        0.0069,
+        0.3512,
+        0.1071,
+        0.0865,
+        -0.0189,
+        0.5548,
+        0.4575
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.913,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.38,
+        0.2569,
+        0.6012,
+        0.3571,
+        0.3365,
+        0.2311,
+        0.7831,
+        0.7075
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-900 text-white\"> <div class=\"relative\"> <video autoplay muted loop class=\"absolute w-full h-full object-cover\"> <source src=\"video.mp4\" type=\"video/mp4\"> </video> <div class=\"absolute inset-0 bg-black opacity-50\"></div> </div> <nav class=\"flex justify-center items-center p-4\"> <a href=\"#home\" class=\"px-4\">Home</a> <a href=\"#about\" class=\"px-4\">About</a> <a href=\"#services\" class=\"px-4\">Services</a> <a href=\"#contact\" class=\"px-4\">Contact</a> </nav> <section id=\"home\" class=\"p-8 bg-gray-",
+      "gt_html_full_capped": "<body class=\"bg-gray-900 text-white\"> <div class=\"relative\"> <video autoplay muted loop class=\"absolute w-full h-full object-cover\"> <source src=\"video.mp4\" type=\"video/mp4\"> </video> <div class=\"absolute inset-0 bg-black opacity-50\"></div> </div> <nav class=\"flex justify-center items-center p-4\"> <a href=\"#home\" class=\"px-4\">Home</a> <a href=\"#about\" class=\"px-4\">About</a> <a href=\"#services\" class=\"px-4\">Services</a> <a href=\"#contact\" class=\"px-4\">Contact</a> </nav> <section id=\"home\" class=\"p-8 bg-gray-800\"> <h1 class=\"text-4xl mb-4\">Welcome to Our Technology Company</h1> <p class=\"text-xl\">We are a leading provider of cutting-edge technology solutions. Our mission is to empower businesses with innovative and efficient technology solutions.</p> </section> <section id=\"about\" class=\"p-8 bg-gray-700\"> <h2 class=\"text-3xl mb-4\">About Us</h2> <p class=\"text-xl\">Our team of experts is dedicated to delivering the best possible solutions for our clients. We have a proven track record of success in the industry.</p> </section> <section id=\"services\" class=\"p-8 bg-gray-600\"> <h2 class=\"text-3xl mb-4\">Our Services</h2> <p class=\"text-xl\">We offer a wide range of services including software development, IT consulting, and cybersecurity. We are committed to providing our clients with the best possible service.</p> </section> <section id=\"contact\" class=\"p-8 bg-gray-500\"> <h2 class=\"text-3xl mb-4\">Contact Us</h2> <p class=\"text-xl\">We would love to hear from you. Please contact us for more information about our services.</p> </section> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-200\"> <nav class=\"flex items-center justify-between flex-wrap bg-gray-800 p-6\"> <div class=\"flex items-center flex-shrink-0 text-white mr-6\"> <span class=\"font-semibold text-xl tracking-tight\">Architecture Firm</span> </div> <div class=\"w-full block flex-grow lg:flex lg:items-center lg:w-auto\"> <div class=\"text-sm lg:flex-grow\"> <a href=\"#responsive-header\" class=\"block mt-4 lg:inline-block lg:mt-0 text-teal-200 hover:text-white mr-4\"> Home </a> <a href=\"#responsive-header\" class=\"block",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col items-center justify-center h-screen\"> <h1 class=\"text-4xl font-bold text-center text-gray-800\">Welcome to Our Technology Company</h1> <p class=\"text-xl text-center text-gray-600 mt-4\"> At our technology company, we are dedicated to providing innovative and efficient solutions for your business needs. Our team of experts is committed to delivering high-quality products and services that meet your needs and exceed the unique needs and exceed to exceental e",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200\"> <div class=\"relative\"> <video autoplay muted loop class=\"absolute w-full h-full object-cover\"> <source src=\"video.mp4\" type=\"video/mp4\"> </video> <nav class=\"absolute top-0 w-full h-full flex items-center justify-center\"> <a href=\"#\" class=\"px-4\">Home</a> <a href=\"#\" class=\"px-4\">About</a> <a href=\"#\" class=\"px-4\">Services</a> <a href=\"#\" class=\"px-4\">Contact</a> </nav> </div> <div class=\"flex flex-col items-center justify-center h-screen bg-gray-800 text-white\"> <h1 class=\"text-4",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.2909,
+          "html_tag_f1": 0.6667,
+          "tailwind_class_f1": 0.186,
+          "tailwind_color_f1": 0.25,
+          "char_4gram_f1": 0.2789
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.25,
+          "html_tag_f1": 0.3636,
+          "tailwind_class_f1": 0.2069,
+          "tailwind_color_f1": 0.0,
+          "char_4gram_f1": 0.1818
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.6957,
+          "html_tag_f1": 0.8571,
+          "tailwind_class_f1": 0.625,
+          "tailwind_color_f1": 0.3333,
+          "char_4gram_f1": 0.7707
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.6957,
+          "html_tag_f1": 0.8571,
+          "tailwind_class_f1": 0.625,
+          "tailwind_color_f1": 0.3333,
+          "char_4gram_f1": 0.7707
+        }
+      }
+    },
+    {
+      "sample_id": 10,
+      "split": "ood_dark_theme",
+      "split_index": 26,
+      "gt_png_path": "artifacts/websight_gt_samples/site_10.png",
+      "sha256_prefix_16": "55e467677435aaa9",
+      "dark_theme_body_classes": [
+        "bg-gray-800"
+      ],
+      "retrieval_rank_i2c": 3,
+      "retrieval_rank_c2i": 2,
+      "paired_cosine": 0.3549,
+      "selected_candidate_idx": 3,
+      "candidate_vis_cosines": [
+        0.1243,
+        0.38,
+        0.3154,
+        0.4612,
+        0.3477,
+        0.0867,
+        0.4389,
+        0.2039
+      ],
+      "candidate_syntax_scores": [
+        1.0,
+        1.0,
+        0.9147,
+        1.0,
+        1.0,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.3993,
+        0.63,
+        0.5441,
+        0.7112,
+        0.5977,
+        0.3217,
+        0.6889,
+        0.4539
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-800 text-white\"> <div class=\"flex justify-between p-4\"> <div class=\"w-1/3\"> <h1 class=\"text-4xl\">Automotive</h1> <p class=\"mt-4\"> Automotive is a dynamic and bold design, with a left column for navigation and information, a centrally placed logo, and a right column for promotions and pricing details. The color scheme is metallic and sleek, with shades of silver, black, and red. </p> </div> <div class=\"w-1/3 text-center\"> <img src=\"https://source.unsplash.com/random/300x300/?car\" alt=\"Ca",
+      "gt_html_full_capped": "<body class=\"bg-gray-800 text-white\"> <div class=\"flex justify-between p-4\"> <div class=\"w-1/3\"> <h1 class=\"text-4xl\">Automotive</h1> <p class=\"mt-4\"> Automotive is a dynamic and bold design, with a left column for navigation and information, a centrally placed logo, and a right column for promotions and pricing details. The color scheme is metallic and sleek, with shades of silver, black, and red. </p> </div> <div class=\"w-1/3 text-center\"> <img src=\"https://source.unsplash.com/random/300x300/?car\" alt=\"Car Image\" class=\"w-full\"> </div> <div class=\"w-1/3\"> <h2 class=\"text-2xl\">Promotions</h2> <p class=\"mt-4\"> Check out our latest promotions and discounts. </p> <h2 class=\"text-2xl mt-4\">Pricing</h2> <p class=\"mt-4\"> See our pricing details. </p> </div> </div> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-200 font-sans leading-normal tracking-normal\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-gray-800 text-white p-4\"> <img src=\"https://source.unsplash.com/random/100x100/?logo\" alt=\"Logo\" class=\"mx-auto\"> </header> <main class=\"container mx-auto p-4\"> <h1 class=\"text-4xl mb-4\">Welcome to Our Education Institute</h1> <p class=\"text-lg mb-4\"> At our educational institution, we are committed to providing a high-quality education that prepares students for success in their ch",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200 font-sans leading-normal tracking-normal\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-cover bg-center h-screen\" style=\"background-image: url('https://source.unsplash.com/random/1600x900/?tech')\"> <div class=\"container mx-auto px-6 md:flex md:items-center md:justify-between\"> <div class=\"text-center py-10 md:py-24\"> <h1 class=\"text-4xl font-bold mb-4\">Welcome to Our Tech Company</h1> <p class=\"text-xl mb-4\"> At our tech company, we are dedicated to providing innovativ",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200 text-white\"> <div class=\"flex flex-col md:flex-row\"> <div class=\"w-full md:w-1/2 p-4\"> <img src=\"https://source.unsplash.com/random/300x200/?tech\" alt=\"Tech Image\" class=\"w-full h-auto\"> </div> <div class=\"w-full md:w-1/2 p-4\"> <h1 class=\"text-3xl font-bold mb-4\">Welcome to Our Tech Company</h1> <p class=\"mb-4\"> At our tech company, we are dedicated to providing innovative and efficient solutions for your technology needs. Our team of experts is committed to delivering high-quality ",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.5556,
+          "html_tag_f1": 0.8333,
+          "tailwind_class_f1": 0.4167,
+          "tailwind_color_f1": 0.8,
+          "char_4gram_f1": 0.3252
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.3333,
+          "html_tag_f1": 0.8,
+          "tailwind_class_f1": 0.1875,
+          "tailwind_color_f1": 0.0,
+          "char_4gram_f1": 0.2706
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.5161,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.2857,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.3518
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.5161,
+          "html_tag_f1": 1.0,
+          "tailwind_class_f1": 0.2857,
+          "tailwind_color_f1": 0.5,
+          "char_4gram_f1": 0.3518
+        }
+      }
+    },
+    {
+      "sample_id": 11,
+      "split": "ood_dark_theme",
+      "split_index": 132,
+      "gt_png_path": "artifacts/websight_gt_samples/site_11.png",
+      "sha256_prefix_16": "9259d9389339d1e9",
+      "dark_theme_body_classes": [
+        "bg-gray-800"
+      ],
+      "retrieval_rank_i2c": 1,
+      "retrieval_rank_c2i": 2,
+      "paired_cosine": 0.5403,
+      "selected_candidate_idx": 2,
+      "candidate_vis_cosines": [
+        0.2485,
+        0.1938,
+        0.4291,
+        0.1678,
+        0.2754,
+        0.3762,
+        0.2176,
+        0.3468
+      ],
+      "candidate_syntax_scores": [
+        0.94,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "candidate_joint_scores": [
+        0.5085,
+        0.4438,
+        0.6791,
+        0.4178,
+        0.5254,
+        0.6262,
+        0.4676,
+        0.5968
+      ],
+      "gt_html_prefix": "<body class=\"bg-gray-800 text-white\"> <div class=\"flex\"> <div class=\"w-1/4 p-4 bg-navy-indigo\"> <img src=\"https://source.unsplash.com/random/300x200/?law\" alt=\"Law Firm Logo\" class=\"mx-auto\"> <h2 class=\"text-center text-xl mt-4\">Practice Areas</h2> <ul class=\"mt-4\"> <li class=\"my-2\">Criminal Law</li> <li class=\"my-2\">Family Law</li> <li class=\"my-2\">Corporate Law</li> </ul> <button class=\"block mx-auto mt-8 bg-burgundy text-white px-4 py-2 rounded\">Contact Us</button> </div> <div class=\"w-3/4 p-4\"> <h1 clas",
+      "gt_html_full_capped": "<body class=\"bg-gray-800 text-white\"> <div class=\"flex\"> <div class=\"w-1/4 p-4 bg-navy-indigo\"> <img src=\"https://source.unsplash.com/random/300x200/?law\" alt=\"Law Firm Logo\" class=\"mx-auto\"> <h2 class=\"text-center text-xl mt-4\">Practice Areas</h2> <ul class=\"mt-4\"> <li class=\"my-2\">Criminal Law</li> <li class=\"my-2\">Family Law</li> <li class=\"my-2\">Corporate Law</li> </ul> <button class=\"block mx-auto mt-8 bg-burgundy text-white px-4 py-2 rounded\">Contact Us</button> </div> <div class=\"w-3/4 p-4\"> <h1 class=\"text-center text-2xl mb-4\">Welcome to Our Law Firm</h1> <p class=\"text-justify\"> At our law firm, we are committed to providing our clients with the highest level of service and expertise. Our team of experienced attorneys have a proven track record of success in a variety of legal areas. We understand that each case is unique, and we strive to provide personalized attention to each client. Whether you are a small business owner, a corporate executive, or a private individual, we are here to help you navigate the complexities of the legal world. </p> <p class=\"text-justify mt-4\"> Our firm is dedicated to providing a professional and personalized service. We believe that every client is entitled to the best possible representation, and we are committed to achieving that goal. We understand that the legal system can be complex and confusing, and we are here to help you understand it. We are committed to building strong relationships with our clients, and we believe that our success is directly tied to the success of our clients. </p> </div> </div> </body> </html>",
+      "model_a_ar_greedy": "<body class=\"bg-gray-800 text-white\"> <div class=\"container mx-auto px-4 py-8\"> <div class=\"flex flex-col md:flex-row\"> <div class=\"w-full md:w-1/2 p-4\"> <img src=\"https://source.unsplash.com/random/300x200/?tech\" alt=\"Tech Image\" class=\"w-full\"> </div> <div class=\"w-full md:w-1/2 p-4\"> <h1 class=\"text-3xl font-bold mb-4\">Welcome to Our Tech Company</h1> <p class=\"mb-4\"> At our tech company, we are dedicated to providing innovative and efficient solutions for your technology needs. We specialize in a wide r",
+      "model_b_jepa_greedy": "<body class=\"bg-gray-200\"> <div class=\"flex flex-col min-h-screen\"> <header class=\"bg-blue-800 text-white p-4\"> <h1 class=\"text-4xl\">Welcome to Our Education Institution</h1> <p class=\"text-xl\">We are a leading institution institution dedicated to providing high-quality education to our students. Our mission is to provide a high-quality education to our students from success in their chosen fields.</p> </header> <main class=\"flex-grow flex flex-col md:flex-row md:flex-row md:w-1/2 p-4\"> <div class=\"w-full m",
+      "model_b_jepa_best_of_8": "<body class=\"bg-gray-200 text-white\"> <div class=\"container mx-auto px-4 py-8\"> <div class=\"flex flex-col md:flex-row items-center\"> <a href=\"#\" class=\"my-2 text-white hover:bg-gray-200 p-4\"> <img src=\"https://source.unsplash.com/random/300x200/?architecture\" alt=\"Architecture\" class=\"w-full h-64 object-cover\"> <h1 class=\"text-4xl font-bold mt-4\">Architecture Firm</h1> <p class=\"mt-4\"> Welcome to our architecture firm, where we specialize in creating unique and innovative designs. Our team of experienced ar",
+      "metrics": {
+        "ar_greedy": {
+          "combined_struct_f1": 0.4348,
+          "html_tag_f1": 0.6154,
+          "tailwind_class_f1": 0.3636,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.3715
+        },
+        "jepa_greedy": {
+          "combined_struct_f1": 0.3111,
+          "html_tag_f1": 0.4286,
+          "tailwind_class_f1": 0.2581,
+          "tailwind_color_f1": 0.4,
+          "char_4gram_f1": 0.1803
+        },
+        "jepa_best_of_8": {
+          "combined_struct_f1": 0.4314,
+          "html_tag_f1": 0.5714,
+          "tailwind_class_f1": 0.3784,
+          "tailwind_color_f1": 0.4,
+          "char_4gram_f1": 0.3771
+        },
+        "oracle_best_of_8": {
+          "combined_struct_f1": 0.44,
+          "html_tag_f1": 0.6154,
+          "tailwind_class_f1": 0.3784,
+          "tailwind_color_f1": 1.0,
+          "char_4gram_f1": 0.4005
+        }
+      }
+    }
+  ]
+}

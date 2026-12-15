@@ -1,0 +1,154 @@
+{
+  "Flat-110M": {
+    "model": "Flat-110M",
+    "device": "NVIDIA H200",
+    "inference_params": 109484547,
+    "effective_depth": 12,
+    "b1_median_ms": 5.256399046629667,
+    "b1_mean_ms": 5.250456323847175,
+    "b1_p95_ms": 5.31026185490191,
+    "batch_size": 64,
+    "batched_ms_per_batch": 17.916477448306978,
+    "batched_ms_per_decision": 0.2799449601297965,
+    "batched_decisions_per_sec": 3572.1307486169776,
+    "peak_vram_mb": 2506.0185546875,
+    "top_10_ops": [
+      {
+        "name": "aten::addmm",
+        "count": 730,
+        "self_cpu_ms": 12.58,
+        "self_cuda_ms": 62.02
+      },
+      {
+        "name": "nvjet_tst_192x192_64x4_2x1_v_bz_coopB_bias_TNN",
+        "count": 720,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 61.147
+      },
+      {
+        "name": "aten::_efficient_attention_forward",
+        "count": 120,
+        "self_cpu_ms": 0.981,
+        "self_cuda_ms": 41.715
+      },
+      {
+        "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+        "count": 120,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 41.715
+      },
+      {
+        "name": "aten::add",
+        "count": 280,
+        "self_cpu_ms": 1.751,
+        "self_cuda_ms": 19.382
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+        "count": 240,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 18.224
+      },
+      {
+        "name": "aten::native_layer_norm",
+        "count": 250,
+        "self_cpu_ms": 2.109,
+        "self_cuda_ms": 17.743
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+        "count": 250,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 17.743
+      },
+      {
+        "name": "aten::copy_",
+        "count": 2000,
+        "self_cpu_ms": 6.197,
+        "self_cuda_ms": 16.663
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+        "count": 1940,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 16.539
+      }
+    ]
+  },
+  "SplitJEPA-Decision-110M": {
+    "model": "SplitJEPA-Decision-110M",
+    "device": "NVIDIA H200",
+    "inference_params": 109783302,
+    "effective_depth": 16,
+    "b1_median_ms": 8.184308419004083,
+    "b1_mean_ms": 8.181441295892,
+    "b1_p95_ms": 8.219466521404684,
+    "batch_size": 64,
+    "batched_ms_per_batch": 24.206805042922497,
+    "batched_ms_per_decision": 0.378231328795664,
+    "batched_decisions_per_sec": 2643.8846384939225,
+    "peak_vram_mb": 2739.5224609375,
+    "top_10_ops": [
+      {
+        "name": "aten::addmm",
+        "count": 980,
+        "self_cpu_ms": 16.264,
+        "self_cuda_ms": 84.018
+      },
+      {
+        "name": "nvjet_tst_192x192_64x4_2x1_v_bz_coopB_bias_TNN",
+        "count": 960,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 82.902
+      },
+      {
+        "name": "aten::_efficient_attention_forward",
+        "count": 160,
+        "self_cpu_ms": 1.171,
+        "self_cuda_ms": 57.148
+      },
+      {
+        "name": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+        "count": 160,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 57.148
+      },
+      {
+        "name": "aten::add",
+        "count": 390,
+        "self_cpu_ms": 2.439,
+        "self_cuda_ms": 26.702
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<2>, at::native::memory::StoreWithCast<1>)",
+        "count": 320,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 24.526
+      },
+      {
+        "name": "aten::native_layer_norm",
+        "count": 340,
+        "self_cpu_ms": 2.566,
+        "self_cuda_ms": 23.868
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+        "count": 339,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 23.868
+      },
+      {
+        "name": "aten::copy_",
+        "count": 2210,
+        "self_cpu_ms": 6.997,
+        "self_cuda_ms": 21.17
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+        "count": 2150,
+        "self_cpu_ms": 0.0,
+        "self_cuda_ms": 21.059
+      }
+    ]
+  }
+}
