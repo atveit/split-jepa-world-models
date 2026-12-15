@@ -1,0 +1,242 @@
+{
+  "arm": "C",
+  "name": "modded_nanogpt_recdepth_16L_jepa",
+  "label": "Arm C: 125M RecDepth 16L + JEPA",
+  "config": {
+    "arm": "C",
+    "vocab_size": 50304,
+    "d_model": 768,
+    "d_emb": null,
+    "n_head": 12,
+    "n_layers": 12,
+    "recurrent_depth": true,
+    "n_prelude": 4,
+    "n_core": 4,
+    "n_coda": 4,
+    "n_loops": 2,
+    "max_seq_len": 2048,
+    "use_jepa": true,
+    "use_par4": false,
+    "sadl_dim": 256
+  },
+  "effective_layers": 16,
+  "param_counts": {
+    "total_params": 126125568,
+    "inference_params": 124749312,
+    "train_only_params": 1376256
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA H200",
+  "dtype": "torch.bfloat16",
+  "compiled": true,
+  "steps": 600,
+  "tokens_per_step": 131072,
+  "total_tokens": 78643200,
+  "total_wall_clock_s": 288.14476238097996,
+  "avg_train_tok_per_s": 272929.4794399884,
+  "sadl_calls": 75,
+  "final_val_loss": 4.106723919510841,
+  "final_val_ppl": 60.74737792196705,
+  "curve": [
+    {
+      "step": 0,
+      "tokens_seen": 0,
+      "wall_clock_s": 0.0,
+      "val_loss": 13.897981464862823,
+      "val_ppl": 1085967.0788290699
+    },
+    {
+      "step": 50,
+      "tokens_seen": 6553600,
+      "wall_clock_s": 43.1649818662554,
+      "train_ce": 6.3198922872543335,
+      "val_loss": 6.2735709846019745,
+      "val_ppl": 530.3679360245745,
+      "train_tok_per_s": 151826.77523891962,
+      "jepa_loss": 0.1783872004598379,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.4453484117984772,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 100,
+      "tokens_seen": 13107200,
+      "wall_clock_s": 65.53766579413787,
+      "train_ce": 5.7108224630355835,
+      "val_loss": 5.688094228506088,
+      "val_ppl": 295.33025200948697,
+      "train_tok_per_s": 199994.91652893744,
+      "jepa_loss": 0.11504647601395845,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.35777533054351807,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 150,
+      "tokens_seen": 19660800,
+      "wall_clock_s": 87.8696764325723,
+      "train_ce": 5.193537473678589,
+      "val_loss": 5.320149451494217,
+      "val_ppl": 204.414429752173,
+      "train_tok_per_s": 223749.5436219902,
+      "jepa_loss": 0.08573139179497957,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.3151490390300751,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 200,
+      "tokens_seen": 26214400,
+      "wall_clock_s": 110.16214015288278,
+      "train_ce": 5.009798765182495,
+      "val_loss": 5.075360745191574,
+      "val_ppl": 160.02991158883847,
+      "train_tok_per_s": 237961.97099674816,
+      "jepa_loss": 0.0743484403938055,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.27174389362335205,
+      "sadl_loss": 0.000431173131801188
+    },
+    {
+      "step": 250,
+      "tokens_seen": 32768000,
+      "wall_clock_s": 132.4555767965503,
+      "train_ce": 4.843099296092987,
+      "val_loss": 4.87249156832695,
+      "val_ppl": 130.646025211941,
+      "train_tok_per_s": 247388.60222043452,
+      "jepa_loss": 0.061902905348688364,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.24913309514522552,
+      "sadl_loss": 0.009772668592631817
+    },
+    {
+      "step": 300,
+      "tokens_seen": 39321600,
+      "wall_clock_s": 154.71528517222032,
+      "train_ce": 4.719849348068237,
+      "val_loss": 4.684862494468689,
+      "val_ppl": 108.29538007054961,
+      "train_tok_per_s": 254154.5908423296,
+      "jepa_loss": 0.05648092087358236,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.23755739629268646,
+      "sadl_loss": 0.017364248633384705
+    },
+    {
+      "step": 350,
+      "tokens_seen": 45875200,
+      "wall_clock_s": 176.968138047494,
+      "train_ce": 4.57429701089859,
+      "val_loss": 4.5421545803546906,
+      "val_ppl": 93.89288209958313,
+      "train_tok_per_s": 259228.58490881673,
+      "jepa_loss": 0.052700523752719164,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.2241264283657074,
+      "sadl_loss": 0.025428064167499542
+    },
+    {
+      "step": 400,
+      "tokens_seen": 52428800,
+      "wall_clock_s": 199.19257519533858,
+      "train_ce": 4.38705986738205,
+      "val_loss": 4.453368693590164,
+      "val_ppl": 85.91588133703937,
+      "train_tok_per_s": 263206.59767858114,
+      "jepa_loss": 0.047048268374055624,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.23884519934654236,
+      "sadl_loss": 0.013179417699575424
+    },
+    {
+      "step": 450,
+      "tokens_seen": 58982400,
+      "wall_clock_s": 221.40860461816192,
+      "train_ce": 4.540958881378174,
+      "val_loss": 4.376985102891922,
+      "val_ppl": 79.59769243275844,
+      "train_tok_per_s": 266396.15069035004,
+      "jepa_loss": 0.04234000900760293,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.25798553228378296,
+      "sadl_loss": 0.002742611803114414
+    },
+    {
+      "step": 500,
+      "tokens_seen": 65536000,
+      "wall_clock_s": 243.68178580515087,
+      "train_ce": 4.362876892089844,
+      "val_loss": 4.303469285368919,
+      "val_ppl": 73.95592335210144,
+      "train_tok_per_s": 268940.904973517,
+      "jepa_loss": 0.04028342943638563,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.2537407875061035,
+      "sadl_loss": 0.003527845721691847
+    },
+    {
+      "step": 550,
+      "tokens_seen": 72089600,
+      "wall_clock_s": 265.9126096791588,
+      "train_ce": 4.189522951841354,
+      "val_loss": 4.194975063204765,
+      "val_ppl": 66.35207694850811,
+      "train_tok_per_s": 271102.60053850355,
+      "jepa_loss": 0.04170028865337372,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.23130562901496887,
+      "sadl_loss": 0.014192386530339718
+    },
+    {
+      "step": 600,
+      "tokens_seen": 78643200,
+      "wall_clock_s": 288.14476238097996,
+      "train_ce": 4.14164137840271,
+      "val_loss": 4.106723919510841,
+      "val_ppl": 60.74737792196705,
+      "train_tok_per_s": 272929.4794399884,
+      "jepa_loss": 0.041470172349363565,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.2164466679096222,
+      "sadl_loss": 0.019742881879210472
+    }
+  ],
+  "hellaswag": {
+    "hellaswag_acc_norm": 0.275,
+    "hellaswag_acc_raw": 0.276,
+    "n_items": 1000,
+    "eval_time_s": 1.5866208518855274
+  },
+  "geometry": {
+    "effective_rank": 128.31954956054688,
+    "effective_rank_ratio": 0.16708274682362875,
+    "anisotropy_mean_cos": 0.5477690696716309,
+    "passage_effective_rank": 25.012462615966797,
+    "passage_anisotropy_mean_cos": 0.9286710619926453,
+    "n_token_samples": 2048,
+    "n_passage_samples": 128
+  },
+  "decode": null,
+  "sample_generations": [
+    {
+      "category": "english",
+      "prompt": "In a quiet coastal town at the edge of the Atlantic, the old lighthouse keeper noticed something unusual on the horizon:",
+      "completion": " a small town in the middle of the Atlantic.\nThe lighthouse keeper was able to see the old lighthouse keeper, but the old lighthouse keeper was able to see the old lighthouse keeper.\nThe lighthouse keeper was able to see the old lighthouse",
+      "n_tokens": 48
+    },
+    {
+      "category": "science",
+      "prompt": "Photosynthesis is the biological process by which green plants convert sunlight, water, and carbon dioxide into",
+      "completion": " carbon dioxide.\nThe results of the study were presented in the study.\nThe results of the study were presented in the study.\nThe results of the study were presented in the study.\nThe results of the study were presented in",
+      "n_tokens": 48
+    },
+    {
+      "category": "code",
+      "prompt": "def binary_search(arr, target):\n    \"\"\"Return the index of target in sorted list arr, or -1 if not found.\"\"\"\n",
+      "completion": "                                                ",
+      "n_tokens": 48
+    }
+  ],
+  "checkpoint_path": "/workspace/modded-jepa/artifacts/modded_nanogpt_jepa/arm_C_compact.pt"
+}

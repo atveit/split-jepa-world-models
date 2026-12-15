@@ -15,6 +15,14 @@ from .intact_core import (
     damp_grad,
 )
 from .flow_shader import FlowShaderDiT
+from .jepa_embedder import (
+    PlatonicJEPAPredictor,
+    QueueSADLSIGReg,
+    RecurrentDepthJEPAEmbedder,
+    compute_retrieval_metrics,
+    jepa_prediction_loss,
+    symmetric_infonce_loss,
+)
 
 __all__ = [
     "EppsPulleySIGReg",
@@ -30,4 +38,10 @@ __all__ = [
     "SurpriseGatedStateUpdater",
     "damp_grad",
     "FlowShaderDiT",
+    "PlatonicJEPAPredictor",
+    "QueueSADLSIGReg",
+    "RecurrentDepthJEPAEmbedder",
+    "compute_retrieval_metrics",
+    "jepa_prediction_loss",
+    "symmetric_infonce_loss",
 ]

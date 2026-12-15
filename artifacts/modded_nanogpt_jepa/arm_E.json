@@ -1,0 +1,248 @@
+{
+  "arm": "E",
+  "name": "jepa_50m_recdepth20L",
+  "label": "Arm E: 51M RecDepth 20L + JEPA (2.4x smaller)",
+  "config": {
+    "arm": "E",
+    "vocab_size": 50304,
+    "d_model": 512,
+    "d_emb": null,
+    "n_head": 8,
+    "n_layers": 8,
+    "recurrent_depth": true,
+    "n_prelude": 2,
+    "n_core": 4,
+    "n_coda": 2,
+    "n_loops": 4,
+    "max_seq_len": 2048,
+    "use_jepa": true,
+    "use_par4": false,
+    "sadl_dim": 256
+  },
+  "effective_layers": 20,
+  "param_counts": {
+    "total_params": 52103168,
+    "inference_params": 51447808,
+    "train_only_params": 655360
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA H200",
+  "dtype": "torch.bfloat16",
+  "compiled": true,
+  "steps": 600,
+  "tokens_per_step": 131072,
+  "total_tokens": 78643200,
+  "total_wall_clock_s": 227.32527473103255,
+  "avg_train_tok_per_s": 345950.09328834777,
+  "sadl_calls": 75,
+  "final_val_loss": 4.220037177205086,
+  "final_val_ppl": 68.03601363123444,
+  "curve": [
+    {
+      "step": 0,
+      "tokens_seen": 0,
+      "wall_clock_s": 0.0,
+      "val_loss": 11.260667085647583,
+      "val_ppl": 77704.39400421403
+    },
+    {
+      "step": 50,
+      "tokens_seen": 6553600,
+      "wall_clock_s": 39.67390888929367,
+      "train_ce": 6.45659214258194,
+      "val_loss": 6.430054426193237,
+      "val_ppl": 620.2077026384079,
+      "train_tok_per_s": 165186.6474333852,
+      "jepa_loss": 0.15242834948003292,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.4565686583518982,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 100,
+      "tokens_seen": 13107200,
+      "wall_clock_s": 56.74820126220584,
+      "train_ce": 5.814566254615784,
+      "val_loss": 5.798150599002838,
+      "val_ppl": 329.6892680852915,
+      "train_tok_per_s": 230971.19747351998,
+      "jepa_loss": 0.13416125997900963,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.3917584717273712,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 150,
+      "tokens_seen": 19660800,
+      "wall_clock_s": 73.83049319172278,
+      "train_ce": 5.288623094558716,
+      "val_loss": 5.421009123325348,
+      "val_ppl": 226.10717744168582,
+      "train_tok_per_s": 266296.4738559297,
+      "jepa_loss": 0.13711293786764145,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.3167089819908142,
+      "sadl_loss": 0.0
+    },
+    {
+      "step": 200,
+      "tokens_seen": 26214400,
+      "wall_clock_s": 90.89329961966723,
+      "train_ce": 5.095195472240448,
+      "val_loss": 5.170208960771561,
+      "val_ppl": 175.95160062512835,
+      "train_tok_per_s": 288408.4977626646,
+      "jepa_loss": 0.1348667349666357,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.2604522705078125,
+      "sadl_loss": 0.00258549558930099
+    },
+    {
+      "step": 250,
+      "tokens_seen": 32768000,
+      "wall_clock_s": 107.95902505330741,
+      "train_ce": 4.946508586406708,
+      "val_loss": 4.984845340251923,
+      "val_ppl": 146.18096496655374,
+      "train_tok_per_s": 303522.56315597513,
+      "jepa_loss": 0.12703578546643257,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.2199905514717102,
+      "sadl_loss": 0.018766475841403008
+    },
+    {
+      "step": 300,
+      "tokens_seen": 39321600,
+      "wall_clock_s": 125.02240378921852,
+      "train_ce": 4.846114218235016,
+      "val_loss": 4.820055693387985,
+      "val_ppl": 123.97199500797947,
+      "train_tok_per_s": 314516.42912172957,
+      "jepa_loss": 0.12572992220520973,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.1895277202129364,
+      "sadl_loss": 0.03107498213648796
+    },
+    {
+      "step": 350,
+      "tokens_seen": 45875200,
+      "wall_clock_s": 142.07902555726469,
+      "train_ce": 4.690627157688141,
+      "val_loss": 4.664307475090027,
+      "val_ppl": 106.09208836176768,
+      "train_tok_per_s": 322885.09736090555,
+      "jepa_loss": 0.11844575218856335,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.16906294226646423,
+      "sadl_loss": 0.03588519245386124
+    },
+    {
+      "step": 400,
+      "tokens_seen": 52428800,
+      "wall_clock_s": 159.11994732310995,
+      "train_ce": 4.489216923713684,
+      "val_loss": 4.561931788921356,
+      "val_ppl": 95.76830540198499,
+      "train_tok_per_s": 329492.3162181405,
+      "jepa_loss": 0.11576268170028925,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.14095722138881683,
+      "sadl_loss": 0.047343555837869644
+    },
+    {
+      "step": 450,
+      "tokens_seen": 58982400,
+      "wall_clock_s": 176.1599272042513,
+      "train_ce": 4.648001194000244,
+      "val_loss": 4.487341403961182,
+      "val_ppl": 88.88482263785093,
+      "train_tok_per_s": 334823.02664448746,
+      "jepa_loss": 0.10550879966467619,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.11772327870130539,
+      "sadl_loss": 0.05369759723544121
+    },
+    {
+      "step": 500,
+      "tokens_seen": 65536000,
+      "wall_clock_s": 193.20115907117724,
+      "train_ce": 4.47295081615448,
+      "val_loss": 4.413129061460495,
+      "val_ppl": 82.52729288344746,
+      "train_tok_per_s": 339211.21547648625,
+      "jepa_loss": 0.09767666459083557,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.10755321383476257,
+      "sadl_loss": 0.05163198709487915
+    },
+    {
+      "step": 550,
+      "tokens_seen": 72089600,
+      "wall_clock_s": 210.26955934613943,
+      "train_ce": 4.300864964723587,
+      "val_loss": 4.3041504472494125,
+      "val_ppl": 74.00631646891222,
+      "train_tok_per_s": 342843.7298493039,
+      "jepa_loss": 0.10063945688307285,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.0990782231092453,
+      "sadl_loss": 0.051003772765398026
+    },
+    {
+      "step": 600,
+      "tokens_seen": 78643200,
+      "wall_clock_s": 227.32527473103255,
+      "train_ce": 4.252111405134201,
+      "val_loss": 4.220037177205086,
+      "val_ppl": 68.03601363123444,
+      "train_tok_per_s": 345950.09328834777,
+      "jepa_loss": 0.09941533114761114,
+      "par4_loss": 0.0,
+      "sigreg_loss": 0.09041554480791092,
+      "sadl_loss": 0.05098963901400566
+    }
+  ],
+  "hellaswag": {
+    "hellaswag_acc_norm": 0.271,
+    "hellaswag_acc_raw": 0.273,
+    "n_items": 1000,
+    "eval_time_s": 1.5334876240231097
+  },
+  "geometry": {
+    "effective_rank": 136.41683959960938,
+    "effective_rank_ratio": 0.26643913984298706,
+    "anisotropy_mean_cos": 0.21463643014431,
+    "passage_effective_rank": 23.2442569732666,
+    "passage_anisotropy_mean_cos": 0.72604900598526,
+    "n_token_samples": 2048,
+    "n_passage_samples": 128
+  },
+  "decode": {
+    "n_prompts": 8,
+    "prompt_len": 64,
+    "gen_tokens": 128,
+    "ar_kv_time_s": 10.960662211291492,
+    "ar_kv_tok_per_s": 93.42501212610058
+  },
+  "sample_generations": [
+    {
+      "category": "english",
+      "prompt": "In a quiet coastal town at the edge of the Atlantic, the old lighthouse keeper noticed something unusual on the horizon:",
+      "completion": "\nThe first of the two of the three of the two of the two of the two of the two of the two of the two of the two of the two of the two of the two of the two of the two of the two",
+      "n_tokens": 48
+    },
+    {
+      "category": "science",
+      "prompt": "Photosynthesis is the biological process by which green plants convert sunlight, water, and carbon dioxide into",
+      "completion": " a natural gas.\nThe process of the process is simple, simple, and simple. The process is simple, simple, and simple. The process is simple, simple, and simple. The process is simple, simple, and simple.",
+      "n_tokens": 48
+    },
+    {
+      "category": "code",
+      "prompt": "def binary_search(arr, target):\n    \"\"\"Return the index of target in sorted list arr, or -1 if not found.\"\"\"\n",
+      "completion": "  \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 \u02c8 ",
+      "n_tokens": 48
+    }
+  ],
+  "checkpoint_path": "/workspace/modded-jepa/artifacts/modded_nanogpt_jepa/arm_E_compact.pt"
+}

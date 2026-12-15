@@ -45,6 +45,18 @@ Every number below is backed by a saved JSON report and figure under [`artifacts
 | **Claim 5A-2: Real WebSight** | `HuggingFaceM4/WebSight` real HTML+Tailwind screenshots (2k train / 400 unseen, H100) | Cross-modal grounding **31.5%** img→HTML R@5 (**25.2×** random) & **32.8%** HTML→img R@5; Split-JEPA Recurrent-Depth improves combined struct F1 **59.68% → 61.03% (+1.35 pts)**; batched Best-of-8 latent rerank in **0.43 ms/site** | [`claim5a_websight_report.json`](artifacts/claim5a_websight/claim5a_websight_report.json) |
 | **Claim 5B: Executable Python** | 24k Python programs, sandboxed `exec()` `pass@1` bugfix + mental execution (H100) | `Adaptive_20L_to_8L_Par4_CodeJEPA`: **95.51%** sandboxed bugfix `pass@1` (**100%** syntax valid, edging AR `95.31%`) at **132.2k tok/s (3.38× AR)**; silent multi-step execution remains challenging at 26M (`6.6%–7.2%` vs AR `12.1%`) | [`claim5b_python_report.json`](artifacts/claim5b_python/claim5b_python_report.json) |
 
+### Compact JEPA Embeddings (4-Track Suite) & `modded-nanogpt-JEPA` FineWeb Showdown
+
+Extending `Recurrent-Depth` + `Queue-SADL` + `SIGReg` + `Platonic JEPA` to compact **`≤35M` (`384`-d) retrieval encoders** (`src/split_jepa/jepa_embedder.py`, 4 parallel zero-leakage tracks on `NVIDIA B300`) and a **6-arm `Muon` FineWeb language-model showdown** (`4× NVIDIA H200`, `78.64M` tokens/arm):
+
+| Track / Experiment | Benchmark & Hardware | Key Verified Result | Report |
+|---|---|---|---|
+| **Embed Track 1: Lean 4 Formal Math** | `zarc-lean` Exp 2 (`23.6k` axiom-clean / `38.3k` pool) + `LeanDojo` test, cryptographic 0-leakage (`1× B300`) | `JEPA-Embed-33M` (`+385` params, `16L`): cuts `zarc-lean` median exact rank **46.9×** (`#1,314.5 → #28.0`), `62.3%` macro `R@50` (vs `bge-small` `14.7%`, `10× bge-large` `29.6%`); `12L` inference hits `62.92%` macro `R@50`; pure scratch `31.4M` beats `10× bge-large` everywhere | [`track1_lean4_report.json`](artifacts/embed_track1_lean4/track1_lean4_report.json) |
+| **Embed Track 2: MTEB Code (CoIR)** | `CoSQA` + AST docstring-stripped `CodeSearchNet` Python + `mteb/CSN`, 0-leakage SHA-1 audit (`1× B300`) | 3-View Platonic AST `JEPA-33M` tops `≤35M` across all 3 splits: CoSQA `0.2345`, CSN-Py `0.8105` (edging `10× bge-large` `0.8097`), `mteb/CSN` `0.8988`; collapses anisotropy `0.533 → 0.034` | [`track2_mteb_code_report.json`](artifacts/embed_track2_mteb_code/track2_mteb_code_report.json) |
+| **Embed Track 3: BRIGHT Reasoning** | 4 official zero-shot `xlangai/BRIGHT` slices (`TheoremQA`, `StackOverflow`, `AoPS`, `LeetCode`, `1× B300`) | Honest mixed/negative result: `Arm 3` edges iso-data `Arm 1` (`9.60%` vs `9.49%` macro `nDCG@10`) and lifts `TheoremQA` (`8.06%` vs `bge-small` `6.81%`), but zero-shot `bge-small` (`11.26%`) and `bge-large` (`12.63%`) stay ahead on `StackOverflow` & `AoPS` | [`track3_bright_report.json`](artifacts/embed_track3_bright/track3_bright_report.json) |
+| **Embed Track 4: SciFact, NFCorpus & Zarc** | Zero-shot `mteb/scifact` + `mteb/nfcorpus` + IEEE-754 `float64` Zarc Certified Exclusion (`100.0%` exact `R@10`, `1× B300`) | `Arm 3` leads `≤35M` macro `nDCG@10` (`0.5297`, NFCorpus `0.3506` vs `bge-small` `0.3432`), cuts SciFact anisotropy `0.628 → 0.299`, and lifts exact Zarc `Orth-128` pruning from `62.6%` (`2.67×`) to **`83.2%` (`5.94×`)** (`96.4%` / `28.0×` at `Orth-192`) | [`track4_mteb_scifact_report.json`](artifacts/embed_track4_mteb_scifact/track4_mteb_scifact_report.json) |
+| **`modded-nanogpt-JEPA` FineWeb** | 6 `Muon` arms (`124M`, `51.5M 20L`, `32.5M 18L`) on real `kjj0/fineweb10B-gpt2` (`78.64M` tok/arm, `4× H200`) | `Arm B` (`JEPA + Queue-SADL`) edges strict `124M` `Arm A` (`4.0862` vs `4.0879` val loss, `0` extra inf params); **`Arm D` (`JEPA + Par4 Spec`)** ties `#1` (`4.0862`) with **`295.4 tok/s`** lossless decoding (**`1.63×`** vs `Arm A`, **`2.08×`** vs own AR, `100%` bit-exact); `32.5M Arm F` trains `5.3%` faster (`207.2 s`) with `2×` better isotropy (`0.321` vs `0.606`), while trailing on raw FineWeb CE (`4.2555`) | [`modded_nanogpt_jepa_report.json`](artifacts/modded_nanogpt_jepa/modded_nanogpt_jepa_report.json) |
+
 ---
 
 ## Repository Layout
@@ -59,6 +71,7 @@ split-jepa-world-models/
 │   ├── encoders.py             # VisLatentEncoder, CompactTextEncoder, BatchNormProjector
 │   ├── intact_core.py          # Leak-free 3-mode IsomorphicPredictor + 2-tier Persistent World RAM
 │   ├── flow_shader.py          # 250M AdaLN-Zero DiT 4-step Rectified-Flow Neural Shader
+│   ├── jepa_embedder.py        # 33M Recurrent-Depth JEPA embedder, Queue-SADL, Platonic predictor & eval
 │   └── envs/
 │       ├── drawer_orbit.py     # PyBullet 360° Drawer-Orbit permanence environment (v1)
 │       └── drawer_orbit_v2.py  # Ray-trace verified 0-bit pixel-leak sealed Drawer-Orbit (v2)
@@ -67,8 +80,8 @@ split-jepa-world-models/
 │   ├── mlx_split_jepa.py       # Native MLX FP16 Core + 4-step DiT Flow Shader with mx.compile
 │   ├── dcae_decoder.py         # DC-AE f32c32 MPS FP16 / CPU / mock RGB decoder
 │   └── convert_pt_to_mlx.py    # PyTorch FP16 .pt -> MLX .safetensors converter
-├── scripts/                    # Reproducible GPU experiment, benchmark, & CUPTI/CUDA profiling scripts
-├── tests/                      # Unit, zero-leakage, pure-NumPy parity, & PyTorch-vs-MLX parity tests
+├── scripts/                    # GPU experiment, 4-track embedder, FineWeb Muon & B300 profiling scripts
+├── tests/                      # Unit, zero-leakage, embedder/Queue-SADL, NumPy & MLX parity tests (30)
 └── artifacts/                  # Verified JSON benchmark reports & publication PNG figures
 ```
 
@@ -88,7 +101,8 @@ pip install mlx
 python3 -m pytest -v
 ```
 
-This runs 19 tests across:
+This runs 30 tests across:
+- **JEPA Embedder & Queue-SADL** (`tests/test_jepa_embedder.py`): 11 tests covering 33M scratch/warm-start recurrent-depth parity, zero-init identity, FIFO Queue-SADL rank stability, lazy scheduling without `.item()` syncs, and exact retrieval/isotropy metrics.
 - **Zero-leakage proofs** (`tests/test_no_leakage.py`): verifies Mode 0 forward dynamics has strictly zero gradient/information flow from future targets and learns genuine action dependence.
 - **Exact SADL & Epps–Pulley SIGReg** (`tests/test_sadl_sigreg.py`): verifies FP32 numerical stability under BF16 autocast and collapse detection on BatchNorm nullspace perturbations.
 - **Persistent RAM & Flow Shader** (`tests/test_persistent_ram.py`): end-to-end B=1 and batched forward pass verification.
@@ -139,16 +153,24 @@ See [`mlx_client/README.md`](mlx_client/README.md) for all flags, HUD telemetry,
 
 ---
 
-## Companion 6-Post Series on `amund.blog`
+## Companion Series on `amund.blog`
 
-This repository accompanies a 6-part deep-dive series on [amund.blog](https://amund.blog):
+This repository accompanies the 6-part Split-JEPA series plus 5 follow-up posts on [amund.blog](https://amund.blog):
 
-1. **Part 1 — Overview:** [Split-JEPA World Models Across Vision, Text, and Code](https://amund.blog/split-jepa-world-models-text-code/)
-2. **Part 2 — Permanence & Scaling:** [Zero-Leak Object Permanence & Queue-SADL Scaling](https://amund.blog/split-jepa-object-permanence-queue-sadl-scaling/)
-3. **Part 3 — Robotics & Control:** [Multimodal CALVIN Grounding & 3,279 Hz Zero-Search Control](https://amund.blog/split-jepa-calvin-multimodal-zero-search-control/)
-4. **Part 4 — Neural Games:** [303.9M Neural Minecraft at 231.7 FPS on B300 & Apple Silicon MLX](https://amund.blog/split-jepa-neural-minecraft-b300-apple-mlx/)
-5. **Part 5 — Text-JEPA:** [11-Model H100 Showdown: Recurrent Depth vs. Block Diffusion & Silent Reasoning](https://amund.blog/split-jepa-text-recurrent-depth-silent-reasoning/)
-6. **Part 6 — Code-JEPA:** [Visual-Diff SVG, Real WebSight HTML/Tailwind, and Executable Python World Models](https://amund.blog/split-jepa-code-visual-diff-websight-python/)
+**Split-JEPA World Models (Parts 1–6):**
+1. **Overview:** [Split-JEPA World Models Across Vision, Text, and Code](https://amund.blog/split-jepa-world-models-text-code/)
+2. **Part 1 — Permanence & Scaling:** [Zero-Leak Object Permanence & Queue-SADL Scaling](https://amund.blog/split-jepa-object-permanence-queue-sadl-scaling/)
+3. **Part 2 — Robotics & Control:** [Multimodal CALVIN Grounding & 3,279 Hz Zero-Search Control](https://amund.blog/split-jepa-calvin-multimodal-zero-search-control/)
+4. **Part 3 — Neural Games:** [303.9M Neural Minecraft at 231.7 FPS on B300 & Apple Silicon MLX](https://amund.blog/split-jepa-neural-minecraft-b300-apple-mlx/)
+5. **Part 4 — Text-JEPA:** [11-Model H100 Showdown: Recurrent Depth vs. Block Diffusion & Silent Reasoning](https://amund.blog/split-jepa-text-recurrent-depth-silent-reasoning/)
+6. **Part 5 — Code-JEPA:** [Visual-Diff SVG, Real WebSight HTML/Tailwind, and Executable Python World Models](https://amund.blog/split-jepa-code-visual-diff-websight-python/)
+
+**Compact JEPA Embeddings (4 Tracks) & `modded-nanogpt-JEPA` Follow-Ups:**
+7. **Embed Track 1 — Lean 4:** [47× Lower Lean 4 Premise Rank with a 33M Core — Weight-Class SOTA?](https://amund.blog/jepa-embeddings-lean4-formal-math/)
+8. **Embed Track 2 — MTEB Code (CoIR):** [Platonic 3-View Python AST Embeddings on MTEB Code (CoIR)](https://amund.blog/jepa-embeddings-mteb-code-coir/)
+9. **Embed Track 3 — BRIGHT:** [Multi-Hop Reasoning Retrieval on BRIGHT with a 33M Recurrent-Depth Core](https://amund.blog/jepa-embeddings-bright-reasoning-retrieval/)
+10. **Embed Track 4 — SciFact & Zarc Geometry:** [SciFact, NFCorpus, and How Isotropic Geometry Tightens Zarc Exact Pruning](https://amund.blog/jepa-embeddings-scifact-zarc-isotropic-geometry/)
+11. **Bonus — FineWeb Speedrun:** [Modded-NanoGPT + Split-JEPA on FineWeb: 124M vs. 51M vs. 32M and Lossless Par4 Speculation](https://amund.blog/modded-nanogpt-split-jepa-fineweb/)
 
 ---
 
